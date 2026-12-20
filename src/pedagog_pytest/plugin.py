@@ -47,7 +47,7 @@ RESULTS_FORMAT: Final = 3
 
 MARKERS: Final = (
     "pedagog_number(value): label and sort position in the results",
-    "pedagog_visibility(score, feedback, stdout, error): when students see each part",
+    "pedagog_visibility(score, feedback, stdout, error, name): when students see each part",
     "pedagog_solution_expect(outcome): expected reference-solution outcome",
     "pedagog_timeout(seconds): per-test time limit",
     "pedagog_rubric_item(id, name, points, clamp, extra_credit): one rubric item, scored via the score fixture",
