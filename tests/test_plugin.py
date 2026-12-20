@@ -33,7 +33,7 @@ def test_defaults_for_passing_and_failing_tests(pytester):
     # Undecorated tests are pass/fail only.
     assert tests["test_ok"]["score"] == tests["test_ok"]["max"] == 0.0
     assert tests["test_ok"]["visibility"] == {
-        "score": "visible", "feedback": "visible", "stdout": "visible", "error": "after_end"
+        "score": "visible", "feedback": "visible", "stdout": "visible", "error": "after_end", "name": "visible"
     }, "the error can reveal what a test expects"
     assert tests["test_ok"]["error"] == ""
     assert tests["test_ok"]["stdout"] == "1 + 1 is 2\n", "what the test printed"
@@ -73,7 +73,9 @@ def test_decorators_set_metadata(pytester):
     t = by_id(results)["test_meta"]
     assert t["max"] == 10.0
     assert t["number"] == "2.1"
-    assert t["visibility"] == {"score": "visible", "feedback": "visible", "stdout": "visible", "error": "hidden"}
+    assert t["visibility"] == {
+        "score": "visible", "feedback": "visible", "stdout": "visible", "error": "hidden", "name": "visible"
+    }
     assert t["solution-expect"] == "fail"
 
 
@@ -198,7 +200,27 @@ def test_one_visibility_sets_every_part(pytester):
             pass
         """,
     )
-    assert by_id(results)["test_x"]["visibility"] == dict.fromkeys(("score", "feedback", "stdout", "error"), "after_end")
+    assert by_id(results)["test_x"]["visibility"] == dict.fromkeys(
+        ("score", "feedback", "stdout", "error", "name"), "after_end"
+    ), "the name too"
+
+
+def test_a_name_can_be_hidden_on_its_own(pytester):
+    results = run(
+        pytester,
+        """
+        from pedagog_pytest import HIDDEN, visibility
+
+        @visibility(name=HIDDEN)
+        def test_secret_reverses_in_place():
+            pass
+        """,
+    )
+    t = by_id(results)["test_secret_reverses_in_place"]
+    assert t["visibility"] == {
+        "score": "visible", "feedback": "visible", "stdout": "visible", "error": "after_end", "name": "hidden"
+    }, "independent of the score"
+    assert t["name"] == "test_secret_reverses_in_place", "still written, for staff"
 
 
 def test_results_are_ordered_by_number(pytester):
@@ -248,7 +270,7 @@ def test_defaults_are_explicit_in_signatures():
     assert inspect.signature(p.item).parameters["points"].default == 0.0
     assert inspect.signature(p.timeout).parameters["seconds"].default == 10.0
     vis = inspect.signature(p.visibility).parameters
-    for part in ("score", "feedback", "stdout"):
+    for part in ("score", "feedback", "stdout", "name"):
         assert vis[part].default is p.Visibility.VISIBLE
     assert vis["error"].default is p.Visibility.AFTER_END
 

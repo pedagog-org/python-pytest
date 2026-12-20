@@ -35,7 +35,7 @@ def test_stretch_goal():
 | `rubric_item(name, points, *, id, clamp, extra_credit)` | The test is one rubric item, scored through the `score` fixture | pass/fail only, 0 points |
 | `rubric(Rubric, *, id, name)` | The test is scored by several items, through the `scores` fixture | pass/fail only, 0 points |
 | `number(value)` | Label shown with the test, and its position: results are sorted by number (dotted parts numerically, `1.2` before `1.10`), unnumbered tests last in collection order | none |
-| `visibility(level)` / `visibility(score=, feedback=, stdout=, error=)` | When students see each part of the result (see [What students see](#what-students-see)) | `VISIBLE`, but `error` `AFTER_END` |
+| `visibility(level)` / `visibility(score=, feedback=, stdout=, error=, name=)` | When students see each part of the result (see [What students see](#what-students-see)) | `VISIBLE`, but `error` `AFTER_END` |
 | `solution_expect(outcome)` | What the reference solution should do during validation; validation fails on a mismatch | `Expect.PASS` |
 | `timeout(seconds)` | Time limit; a slower test fails (under isolation its process is killed) | `10.0` |
 
@@ -158,7 +158,7 @@ def test_part_b(scores: PartB):
 
 ## What students see
 
-Each test's result has four parts, each with its own visibility (`@visibility`, the only
+Each test's result has five parts, each with its own visibility (`@visibility`, the only
 place it's set: to change what students see, change the tests and upload them again):
 
 | Part | What it is |
@@ -167,6 +167,7 @@ place it's set: to change what students see, change the tests and upload them ag
 | `feedback` | The checks: each item's steps, with your reasons, and the message of a failed check's `assert` |
 | `stdout` | What the test printed: write here to tell students something (e.g. intermediate values) |
 | `error` | What went wrong: failures outside a `check()`, what failed checks raised, exceptions from the student's code |
+| `name` | The test's name: without it, a test whose score shows goes by its number ("Test 4"), and one whose score is hidden is only counted ("1 hidden test · 3 points") rather than named |
 
 Students get the error sanitized (`error-sanitized`): where it happened (their line, when it
 was their code) and what, then the lines that led there, one line of code each; never the
@@ -186,6 +187,10 @@ linked_list.py:44, in _find (×2)
 linked_list.py:42, in _find
     if node.value == value:
 ```
+
+`name` is independent of `score`: a test whose score is hidden still shows its name, with
+its points and when its result shows, unless `name=HIDDEN`. A test worth no points (a check
+for graders, say) isn't mentioned to students at all while its score is hidden, name or not.
 
 Everything is visible by default except `error`, which waits for the deadline (`AFTER_END`):
 it can still reveal what a test expects, since asserts show the values they compared. On
@@ -241,7 +246,7 @@ plugin writes `results.yaml` (as JSON, which is valid YAML):
 - one entry per test: `id` (only if declared), `node` (pytest node id), `name`, `status`
   (`pass`/`fail`/`error`/`skip`), `score`, `max`, `stdout`, `error`, `error-sanitized`,
   `trace`, `visibility`
-  (`score`, `feedback`, `stdout`, `error`), and optional `number` / `solution-expect`;
+  (`score`, `feedback`, `stdout`, `error`, `name`), and optional `number` / `solution-expect`;
 - scored tests list their `items` (one for `@rubric_item`): `id`, `name`, `score`, `max`,
   `clamp`, `extra-credit`, `attempted`, and `steps` (the feedback). A part adds `points`
   (its own), its `parts` (the same shape, recursively), and optionally `visibility`
@@ -249,7 +254,8 @@ plugin writes `results.yaml` (as JSON, which is valid YAML):
   written already scaled;
 - `summary` totals the scores and maxes.
 
-Version 3 writes `format: 3` and adds nested parts. Version 2.2 added `error-sanitized`, `run.output-sanitized` and `sanitizes-errors`. Version 2
+Version 3 writes `format: 3` and adds nested parts; `visibility.name` came after 3.0.0 (results
+without it read as visible). Version 2.2 added `error-sanitized`, `run.output-sanitized` and `sanitizes-errors`. Version 2
 changed the format: `output` became `error`, text `feedback` became items'
 `steps`, `<collection>` entries became `run`, and `@visibility(output=)` became four parts.
 pedagog reads both.

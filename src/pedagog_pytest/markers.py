@@ -17,7 +17,7 @@ from .scoring import DEFAULT_CLAMP, Clamp, ExtraCredit, ItemSpec, Rubric
 
 class Visibility(str, enum.Enum):
     """When students can see one part of a test's result: its score, feedback,
-    stdout or error."""
+    stdout, error or name."""
 
     VISIBLE = "visible"
     """Immediately, as soon as the run finishes."""
@@ -46,12 +46,13 @@ DEFAULT_VISIBILITY: Final = Visibility.VISIBLE
 # The error can reveal what a test expects (pytest shows the values and the
 # test's source), so it waits for the deadline.
 DEFAULT_ERROR_VISIBILITY: Final = Visibility.AFTER_END
-PARTS: Final = ("score", "feedback", "stdout", "error")
+PARTS: Final = ("score", "feedback", "stdout", "error", "name")
 DEFAULTS: Final = {
     "score": DEFAULT_VISIBILITY,
     "feedback": DEFAULT_VISIBILITY,
     "stdout": DEFAULT_VISIBILITY,
     "error": DEFAULT_ERROR_VISIBILITY,
+    "name": DEFAULT_VISIBILITY,
 }
 DEFAULT_TIMEOUT: Final = 10.0
 
@@ -123,6 +124,7 @@ def visibility(
     feedback: Visibility = DEFAULT_VISIBILITY,
     stdout: Visibility = DEFAULT_VISIBILITY,
     error: Visibility = DEFAULT_ERROR_VISIBILITY,
+    name: Visibility = DEFAULT_VISIBILITY,
 ) -> pytest.MarkDecorator: ...
 
 
@@ -134,21 +136,23 @@ def visibility(
     feedback: Visibility = DEFAULT_VISIBILITY,
     stdout: Visibility = DEFAULT_VISIBILITY,
     error: Visibility = DEFAULT_ERROR_VISIBILITY,
+    name: Visibility = DEFAULT_VISIBILITY,
 ) -> pytest.MarkDecorator:
     """When students see each part of the test's result: its ``score`` (points
     and pass/fail), ``feedback`` (its checks and awards), ``stdout`` (what it
-    printed) and ``error`` (what went wrong: failures and exceptions, with
-    pytest's values, which can reveal what a test expects).
+    printed), ``error`` (what went wrong: failures and exceptions, with
+    pytest's values, which can reveal what a test expects) and ``name``
+    (without it, a test goes by its number, and a hidden one is only counted).
 
     ``@visibility(AFTER_END)`` sets every part at once; the keywords set them
     separately. Everything is visible by default but the error, which waits
     for the deadline. This is the only place visibility is set: to change
     what students see, change it here and upload the tests again.
     """
-    parts = {"score": score, "feedback": feedback, "stdout": stdout, "error": error}
+    parts = {"score": score, "feedback": feedback, "stdout": stdout, "error": error, "name": name}
     if level is not None:
         if parts != DEFAULTS:
-            raise TypeError("pass either one visibility for every part, or score=/feedback=/stdout=/error=, not both")
+            raise TypeError("pass either one visibility for every part, or score=/feedback=/stdout=/error=/name=, not both")
         parts = dict.fromkeys(parts, level)
     return pytest.mark.pedagog_visibility(**{k: Visibility(v) for k, v in parts.items()})
 
