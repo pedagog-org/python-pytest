@@ -1,0 +1,6 @@
+# rustc crashes under qemu's x86-64 emulation (SIGSEGV in `rustc -vV`), so the amd64 probe
+# is cross-compiled on arm64; clang-sys's runtime loading needs no libclang to link.
+FROM localhost/spike-cpp:arm64
+RUN apt-get update && apt-get install -y --no-install-recommends gcc-x86-64-linux-gnu libc6-dev-amd64-cross \
+ && rm -rf /var/lib/apt/lists/* && rustup target add x86_64-unknown-linux-gnu
+ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=x86_64-linux-gnu-gcc

@@ -1,0 +1,60 @@
+# default selection (clang picks the newest GCC installed), -std=c++17
+headers/all.cpp ["-x", "c++", "-std=c++17"]: 391 ms, 0 errors, 0 warnings
+# libstdc++ 11 (11.4.0), -std=c++17
+headers/all.cpp ["-x", "c++", "-std=c++17", "-nostdinc++", "-isystem", "/usr/include/c++/11", "-isystem", "/usr/include/aarch64-linux-gnu/c++/11", "-isystem", "/usr/include/c++/11/backward"]: 377 ms, 0 errors, 0 warnings
+# libstdc++ 12 (12.3.0), -std=c++17
+headers/all.cpp ["-x", "c++", "-std=c++17", "-nostdinc++", "-isystem", "/usr/include/c++/12", "-isystem", "/usr/include/aarch64-linux-gnu/c++/12", "-isystem", "/usr/include/c++/12/backward"]: 374 ms, 0 errors, 0 warnings
+# libstdc++ 13 (13.4.0), -std=c++17
+headers/all.cpp ["-x", "c++", "-std=c++17", "-nostdinc++", "-isystem", "/usr/include/c++/13", "-isystem", "/usr/include/aarch64-linux-gnu/c++/13", "-isystem", "/usr/include/c++/13/backward"]: 367 ms, 0 errors, 0 warnings
+# default selection (clang picks the newest GCC installed), -std=c++20
+headers/all.cpp ["-x", "c++", "-std=c++20"]: 590 ms, 5 errors, 0 warnings
+# libstdc++ 11 (11.4.0), -std=c++20
+headers/all.cpp ["-x", "c++", "-std=c++20", "-nostdinc++", "-isystem", "/usr/include/c++/11", "-isystem", "/usr/include/aarch64-linux-gnu/c++/11", "-isystem", "/usr/include/c++/11/backward"]: 514 ms, 5 errors, 0 warnings
+  /usr/include/c++/11/bits/iterator_concepts.h:979:13: error: no matching function for call to '__begin'
+  /usr/include/c++/11/bits/iterator_concepts.h:979:13: error: no matching function for call to '__begin'
+  /usr/include/c++/11/bits/ranges_util.h:110:24: error: constraints not satisfied for alias template 'sentinel_t' [with _Range = std::ranges::iota_view<int, int>]
+  /usr/include/c++/11/bits/ranges_util.h:116:24: error: constraints not satisfied for alias template 'sentinel_t' [with _Range = const std::ranges::iota_view<int, int>]
+  headers/all.cpp:9:42: error: invalid operands to binary expression ('iota_view<int, int>' and '_Partial<std::ranges::views::_Filter, decay_t<(lambda at headers/all.cpp:9:63)>>' (aka '_Partial<std::ranges::views::_Filter, (lambda at headers/all.cpp:9:63)>'))
+# libstdc++ 12 (12.3.0), -std=c++20
+headers/all.cpp ["-x", "c++", "-std=c++20", "-nostdinc++", "-isystem", "/usr/include/c++/12", "-isystem", "/usr/include/aarch64-linux-gnu/c++/12", "-isystem", "/usr/include/c++/12/backward"]: 487 ms, 5 errors, 0 warnings
+  /usr/include/c++/12/bits/iterator_concepts.h:999:13: error: no matching function for call to '__begin'
+  /usr/include/c++/12/bits/iterator_concepts.h:999:13: error: no matching function for call to '__begin'
+  /usr/include/c++/12/bits/ranges_util.h:133:24: error: constraints not satisfied for alias template 'sentinel_t' [with _Range = std::ranges::iota_view<int, int>]
+  /usr/include/c++/12/bits/ranges_util.h:139:24: error: constraints not satisfied for alias template 'sentinel_t' [with _Range = const std::ranges::iota_view<int, int>]
+  headers/all.cpp:9:42: error: invalid operands to binary expression ('iota_view<int, int>' and '_Partial<std::ranges::views::_Filter, decay_t<(lambda at headers/all.cpp:9:63)>>' (aka '_Partial<std::ranges::views::_Filter, (lambda at headers/all.cpp:9:63)>'))
+# libstdc++ 13 (13.4.0), -std=c++20
+headers/all.cpp ["-x", "c++", "-std=c++20", "-nostdinc++", "-isystem", "/usr/include/c++/13", "-isystem", "/usr/include/aarch64-linux-gnu/c++/13", "-isystem", "/usr/include/c++/13/backward"]: 589 ms, 5 errors, 0 warnings
+  /usr/include/c++/13/bits/iterator_concepts.h:1032:13: error: no matching function for call to '__begin'
+  /usr/include/c++/13/bits/iterator_concepts.h:1032:13: error: no matching function for call to '__begin'
+  /usr/include/c++/13/bits/ranges_util.h:144:24: error: constraints not satisfied for alias template 'sentinel_t' [with _Range = std::ranges::iota_view<int, int>]
+  /usr/include/c++/13/bits/ranges_util.h:150:24: error: constraints not satisfied for alias template 'sentinel_t' [with _Range = const std::ranges::iota_view<int, int>]
+  headers/all.cpp:9:42: error: invalid operands to binary expression ('iota_view<int, int>' and '_Partial<std::ranges::views::_Filter, decay_t<(lambda at headers/all.cpp:9:63)>>' (aka '_Partial<std::ranges::views::_Filter, (lambda at headers/all.cpp:9:63)>'))
+# C++20 with and without std::ranges (errors in the test file itself listed)
+# libstdc++ 11, cxx20-noranges.cpp
+headers/cxx20-noranges.cpp : 485 ms, 0 errors, 0 warnings
+  g++-11 accepts it
+# libstdc++ 11, cxx20-ranges.cpp
+headers/cxx20-ranges.cpp : 185 ms, 10 errors, 0 warnings
+  headers/cxx20-ranges.cpp:9:20: error: invalid operands to binary expression ('std::vector<int>' and 'const std::ranges::views::_Reverse')
+  headers/cxx20-ranges.cpp:11:20: error: invalid operands to binary expression ('std::vector<int>' and '_Partial<std::ranges::views::_Filter, decay_t<(lambda at headers/cxx20-ranges.cpp:11:41)>>' (aka '_Partial<std::ranges::views::_Filter, (lambda at headers/cxx20-ranges.cpp:11:41)>'))
+  g++-11 accepts it
+# libstdc++ 12, cxx20-noranges.cpp
+headers/cxx20-noranges.cpp : 488 ms, 0 errors, 0 warnings
+  g++-12 accepts it
+# libstdc++ 12, cxx20-ranges.cpp
+headers/cxx20-ranges.cpp : 177 ms, 10 errors, 0 warnings
+  headers/cxx20-ranges.cpp:9:20: error: invalid operands to binary expression ('std::vector<int>' and 'const std::ranges::views::_Reverse')
+  headers/cxx20-ranges.cpp:11:20: error: invalid operands to binary expression ('std::vector<int>' and '_Partial<std::ranges::views::_Filter, decay_t<(lambda at headers/cxx20-ranges.cpp:11:41)>>' (aka '_Partial<std::ranges::views::_Filter, (lambda at headers/cxx20-ranges.cpp:11:41)>'))
+  g++-12 accepts it
+# libstdc++ 13, cxx20-noranges.cpp
+headers/cxx20-noranges.cpp : 576 ms, 0 errors, 0 warnings
+  g++-13 accepts it
+# libstdc++ 13, cxx20-ranges.cpp
+headers/cxx20-ranges.cpp : 168 ms, 10 errors, 0 warnings
+  headers/cxx20-ranges.cpp:9:20: error: invalid operands to binary expression ('std::vector<int>' and 'const std::ranges::views::_Reverse')
+  headers/cxx20-ranges.cpp:11:20: error: invalid operands to binary expression ('std::vector<int>' and '_Partial<std::ranges::views::_Filter, decay_t<(lambda at headers/cxx20-ranges.cpp:11:41)>>' (aka '_Partial<std::ranges::views::_Filter, (lambda at headers/cxx20-ranges.cpp:11:41)>'))
+  g++-13 accepts it
+# which GCC does libclang pick by default?
+Selected GCC installation: /../lib/gcc/aarch64-linux-gnu/13
+ /../lib/gcc/aarch64-linux-gnu/13/../../../../include/c++/13
+ /../lib/gcc/aarch64-linux-gnu/13/../../../../include/aarch64-linux-gnu/c++/13

@@ -1,0 +1,1771 @@
+libclang: /usr/lib/x86_64-linux-gnu/libclang-15.so.15.0.7
+  clang_getClangVersion: Ubuntu clang version 15.0.7
+  clang-sys version(): Some(V12_0)
+  clang_getCursorBinaryOperatorKind available: false
+  load: 203.0 ms
+parse: 2832.6 ms, 0 errors, 0 warnings
+walk: 112.3 ms, 803 cursors in 2 files, 22 macro expansions
+
+== constructs (32) ==
+
+[found] helper-null-compare (checks.hpp:8, want BinaryOperator)
+      - IfStmt `` file extent checks.hpp:8:5-8:31 (expansion extent 8:5-8:31) text `if ( n == nullptr ) return 0`
+        * BinaryOperator `` file extent checks.hpp:8:9-8:21 (expansion extent 8:9-8:21) text `n == nullptr`
+              type `<dependent type>` (Dependent), canonical `<dependent type>`
+              operator from tokens: Some("==")
+          - DeclRefExpr `n` file extent checks.hpp:8:9-8:10 (expansion extent 8:9-8:10) text `n`
+                type `const Node<K> *` (Pointer), canonical `const Node<type-parameter-0-0> *`
+                refers to ParmDecl `n` at checks.hpp:7 (first declaration, via its template if any: checks.hpp:7) -> interface: no
+                semantic parent: FunctionTemplate checked_height; specialized from: -
+          - CXXNullPtrLiteralExpr `` file extent checks.hpp:8:14-8:21 (expansion extent 8:14-8:21) text `nullptr`
+                type `std::nullptr_t` (NullPtr), canonical `std::nullptr_t`
+        - ReturnStmt `` file extent checks.hpp:8:23-8:31 (expansion extent 8:23-8:31) text `return 0`
+          - IntegerLiteral `` file extent checks.hpp:8:30-8:31 (expansion extent 8:30-8:31) text `0`
+                type `int` (Int), canonical `int`
+
+[found] helper-field-read (checks.hpp:9, want MemberRefExpr)
+      - DeclStmt `` file extent checks.hpp:9:5-9:75 (expansion extent 9:5-9:75) text `int l = checked_height ( n -> left , ok ) , r = checked_h...`
+        - VarDecl `l` file extent checks.hpp:9:5-9:40 (expansion extent 9:5-9:40) text `int l = checked_height ( n -> left , ok )`
+              type `int` (Int), canonical `int`
+              refers to VarDecl `l` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+              semantic parent: FunctionTemplate checked_height; specialized from: -
+          - CallExpr `` file extent checks.hpp:9:13-9:40 (expansion extent 9:13-9:40) text `checked_height ( n -> left , ok )`
+                type `<dependent type>` (Dependent), canonical `<dependent type>`
+            - DeclRefExpr `` file extent checks.hpp:9:13-9:27 (expansion extent 9:13-9:27) text `checked_height`
+                  type `<overloaded function type>` (Overload), canonical `<overloaded function type>`
+                  refers to OverloadedDeclRef `checked_height` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                  semantic parent: InvalidFile ; specialized from: -
+              - OverloadedDeclRef `checked_height` file extent checks.hpp:9:13-9:27 (expansion extent 9:13-9:27) text `checked_height`
+                    refers to OverloadedDeclRef `checked_height` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                    semantic parent: InvalidFile ; specialized from: -
+            * MemberRefExpr `` file extent checks.hpp:9:28-9:35 (expansion extent 9:28-9:35) text `n -> left`
+                  type `<dependent type>` (Dependent), canonical `<dependent type>`
+              - DeclRefExpr `n` file extent checks.hpp:9:28-9:29 (expansion extent 9:28-9:29) text `n`
+                    type `const Node<K> *` (Pointer), canonical `const Node<type-parameter-0-0> *`
+                    refers to ParmDecl `n` at checks.hpp:7 (first declaration, via its template if any: checks.hpp:7) -> interface: no
+                    semantic parent: FunctionTemplate checked_height; specialized from: -
+            - DeclRefExpr `ok` file extent checks.hpp:9:37-9:39 (expansion extent 9:37-9:39) text `ok`
+                  type `bool` (Bool), canonical `bool`
+                  refers to ParmDecl `ok` at checks.hpp:7 (first declaration, via its template if any: checks.hpp:7) -> interface: no
+                  semantic parent: FunctionTemplate checked_height; specialized from: -
+        - VarDecl `r` file extent checks.hpp:9:42-9:74 (expansion extent 9:42-9:74) text `r = checked_height ( n -> right , ok )`
+              type `int` (Int), canonical `int`
+              refers to VarDecl `r` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+              semantic parent: FunctionTemplate checked_height; specialized from: -
+          - CallExpr `` file extent checks.hpp:9:46-9:74 (expansion extent 9:46-9:74) text `checked_height ( n -> right , ok )`
+                type `<dependent type>` (Dependent), canonical `<dependent type>`
+            - DeclRefExpr `` file extent checks.hpp:9:46-9:60 (expansion extent 9:46-9:60) text `checked_height`
+                  type `<overloaded function type>` (Overload), canonical `<overloaded function type>`
+                  refers to OverloadedDeclRef `checked_height` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                  semantic parent: InvalidFile ; specialized from: -
+              - OverloadedDeclRef `checked_height` file extent checks.hpp:9:46-9:60 (expansion extent 9:46-9:60) text `checked_height`
+                    refers to OverloadedDeclRef `checked_height` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                    semantic parent: InvalidFile ; specialized from: -
+            * MemberRefExpr `` file extent checks.hpp:9:61-9:69 (expansion extent 9:61-9:69) text `n -> right`
+                  type `<dependent type>` (Dependent), canonical `<dependent type>`
+              - DeclRefExpr `n` file extent checks.hpp:9:61-9:62 (expansion extent 9:61-9:62) text `n`
+                    type `const Node<K> *` (Pointer), canonical `const Node<type-parameter-0-0> *`
+                    refers to ParmDecl `n` at checks.hpp:7 (first declaration, via its template if any: checks.hpp:7) -> interface: no
+                    semantic parent: FunctionTemplate checked_height; specialized from: -
+            - DeclRefExpr `ok` file extent checks.hpp:9:71-9:73 (expansion extent 9:71-9:73) text `ok`
+                  type `bool` (Bool), canonical `bool`
+                  refers to ParmDecl `ok` at checks.hpp:7 (first declaration, via its template if any: checks.hpp:7) -> interface: no
+                  semantic parent: FunctionTemplate checked_height; specialized from: -
+
+[found] helper-or (checks.hpp:10, want BinaryOperator)
+      - IfStmt `` file extent checks.hpp:10:5-10:76 (expansion extent 10:5-10:76) text `if ( std :: abs ( l - r ) > 1 || n -> height != 1 + ( l >...`
+        * BinaryOperator `` file extent checks.hpp:10:9-10:64 (expansion extent 10:9-10:64) text `std :: abs ( l - r ) > 1 || n -> height != 1 + ( l > r ? ...`
+              type `<dependent type>` (Dependent), canonical `<dependent type>`
+              operator from tokens: Some("||")
+          * BinaryOperator `` file extent checks.hpp:10:9-10:28 (expansion extent 10:9-10:28) text `std :: abs ( l - r ) > 1`
+                type `bool` (Bool), canonical `bool`
+                operator from tokens: Some(">")
+            - CallExpr `abs` file extent checks.hpp:10:9-10:24 (expansion extent 10:9-10:24) text `std :: abs ( l - r )`
+                  type `int` (Int), canonical `int`
+                  refers to FunctionDecl `abs` at stdlib.h:848 (first declaration, via its template if any: stdlib.h:848) -> interface: no
+                  semantic parent: UnexposedDecl ; specialized from: -
+                  declared result type `int` (Int)
+              - UnexposedExpr `abs` file extent checks.hpp:10:9-10:17 (expansion extent 10:9-10:17) text `std :: abs`
+                    type `int (*)(int) noexcept(true)` (Pointer), canonical `int (*)(int) noexcept`
+                    refers to FunctionDecl `abs` at stdlib.h:848 (first declaration, via its template if any: stdlib.h:848) -> interface: no
+                    semantic parent: UnexposedDecl ; specialized from: -
+                - DeclRefExpr `abs` file extent checks.hpp:10:9-10:17 (expansion extent 10:9-10:17) text `std :: abs`
+                      type `int (int) noexcept(true)` (FunctionProto), canonical `int (int) noexcept`
+                      refers to FunctionDecl `abs` at stdlib.h:848 (first declaration, via its template if any: stdlib.h:848) -> interface: no
+                      semantic parent: UnexposedDecl ; specialized from: -
+                  - NamespaceRef `std` file extent checks.hpp:10:9-10:12 (expansion extent 10:9-10:12) text `std`
+                        refers to Namespace `std` at functional:79 (first declaration, via its template if any: c++config.h:306) -> interface: no
+                        semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+              * BinaryOperator `` file extent checks.hpp:10:18-10:23 (expansion extent 10:18-10:23) text `l - r`
+                    type `int` (Int), canonical `int`
+                    operator from tokens: Some("-")
+                - UnexposedExpr `l` file extent checks.hpp:10:18-10:19 (expansion extent 10:18-10:19) text `l`
+                      type `int` (Int), canonical `int`
+                      refers to VarDecl `l` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                      semantic parent: FunctionTemplate checked_height; specialized from: -
+                  - DeclRefExpr `l` file extent checks.hpp:10:18-10:19 (expansion extent 10:18-10:19) text `l`
+                        type `int` (Int), canonical `int`
+                        refers to VarDecl `l` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                        semantic parent: FunctionTemplate checked_height; specialized from: -
+                - UnexposedExpr `r` file extent checks.hpp:10:22-10:23 (expansion extent 10:22-10:23) text `r`
+                      type `int` (Int), canonical `int`
+                      refers to VarDecl `r` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                      semantic parent: FunctionTemplate checked_height; specialized from: -
+                  - DeclRefExpr `r` file extent checks.hpp:10:22-10:23 (expansion extent 10:22-10:23) text `r`
+                        type `int` (Int), canonical `int`
+                        refers to VarDecl `r` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                        semantic parent: FunctionTemplate checked_height; specialized from: -
+            - IntegerLiteral `` file extent checks.hpp:10:27-10:28 (expansion extent 10:27-10:28) text `1`
+                  type `int` (Int), canonical `int`
+          * BinaryOperator `` file extent checks.hpp:10:32-10:64 (expansion extent 10:32-10:64) text `n -> height != 1 + ( l > r ? l : r )`
+                type `<dependent type>` (Dependent), canonical `<dependent type>`
+                operator from tokens: Some("!=")
+            - MemberRefExpr `` file extent checks.hpp:10:32-10:41 (expansion extent 10:32-10:41) text `n -> height`
+                  type `<dependent type>` (Dependent), canonical `<dependent type>`
+              - DeclRefExpr `n` file extent checks.hpp:10:32-10:33 (expansion extent 10:32-10:33) text `n`
+                    type `const Node<K> *` (Pointer), canonical `const Node<type-parameter-0-0> *`
+                    refers to ParmDecl `n` at checks.hpp:7 (first declaration, via its template if any: checks.hpp:7) -> interface: no
+                    semantic parent: FunctionTemplate checked_height; specialized from: -
+            * BinaryOperator `` file extent checks.hpp:10:45-10:64 (expansion extent 10:45-10:64) text `1 + ( l > r ? l : r )`
+                  type `int` (Int), canonical `int`
+                  operator from tokens: Some("+")
+              - IntegerLiteral `` file extent checks.hpp:10:45-10:46 (expansion extent 10:45-10:46) text `1`
+                    type `int` (Int), canonical `int`
+              - UnexposedExpr `` file extent checks.hpp:10:49-10:64 (expansion extent 10:49-10:64) text `( l > r ? l : r )`
+                    type `int` (Int), canonical `int`
+                - ParenExpr `` file extent checks.hpp:10:49-10:64 (expansion extent 10:49-10:64) text `( l > r ? l : r )`
+                      type `int` (Int), canonical `int`
+                  - ConditionalOperator `` file extent checks.hpp:10:50-10:63 (expansion extent 10:50-10:63) text `l > r ? l : r`
+                        type `int` (Int), canonical `int`
+                    * BinaryOperator `` file extent checks.hpp:10:50-10:55 (expansion extent 10:50-10:55) text `l > r`
+                          type `bool` (Bool), canonical `bool`
+                          operator from tokens: Some(">")
+                      - UnexposedExpr `l` file extent checks.hpp:10:50-10:51 (expansion extent 10:50-10:51) text `l`
+                            type `int` (Int), canonical `int`
+                            refers to VarDecl `l` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                            semantic parent: FunctionTemplate checked_height; specialized from: -
+                        - DeclRefExpr `l` file extent checks.hpp:10:50-10:51 (expansion extent 10:50-10:51) text `l`
+                              type `int` (Int), canonical `int`
+                              refers to VarDecl `l` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                              semantic parent: FunctionTemplate checked_height; specialized from: -
+                      - UnexposedExpr `r` file extent checks.hpp:10:54-10:55 (expansion extent 10:54-10:55) text `r`
+                            type `int` (Int), canonical `int`
+                            refers to VarDecl `r` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                            semantic parent: FunctionTemplate checked_height; specialized from: -
+                        - DeclRefExpr `r` file extent checks.hpp:10:54-10:55 (expansion extent 10:54-10:55) text `r`
+                              type `int` (Int), canonical `int`
+                              refers to VarDecl `r` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                              semantic parent: FunctionTemplate checked_height; specialized from: -
+                    - DeclRefExpr `l` file extent checks.hpp:10:58-10:59 (expansion extent 10:58-10:59) text `l`
+                          type `int` (Int), canonical `int`
+                          refers to VarDecl `l` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                          semantic parent: FunctionTemplate checked_height; specialized from: -
+                    - DeclRefExpr `r` file extent checks.hpp:10:62-10:63 (expansion extent 10:62-10:63) text `r`
+                          type `int` (Int), canonical `int`
+                          refers to VarDecl `r` at checks.hpp:9 (first declaration, via its template if any: checks.hpp:9) -> interface: no
+                          semantic parent: FunctionTemplate checked_height; specialized from: -
+        * BinaryOperator `` file extent checks.hpp:10:66-10:76 (expansion extent 10:66-10:76) text `ok = false`
+              type `bool` (Bool), canonical `bool`
+              operator from tokens: Some("=")
+          - DeclRefExpr `ok` file extent checks.hpp:10:66-10:68 (expansion extent 10:66-10:68) text `ok`
+                type `bool` (Bool), canonical `bool`
+                refers to ParmDecl `ok` at checks.hpp:7 (first declaration, via its template if any: checks.hpp:7) -> interface: no
+                semantic parent: FunctionTemplate checked_height; specialized from: -
+          - CXXBoolLiteralExpr `` file extent checks.hpp:10:71-10:76 (expansion extent 10:71-10:76) text `false`
+                type `bool` (Bool), canonical `bool`
+
+[found] helper-nontemplate-field (checks.hpp:23, want MemberRefExpr)
+      - WhileStmt `` file extent checks.hpp:23:5-23:43 (expansion extent 23:5-23:43) text `while ( n -> left != nullptr ) n = n -> left`
+        - BinaryOperator `` file extent checks.hpp:23:12-23:30 (expansion extent 23:12-23:30) text `n -> left != nullptr`
+              type `bool` (Bool), canonical `bool`
+              operator from tokens: Some("!=")
+          - UnexposedExpr `left` file extent checks.hpp:23:12-23:19 (expansion extent 23:12-23:19) text `n -> left`
+                type `Node<int> *` (Pointer), canonical `Node<int> *`
+                refers to FieldDecl `left` at avl.hpp:16 (first declaration, via its template if any: avl.hpp:16) -> interface: YES
+                semantic parent: StructDecl Node; specialized from: -
+            * MemberRefExpr `left` file extent checks.hpp:23:12-23:19 (expansion extent 23:12-23:19) text `n -> left`
+                  type `Node<int> *const` (Pointer), canonical `Node<int> *const`
+                  refers to FieldDecl `left` at avl.hpp:16 (first declaration, via its template if any: avl.hpp:16) -> interface: YES
+                  semantic parent: StructDecl Node; specialized from: -
+              - UnexposedExpr `n` file extent checks.hpp:23:12-23:13 (expansion extent 23:12-23:13) text `n`
+                    type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                    refers to ParmDecl `n` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                    semantic parent: FunctionDecl leftmost_key; specialized from: -
+                - DeclRefExpr `n` file extent checks.hpp:23:12-23:13 (expansion extent 23:12-23:13) text `n`
+                      type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                      refers to ParmDecl `n` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                      semantic parent: FunctionDecl leftmost_key; specialized from: -
+          - UnexposedExpr `` file extent checks.hpp:23:23-23:30 (expansion extent 23:23-23:30) text `nullptr`
+                type `Node<int> *` (Pointer), canonical `Node<int> *`
+            - CXXNullPtrLiteralExpr `` file extent checks.hpp:23:23-23:30 (expansion extent 23:23-23:30) text `nullptr`
+                  type `std::nullptr_t` (NullPtr), canonical `std::nullptr_t`
+        - BinaryOperator `` file extent checks.hpp:23:32-23:43 (expansion extent 23:32-23:43) text `n = n -> left`
+              type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+              operator from tokens: Some("=")
+          - DeclRefExpr `n` file extent checks.hpp:23:32-23:33 (expansion extent 23:32-23:33) text `n`
+                type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                refers to ParmDecl `n` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                semantic parent: FunctionDecl leftmost_key; specialized from: -
+          - UnexposedExpr `left` file extent checks.hpp:23:36-23:43 (expansion extent 23:36-23:43) text `n -> left`
+                type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                refers to FieldDecl `left` at avl.hpp:16 (first declaration, via its template if any: avl.hpp:16) -> interface: YES
+                semantic parent: StructDecl Node; specialized from: -
+            - UnexposedExpr `left` file extent checks.hpp:23:36-23:43 (expansion extent 23:36-23:43) text `n -> left`
+                  type `Node<int> *` (Pointer), canonical `Node<int> *`
+                  refers to FieldDecl `left` at avl.hpp:16 (first declaration, via its template if any: avl.hpp:16) -> interface: YES
+                  semantic parent: StructDecl Node; specialized from: -
+              * MemberRefExpr `left` file extent checks.hpp:23:36-23:43 (expansion extent 23:36-23:43) text `n -> left`
+                    type `Node<int> *const` (Pointer), canonical `Node<int> *const`
+                    refers to FieldDecl `left` at avl.hpp:16 (first declaration, via its template if any: avl.hpp:16) -> interface: YES
+                    semantic parent: StructDecl Node; specialized from: -
+                - UnexposedExpr `n` file extent checks.hpp:23:36-23:37 (expansion extent 23:36-23:37) text `n`
+                      type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                      refers to ParmDecl `n` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                      semantic parent: FunctionDecl leftmost_key; specialized from: -
+                  - DeclRefExpr `n` file extent checks.hpp:23:36-23:37 (expansion extent 23:36-23:37) text `n`
+                        type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                        refers to ParmDecl `n` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                        semantic parent: FunctionDecl leftmost_key; specialized from: -
+
+[found] class-template-var (rotation_test.cpp:14, want VarDecl)
+          - DeclStmt `` file extent rotation_test.cpp:14:9-14:20 (expansion extent 14:9-14:20) text `AVL < int > t ;`
+            * VarDecl `t` file extent rotation_test.cpp:14:9-14:19 (expansion extent 14:9-14:19) text `AVL < int > t`
+                  type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                  refers to VarDecl `t` at rotation_test.cpp:14 (first declaration, via its template if any: rotation_test.cpp:14) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+              - TemplateRef `AVL` file extent rotation_test.cpp:14:9-14:12 (expansion extent 14:9-14:12) text `AVL`
+                    refers to ClassTemplate `AVL` at avl.hpp:21 (first declaration, via its template if any: avl.hpp:21) -> interface: YES
+                    semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+              - CallExpr `AVL` file extent rotation_test.cpp:14:18-14:19 (expansion extent 14:18-14:19) text `t`
+                    type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                    refers to CXXConstructor `AVL` at avl.hpp:33 (first declaration, via its template if any: avl.hpp:33) -> interface: YES
+                    semantic parent: ClassDecl AVL; specialized from: CXXConstructor AVL<K> @avl.hpp:33
+                    declared result type `void` (Void)
+
+[found] range-for-test-data (rotation_test.cpp:15, want CXXForRangeStmt)
+          * CXXForRangeStmt `` file extent rotation_test.cpp:15:9-15:47 (expansion extent 15:9-15:47) text `for ( int k : { 30 , 20 , 10 } ) t . insert ( k )`
+            - VarDecl `k` file extent rotation_test.cpp:15:14-15:21 (expansion extent 15:14-15:21) text `int k :`
+                  type `int` (Int), canonical `int`
+                  refers to VarDecl `k` at rotation_test.cpp:15 (first declaration, via its template if any: rotation_test.cpp:15) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+              - UnexposedExpr `` file extent rotation_test.cpp:15:20-15:21 (expansion extent 15:20-15:21) text `:`
+                    type `int` (Unexposed), canonical `int`
+                - UnaryOperator `` file extent rotation_test.cpp:15:20-15:21 (expansion extent 15:20-15:21) text `:`
+                      type `const int` (Unexposed), canonical `const int`
+                      operator from tokens: Some(": (postfix)")
+                  - UnexposedExpr `__begin2` file extent rotation_test.cpp:15:20-15:21 (expansion extent 15:20-15:21) text `:`
+                        type `std::initializer_list<int>::const_iterator` (Auto), canonical `const int *`
+                        refers to VarDecl `__begin2` at rotation_test.cpp:15 (first declaration, via its template if any: rotation_test.cpp:15) -> interface: no
+                        semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+                    - DeclRefExpr `__begin2` file extent rotation_test.cpp:15:20-15:21 (expansion extent 15:20-15:21) text `:`
+                          type `std::initializer_list<int>::const_iterator` (Auto), canonical `const int *`
+                          refers to VarDecl `__begin2` at rotation_test.cpp:15 (first declaration, via its template if any: rotation_test.cpp:15) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+            - UnexposedExpr `` file extent rotation_test.cpp:15:22-15:34 (expansion extent 15:22-15:34) text `{ 30 , 20 , 10 }`
+                  type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+              - UnexposedExpr `` file extent rotation_test.cpp:15:22-15:34 (expansion extent 15:22-15:34) text `{ 30 , 20 , 10 }`
+                    type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+                - UnexposedExpr `` file extent rotation_test.cpp:15:22-15:34 (expansion extent 15:22-15:34) text `{ 30 , 20 , 10 }`
+                      type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+                  - UnexposedExpr `` file extent rotation_test.cpp:15:22-15:34 (expansion extent 15:22-15:34) text `{ 30 , 20 , 10 }`
+                        type `const int[3]` (ConstantArray), canonical `const int[3]`
+                    - InitListExpr `` file extent rotation_test.cpp:15:22-15:34 (expansion extent 15:22-15:34) text `{ 30 , 20 , 10 }`
+                          type `const int[3]` (ConstantArray), canonical `const int[3]`
+                      - IntegerLiteral `` file extent rotation_test.cpp:15:23-15:25 (expansion extent 15:23-15:25) text `30`
+                            type `int` (Int), canonical `int`
+                      - IntegerLiteral `` file extent rotation_test.cpp:15:27-15:29 (expansion extent 15:27-15:29) text `20`
+                            type `int` (Int), canonical `int`
+                      - IntegerLiteral `` file extent rotation_test.cpp:15:31-15:33 (expansion extent 15:31-15:33) text `10`
+                            type `int` (Int), canonical `int`
+            - CallExpr `insert` file extent rotation_test.cpp:15:36-15:47 (expansion extent 15:36-15:47) text `t . insert ( k )`
+                  type `void` (Void), canonical `void`
+                  refers to CXXMethod `insert` at avl.hpp:37 (first declaration, via its template if any: avl.hpp:37) -> interface: YES
+                  semantic parent: ClassDecl AVL; specialized from: CXXMethod insert @avl.hpp:37
+                  declared result type `void` (Void)
+              - MemberRefExpr `insert` file extent rotation_test.cpp:15:36-15:44 (expansion extent 15:36-15:44) text `t . insert`
+                    type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                    refers to CXXMethod `insert` at avl.hpp:37 (first declaration, via its template if any: avl.hpp:37) -> interface: YES
+                    semantic parent: ClassDecl AVL; specialized from: CXXMethod insert @avl.hpp:37
+                - DeclRefExpr `t` file extent rotation_test.cpp:15:36-15:37 (expansion extent 15:36-15:37) text `t`
+                      type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                      refers to VarDecl `t` at rotation_test.cpp:14 (first declaration, via its template if any: rotation_test.cpp:14) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+              - UnexposedExpr `k` file extent rotation_test.cpp:15:45-15:46 (expansion extent 15:45-15:46) text `k`
+                    type `const int` (Unexposed), canonical `const int`
+                    refers to VarDecl `k` at rotation_test.cpp:15 (first declaration, via its template if any: rotation_test.cpp:15) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+                - DeclRefExpr `k` file extent rotation_test.cpp:15:45-15:46 (expansion extent 15:45-15:46) text `k`
+                      type `int` (Int), canonical `int`
+                      refers to VarDecl `k` at rotation_test.cpp:15 (first declaration, via its template if any: rotation_test.cpp:15) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+
+[found] field-read-in-check (rotation_test.cpp:16, want MemberRefExpr)
+          - UnexposedExpr `` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                type `bool` (Bool), canonical `bool`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - CallExpr `expect_eq` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                  type `bool` (Bool), canonical `bool`
+                  refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                  semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                  declared result type `bool` (Bool)
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - UnexposedExpr `expect_eq` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                    type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+                    refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                    semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+                - DeclRefExpr `expect_eq` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                      type `bool (const char *, int, const char *, const int &, const int &, const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, const int &, const int &, const char *)`
+                      refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                      semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                      inside macro EXPECT_EQ arg #0 (expansion==spelling)
+                  - NamespaceRef `pedagog` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                        refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                        semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                        inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - UnexposedExpr `` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                    type `const char *` (Pointer), canonical `const char *`
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+                - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                      type `const char[24]` (ConstantArray), canonical `const char[24]`
+                      inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - IntegerLiteral `` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                    type `int` (Int), canonical `int`
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - UnexposedExpr `` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                    type `const char *` (Pointer), canonical `const char *`
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+                - StringLiteral `"t.root()->key, 20, \"the root should be 20\""` file extent rotation_test.cpp:16:9-16:62 (expansion extent 16:9-16:62) text `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should b...`
+                      type `const char[43]` (ConstantArray), canonical `const char[43]`
+                      inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              * MemberRefExpr `key` file extent rotation_test.cpp:16:19-16:32 (expansion extent 16:9-16:9) text `t . root ( ) -> key`
+                    type `const int` (Unexposed), canonical `const int`
+                    refers to FieldDecl `key` at avl.hpp:14 (first declaration, via its template if any: avl.hpp:14) -> interface: YES
+                    semantic parent: StructDecl Node; specialized from: -
+                    inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                - CallExpr `root` file extent rotation_test.cpp:16:19-16:27 (expansion extent 16:9-16:9) text `t . root ( )`
+                      type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                      refers to CXXMethod `root` at avl.hpp:44 (first declaration, via its template if any: avl.hpp:44) -> interface: YES
+                      semantic parent: ClassDecl AVL; specialized from: CXXMethod root @avl.hpp:44
+                      declared result type `const Node<int> *` (Pointer)
+                      inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                  * MemberRefExpr `root` file extent rotation_test.cpp:16:19-16:25 (expansion extent 16:9-16:9) text `t . root`
+                        type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                        refers to CXXMethod `root` at avl.hpp:44 (first declaration, via its template if any: avl.hpp:44) -> interface: YES
+                        semantic parent: ClassDecl AVL; specialized from: CXXMethod root @avl.hpp:44
+                        inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                    - UnexposedExpr `t` file extent rotation_test.cpp:16:19-16:20 (expansion extent 16:9-16:9) text `t`
+                          type `const AVL<int>` (Record), canonical `const AVL<int>`
+                          refers to VarDecl `t` at rotation_test.cpp:14 (first declaration, via its template if any: rotation_test.cpp:14) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+                          inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                      - DeclRefExpr `t` file extent rotation_test.cpp:16:19-16:20 (expansion extent 16:9-16:9) text `t`
+                            type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                            refers to VarDecl `t` at rotation_test.cpp:14 (first declaration, via its template if any: rotation_test.cpp:14) -> interface: no
+                            semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+                            inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+              - UnexposedExpr `` file extent rotation_test.cpp:16:34-16:36 (expansion extent 16:9-16:9) text `20`
+                    type `const int` (Int), canonical `const int`
+                    inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+                - UnexposedExpr `` file extent rotation_test.cpp:16:34-16:36 (expansion extent 16:9-16:9) text `20`
+                      type `const int` (Int), canonical `const int`
+                      inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+                  - IntegerLiteral `` file extent rotation_test.cpp:16:34-16:36 (expansion extent 16:9-16:9) text `20`
+                        type `int` (Int), canonical `int`
+                        inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+              - UnexposedExpr `` file extent rotation_test.cpp:16:38-16:61 (expansion extent 16:9-16:9) text `"the root should be 20"`
+                    type `const char *` (Pointer), canonical `const char *`
+                    inside macro EXPECT_EQ arg #2 (spelled in macro arg)
+                - StringLiteral `"the root should be 20"` file extent rotation_test.cpp:16:38-16:61 (expansion extent 16:9-16:9) text `"the root should be 20"`
+                      type `const char[22]` (ConstantArray), canonical `const char[22]`
+                      inside macro EXPECT_EQ arg #2 (spelled in macro arg)
+
+[found] helper-call-in-check (rotation_test.cpp:22, want CallExpr)
+          * CallExpr `expect_true` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                type `bool` (Bool), canonical `bool`
+                refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                semantic parent: Namespace pedagog; specialized from: -
+                declared result type `bool` (Bool)
+                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+            - UnexposedExpr `expect_true` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                  type `bool (*)(const char *, int, const char *, bool, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, bool, const char *)`
+                  refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                  semantic parent: Namespace pedagog; specialized from: -
+                  inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+              - DeclRefExpr `expect_true` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                    type `bool (const char *, int, const char *, bool, const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, bool, const char *)`
+                    refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                    semantic parent: Namespace pedagog; specialized from: -
+                    inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                - NamespaceRef `pedagog` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                      refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                      semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                      inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+            - UnexposedExpr `` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                  type `const char *` (Pointer), canonical `const char *`
+                  inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+              - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                    type `const char[24]` (ConstantArray), canonical `const char[24]`
+                    inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+            - IntegerLiteral `` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                  type `int` (Int), canonical `int`
+                  inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+            - UnexposedExpr `` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                  type `const char *` (Pointer), canonical `const char *`
+                  inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+              - StringLiteral `"is_avl(t.root())"` file extent rotation_test.cpp:22:9-22:38 (expansion extent 22:9-22:38) text `EXPECT_TRUE ( is_avl ( t . root ( ) ) )`
+                    type `const char[17]` (ConstantArray), canonical `const char[17]`
+                    inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+            * CallExpr `is_avl` file extent rotation_test.cpp:22:21-22:37 (expansion extent 22:9-22:9) text `is_avl ( t . root ( ) )`
+                  type `bool` (Bool), canonical `bool`
+                  refers to FunctionDecl `is_avl` at checks.hpp:15 (first declaration, via its template if any: checks.hpp:15) -> interface: no
+                  semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: FunctionTemplate is_avl @checks.hpp:15
+                  declared result type `bool` (Bool)
+                  inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+              - UnexposedExpr `is_avl` file extent rotation_test.cpp:22:21-22:27 (expansion extent 22:9-22:9) text `is_avl`
+                    type `bool (*)(const Node<int> *)` (Pointer), canonical `bool (*)(const Node<int> *)`
+                    refers to FunctionDecl `is_avl` at checks.hpp:15 (first declaration, via its template if any: checks.hpp:15) -> interface: no
+                    semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: FunctionTemplate is_avl @checks.hpp:15
+                    inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                - DeclRefExpr `is_avl` file extent rotation_test.cpp:22:21-22:27 (expansion extent 22:9-22:9) text `is_avl`
+                      type `bool (const Node<int> *)` (FunctionProto), canonical `bool (const Node<int> *)`
+                      refers to FunctionDecl `is_avl` at checks.hpp:15 (first declaration, via its template if any: checks.hpp:15) -> interface: no
+                      semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: FunctionTemplate is_avl @checks.hpp:15
+                      inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+              * CallExpr `root` file extent rotation_test.cpp:22:28-22:36 (expansion extent 22:9-22:9) text `t . root ( )`
+                    type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                    refers to CXXMethod `root` at avl.hpp:44 (first declaration, via its template if any: avl.hpp:44) -> interface: YES
+                    semantic parent: ClassDecl AVL; specialized from: CXXMethod root @avl.hpp:44
+                    declared result type `const Node<int> *` (Pointer)
+                    inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                - MemberRefExpr `root` file extent rotation_test.cpp:22:28-22:34 (expansion extent 22:9-22:9) text `t . root`
+                      type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                      refers to CXXMethod `root` at avl.hpp:44 (first declaration, via its template if any: avl.hpp:44) -> interface: YES
+                      semantic parent: ClassDecl AVL; specialized from: CXXMethod root @avl.hpp:44
+                      inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                  - UnexposedExpr `t` file extent rotation_test.cpp:22:28-22:29 (expansion extent 22:9-22:9) text `t`
+                        type `const AVL<int>` (Record), canonical `const AVL<int>`
+                        refers to VarDecl `t` at rotation_test.cpp:19 (first declaration, via its template if any: rotation_test.cpp:19) -> interface: no
+                        semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+                        inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                    - DeclRefExpr `t` file extent rotation_test.cpp:22:28-22:29 (expansion extent 22:9-22:9) text `t`
+                          type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                          refers to VarDecl `t` at rotation_test.cpp:19 (first declaration, via its template if any: rotation_test.cpp:19) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_12; specialized from: -
+                          inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+
+[found] call-in-range-init (rotation_test.cpp:28, want CallExpr)
+      - CXXForRangeStmt `` file extent rotation_test.cpp:28:5-28:46 (expansion extent 28:5-28:46) text `for ( int k : shuffled ( 20 , 3 ) ) t . insert ( k )`
+        - VarDecl `k` file extent rotation_test.cpp:28:10-28:17 (expansion extent 28:10-28:17) text `int k :`
+              type `int` (Int), canonical `int`
+              refers to VarDecl `k` at rotation_test.cpp:28 (first declaration, via its template if any: rotation_test.cpp:28) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - UnexposedExpr `operator*` file extent rotation_test.cpp:28:16-28:17 (expansion extent 28:16-28:17) text `:`
+                type `int` (Unexposed), canonical `int`
+                refers to CXXMethod `operator*` at stl_iterator.h:1099 (first declaration, via its template if any: stl_iterator.h:1099) -> interface: no
+                semantic parent: ClassDecl __normal_iterator; specialized from: CXXMethod operator* @stl_iterator.h:1099
+            * CallExpr `operator*` file extent rotation_test.cpp:28:16-28:17 (expansion extent 28:16-28:17) text `:`
+                  type `int` (Unexposed), canonical `int`
+                  refers to CXXMethod `operator*` at stl_iterator.h:1099 (first declaration, via its template if any: stl_iterator.h:1099) -> interface: no
+                  semantic parent: ClassDecl __normal_iterator; specialized from: CXXMethod operator* @stl_iterator.h:1099
+                  declared result type `__gnu_cxx::__normal_iterator<int *, std::vector<int>>::reference` (Typedef)
+              - UnexposedExpr `__begin1` file extent rotation_test.cpp:28:16-28:17 (expansion extent 28:16-28:17) text `:`
+                    type `const __gnu_cxx::__normal_iterator<int *, std::vector<int>>` (Record), canonical `const __gnu_cxx::__normal_iterator<int *, std::vector<int>>`
+                    refers to VarDecl `__begin1` at rotation_test.cpp:28 (first declaration, via its template if any: rotation_test.cpp:28) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - DeclRefExpr `__begin1` file extent rotation_test.cpp:28:16-28:17 (expansion extent 28:16-28:17) text `:`
+                      type `std::vector<int>::iterator` (Auto), canonical `__gnu_cxx::__normal_iterator<int *, std::vector<int>>`
+                      refers to VarDecl `__begin1` at rotation_test.cpp:28 (first declaration, via its template if any: rotation_test.cpp:28) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              - UnexposedExpr `operator*` file extent rotation_test.cpp:28:16-28:17 (expansion extent 28:16-28:17) text `:`
+                    type `__gnu_cxx::__normal_iterator<int *, std::vector<int>>::reference (*)() const noexcept` (Pointer), canonical `int &(*)() const noexcept`
+                    refers to CXXMethod `operator*` at stl_iterator.h:1099 (first declaration, via its template if any: stl_iterator.h:1099) -> interface: no
+                    semantic parent: ClassDecl __normal_iterator; specialized from: CXXMethod operator* @stl_iterator.h:1099
+                - DeclRefExpr `operator*` file extent rotation_test.cpp:28:16-28:17 (expansion extent 28:16-28:17) text `:`
+                      type `__gnu_cxx::__normal_iterator<int *, std::vector<int>>::reference () const noexcept` (FunctionProto), canonical `int &() const noexcept`
+                      refers to CXXMethod `operator*` at stl_iterator.h:1099 (first declaration, via its template if any: stl_iterator.h:1099) -> interface: no
+                      semantic parent: ClassDecl __normal_iterator; specialized from: CXXMethod operator* @stl_iterator.h:1099
+        - UnexposedExpr `` file extent rotation_test.cpp:28:18-28:33 (expansion extent 28:18-28:33) text `shuffled ( 20 , 3 )`
+              type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+          - UnexposedExpr `` file extent rotation_test.cpp:28:18-28:33 (expansion extent 28:18-28:33) text `shuffled ( 20 , 3 )`
+                type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+            - UnexposedExpr `` file extent rotation_test.cpp:28:18-28:33 (expansion extent 28:18-28:33) text `shuffled ( 20 , 3 )`
+                  type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+              * CallExpr `shuffled` file extent rotation_test.cpp:28:18-28:33 (expansion extent 28:18-28:33) text `shuffled ( 20 , 3 )`
+                    type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+                    refers to FunctionDecl `shuffled` at pedagog.hpp:23 (first declaration, via its template if any: pedagog.hpp:23) -> interface: no
+                    semantic parent: Namespace pedagog; specialized from: -
+                    declared result type `std::vector<int>` (Elaborated)
+                - UnexposedExpr `shuffled` file extent rotation_test.cpp:28:18-28:26 (expansion extent 28:18-28:26) text `shuffled`
+                      type `std::vector<int> (*)(int, unsigned int)` (Pointer), canonical `std::vector<int> (*)(int, unsigned int)`
+                      refers to FunctionDecl `shuffled` at pedagog.hpp:23 (first declaration, via its template if any: pedagog.hpp:23) -> interface: no
+                      semantic parent: Namespace pedagog; specialized from: -
+                  - DeclRefExpr `shuffled` file extent rotation_test.cpp:28:18-28:26 (expansion extent 28:18-28:26) text `shuffled`
+                        type `std::vector<int> (int, unsigned int)` (FunctionProto), canonical `std::vector<int> (int, unsigned int)`
+                        refers to FunctionDecl `shuffled` at pedagog.hpp:23 (first declaration, via its template if any: pedagog.hpp:23) -> interface: no
+                        semantic parent: Namespace pedagog; specialized from: -
+                - IntegerLiteral `` file extent rotation_test.cpp:28:27-28:29 (expansion extent 28:27-28:29) text `20`
+                      type `int` (Int), canonical `int`
+                - UnexposedExpr `` file extent rotation_test.cpp:28:31-28:32 (expansion extent 28:31-28:32) text `3`
+                      type `unsigned int` (UInt), canonical `unsigned int`
+                  - IntegerLiteral `` file extent rotation_test.cpp:28:31-28:32 (expansion extent 28:31-28:32) text `3`
+                        type `int` (Int), canonical `int`
+        * CallExpr `insert` file extent rotation_test.cpp:28:35-28:46 (expansion extent 28:35-28:46) text `t . insert ( k )`
+              type `void` (Void), canonical `void`
+              refers to CXXMethod `insert` at avl.hpp:37 (first declaration, via its template if any: avl.hpp:37) -> interface: YES
+              semantic parent: ClassDecl AVL; specialized from: CXXMethod insert @avl.hpp:37
+              declared result type `void` (Void)
+          - MemberRefExpr `insert` file extent rotation_test.cpp:28:35-28:43 (expansion extent 28:35-28:43) text `t . insert`
+                type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                refers to CXXMethod `insert` at avl.hpp:37 (first declaration, via its template if any: avl.hpp:37) -> interface: YES
+                semantic parent: ClassDecl AVL; specialized from: CXXMethod insert @avl.hpp:37
+            - DeclRefExpr `t` file extent rotation_test.cpp:28:35-28:36 (expansion extent 28:35-28:36) text `t`
+                  type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                  refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - UnexposedExpr `k` file extent rotation_test.cpp:28:44-28:45 (expansion extent 28:44-28:45) text `k`
+                type `const int` (Unexposed), canonical `const int`
+                refers to VarDecl `k` at rotation_test.cpp:28 (first declaration, via its template if any: rotation_test.cpp:28) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+            - DeclRefExpr `k` file extent rotation_test.cpp:28:44-28:45 (expansion extent 28:44-28:45) text `k`
+                  type `int` (Int), canonical `int`
+                  refers to VarDecl `k` at rotation_test.cpp:28 (first declaration, via its template if any: rotation_test.cpp:28) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+
+[found] range-for-student (rotation_test.cpp:31, want CXXForRangeStmt)
+      * CXXForRangeStmt `` file extent rotation_test.cpp:31:5-34:6 (expansion extent 31:5-34:6) text `for ( int k : t ) { // @c range-for-student: CXXForRangeS...`
+        - VarDecl `k` file extent rotation_test.cpp:31:10-31:17 (expansion extent 31:10-31:17) text `int k :`
+              type `int` (Int), canonical `int`
+              refers to VarDecl `k` at rotation_test.cpp:31 (first declaration, via its template if any: rotation_test.cpp:31) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - UnexposedExpr `operator*` file extent rotation_test.cpp:31:16-31:17 (expansion extent 31:16-31:17) text `:`
+                type `int` (Unexposed), canonical `int`
+                refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+            - CallExpr `operator*` file extent rotation_test.cpp:31:16-31:17 (expansion extent 31:16-31:17) text `:`
+                  type `const int` (Unexposed), canonical `const int`
+                  refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                  semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+                  declared result type `const int &` (LValueReference)
+              - UnexposedExpr `__begin1` file extent rotation_test.cpp:31:16-31:17 (expansion extent 31:16-31:17) text `:`
+                    type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+                    refers to VarDecl `__begin1` at rotation_test.cpp:31 (first declaration, via its template if any: rotation_test.cpp:31) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - DeclRefExpr `__begin1` file extent rotation_test.cpp:31:16-31:17 (expansion extent 31:16-31:17) text `:`
+                      type `AVL<int>::iterator` (Auto), canonical `AVL<int>::iterator`
+                      refers to VarDecl `__begin1` at rotation_test.cpp:31 (first declaration, via its template if any: rotation_test.cpp:31) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              - UnexposedExpr `operator*` file extent rotation_test.cpp:31:16-31:17 (expansion extent 31:16-31:17) text `:`
+                    type `const int &(*)() const` (Pointer), canonical `const int &(*)() const`
+                    refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                    semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+                - DeclRefExpr `operator*` file extent rotation_test.cpp:31:16-31:17 (expansion extent 31:16-31:17) text `:`
+                      type `const int &() const` (FunctionProto), canonical `const int &() const`
+                      refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                      semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+        - DeclRefExpr `t` file extent rotation_test.cpp:31:18-31:19 (expansion extent 31:18-31:19) text `t`
+              type `AVL<int>` (Unexposed), canonical `AVL<int>`
+              refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+        - CompoundStmt `` file extent rotation_test.cpp:31:21-34:6 (expansion extent 31:21-34:6) text `{ // @c range-for-student: CXXForRangeStmt sorted = sorte...`
+
+[found] and-and (rotation_test.cpp:32, want BinaryOperator)
+          * BinaryOperator `` file extent rotation_test.cpp:32:9-32:36 (expansion extent 32:9-32:36) text `sorted = sorted && prev < k`
+                type `bool` (Bool), canonical `bool`
+                operator from tokens: Some("=")
+            - DeclRefExpr `sorted` file extent rotation_test.cpp:32:9-32:15 (expansion extent 32:9-32:15) text `sorted`
+                  type `bool` (Bool), canonical `bool`
+                  refers to VarDecl `sorted` at rotation_test.cpp:30 (first declaration, via its template if any: rotation_test.cpp:30) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+            * BinaryOperator `` file extent rotation_test.cpp:32:18-32:36 (expansion extent 32:18-32:36) text `sorted && prev < k`
+                  type `bool` (Bool), canonical `bool`
+                  operator from tokens: Some("&&")
+              - UnexposedExpr `sorted` file extent rotation_test.cpp:32:18-32:24 (expansion extent 32:18-32:24) text `sorted`
+                    type `bool` (Bool), canonical `bool`
+                    refers to VarDecl `sorted` at rotation_test.cpp:30 (first declaration, via its template if any: rotation_test.cpp:30) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - DeclRefExpr `sorted` file extent rotation_test.cpp:32:18-32:24 (expansion extent 32:18-32:24) text `sorted`
+                      type `bool` (Bool), canonical `bool`
+                      refers to VarDecl `sorted` at rotation_test.cpp:30 (first declaration, via its template if any: rotation_test.cpp:30) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              * BinaryOperator `` file extent rotation_test.cpp:32:28-32:36 (expansion extent 32:28-32:36) text `prev < k`
+                    type `bool` (Bool), canonical `bool`
+                    operator from tokens: Some("<")
+                - UnexposedExpr `prev` file extent rotation_test.cpp:32:28-32:32 (expansion extent 32:28-32:32) text `prev`
+                      type `int` (Int), canonical `int`
+                      refers to VarDecl `prev` at rotation_test.cpp:29 (first declaration, via its template if any: rotation_test.cpp:29) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                  - DeclRefExpr `prev` file extent rotation_test.cpp:32:28-32:32 (expansion extent 32:28-32:32) text `prev`
+                        type `int` (Int), canonical `int`
+                        refers to VarDecl `prev` at rotation_test.cpp:29 (first declaration, via its template if any: rotation_test.cpp:29) -> interface: no
+                        semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - UnexposedExpr `k` file extent rotation_test.cpp:32:35-32:36 (expansion extent 32:35-32:36) text `k`
+                      type `int` (Int), canonical `int`
+                      refers to VarDecl `k` at rotation_test.cpp:31 (first declaration, via its template if any: rotation_test.cpp:31) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                  - DeclRefExpr `k` file extent rotation_test.cpp:32:35-32:36 (expansion extent 32:35-32:36) text `k`
+                        type `int` (Int), canonical `int`
+                        refers to VarDecl `k` at rotation_test.cpp:31 (first declaration, via its template if any: rotation_test.cpp:31) -> interface: no
+                        semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+
+[found] iterator-ne (rotation_test.cpp:37, want CallExpr)
+      - ForStmt `` file extent rotation_test.cpp:37:5-37:63 (expansion extent 37:5-37:63) text `for ( auto it = t . begin ( ) ; it != t . end ( ) ; ++ it...`
+        - DeclStmt `` file extent rotation_test.cpp:37:10-37:30 (expansion extent 37:10-37:30) text `auto it = t . begin ( ) ;`
+          - VarDecl `it` file extent rotation_test.cpp:37:10-37:29 (expansion extent 37:10-37:29) text `auto it = t . begin ( )`
+                type `AVL<int>::iterator` (Auto), canonical `AVL<int>::iterator`
+                refers to VarDecl `it` at rotation_test.cpp:37 (first declaration, via its template if any: rotation_test.cpp:37) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+            - UnexposedExpr `` file extent rotation_test.cpp:37:20-37:29 (expansion extent 37:20-37:29) text `t . begin ( )`
+                  type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+              - UnexposedExpr `` file extent rotation_test.cpp:37:20-37:29 (expansion extent 37:20-37:29) text `t . begin ( )`
+                    type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+                * CallExpr `begin` file extent rotation_test.cpp:37:20-37:29 (expansion extent 37:20-37:29) text `t . begin ( )`
+                      type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+                      refers to CXXMethod `begin` at avl.hpp:48 (first declaration, via its template if any: avl.hpp:48) -> interface: YES
+                      semantic parent: ClassDecl AVL; specialized from: CXXMethod begin @avl.hpp:48
+                      declared result type `AVL<int>::iterator` (Record)
+                  - MemberRefExpr `begin` file extent rotation_test.cpp:37:20-37:27 (expansion extent 37:20-37:27) text `t . begin`
+                        type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                        refers to CXXMethod `begin` at avl.hpp:48 (first declaration, via its template if any: avl.hpp:48) -> interface: YES
+                        semantic parent: ClassDecl AVL; specialized from: CXXMethod begin @avl.hpp:48
+                    - UnexposedExpr `t` file extent rotation_test.cpp:37:20-37:21 (expansion extent 37:20-37:21) text `t`
+                          type `const AVL<int>` (Record), canonical `const AVL<int>`
+                          refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                      - DeclRefExpr `t` file extent rotation_test.cpp:37:20-37:21 (expansion extent 37:20-37:21) text `t`
+                            type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                            refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                            semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+        - UnexposedExpr `` file extent rotation_test.cpp:37:31-37:44 (expansion extent 37:31-37:44) text `it != t . end ( )`
+              type `bool` (Bool), canonical `bool`
+          * CallExpr `operator!=` file extent rotation_test.cpp:37:31-37:44 (expansion extent 37:31-37:44) text `it != t . end ( )`
+                type `bool` (Bool), canonical `bool`
+                refers to CXXMethod `operator!=` at avl.hpp:27 (first declaration, via its template if any: avl.hpp:27) -> interface: YES
+                semantic parent: ClassDecl iterator; specialized from: CXXMethod operator!= @avl.hpp:27
+                declared result type `bool` (Bool)
+            - UnexposedExpr `it` file extent rotation_test.cpp:37:31-37:33 (expansion extent 37:31-37:33) text `it`
+                  type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+                  refers to VarDecl `it` at rotation_test.cpp:37 (first declaration, via its template if any: rotation_test.cpp:37) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              - DeclRefExpr `it` file extent rotation_test.cpp:37:31-37:33 (expansion extent 37:31-37:33) text `it`
+                    type `AVL<int>::iterator` (Auto), canonical `AVL<int>::iterator`
+                    refers to VarDecl `it` at rotation_test.cpp:37 (first declaration, via its template if any: rotation_test.cpp:37) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+            - UnexposedExpr `operator!=` file extent rotation_test.cpp:37:34-37:36 (expansion extent 37:34-37:36) text `!=`
+                  type `bool (*)(const AVL<int>::iterator &) const` (Pointer), canonical `bool (*)(const AVL<int>::iterator &) const`
+                  refers to CXXMethod `operator!=` at avl.hpp:27 (first declaration, via its template if any: avl.hpp:27) -> interface: YES
+                  semantic parent: ClassDecl iterator; specialized from: CXXMethod operator!= @avl.hpp:27
+              - DeclRefExpr `operator!=` file extent rotation_test.cpp:37:34-37:36 (expansion extent 37:34-37:36) text `!=`
+                    type `bool (const AVL<int>::iterator &) const` (FunctionProto), canonical `bool (const AVL<int>::iterator &) const`
+                    refers to CXXMethod `operator!=` at avl.hpp:27 (first declaration, via its template if any: avl.hpp:27) -> interface: YES
+                    semantic parent: ClassDecl iterator; specialized from: CXXMethod operator!= @avl.hpp:27
+            - UnexposedExpr `` file extent rotation_test.cpp:37:37-37:44 (expansion extent 37:37-37:44) text `t . end ( )`
+                  type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+              - UnexposedExpr `` file extent rotation_test.cpp:37:37-37:44 (expansion extent 37:37-37:44) text `t . end ( )`
+                    type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+                - UnexposedExpr `` file extent rotation_test.cpp:37:37-37:44 (expansion extent 37:37-37:44) text `t . end ( )`
+                      type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+                  * CallExpr `end` file extent rotation_test.cpp:37:37-37:44 (expansion extent 37:37-37:44) text `t . end ( )`
+                        type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+                        refers to CXXMethod `end` at avl.hpp:49 (first declaration, via its template if any: avl.hpp:49) -> interface: YES
+                        semantic parent: ClassDecl AVL; specialized from: CXXMethod end @avl.hpp:49
+                        declared result type `AVL<int>::iterator` (Record)
+                    - MemberRefExpr `end` file extent rotation_test.cpp:37:37-37:42 (expansion extent 37:37-37:42) text `t . end`
+                          type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                          refers to CXXMethod `end` at avl.hpp:49 (first declaration, via its template if any: avl.hpp:49) -> interface: YES
+                          semantic parent: ClassDecl AVL; specialized from: CXXMethod end @avl.hpp:49
+                      - UnexposedExpr `t` file extent rotation_test.cpp:37:37-37:38 (expansion extent 37:37-37:38) text `t`
+                            type `const AVL<int>` (Record), canonical `const AVL<int>`
+                            refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                            semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                        - DeclRefExpr `t` file extent rotation_test.cpp:37:37-37:38 (expansion extent 37:37-37:38) text `t`
+                              type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                              refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+        * CallExpr `operator++` file extent rotation_test.cpp:37:46-37:50 (expansion extent 37:46-37:50) text `++ it`
+              type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+              refers to CXXMethod `operator++` at avl.hpp:26 (first declaration, via its template if any: avl.hpp:26) -> interface: YES
+              semantic parent: ClassDecl iterator; specialized from: CXXMethod operator++ @avl.hpp:26
+              declared result type `AVL<int>::iterator &` (LValueReference)
+          - DeclRefExpr `it` file extent rotation_test.cpp:37:48-37:50 (expansion extent 37:48-37:50) text `it`
+                type `AVL<int>::iterator` (Auto), canonical `AVL<int>::iterator`
+                refers to VarDecl `it` at rotation_test.cpp:37 (first declaration, via its template if any: rotation_test.cpp:37) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - UnexposedExpr `operator++` file extent rotation_test.cpp:37:46-37:48 (expansion extent 37:46-37:48) text `++`
+                type `AVL<int>::iterator &(*)()` (Pointer), canonical `AVL<int>::iterator &(*)()`
+                refers to CXXMethod `operator++` at avl.hpp:26 (first declaration, via its template if any: avl.hpp:26) -> interface: YES
+                semantic parent: ClassDecl iterator; specialized from: CXXMethod operator++ @avl.hpp:26
+            - DeclRefExpr `operator++` file extent rotation_test.cpp:37:46-37:48 (expansion extent 37:46-37:48) text `++`
+                  type `AVL<int>::iterator &()` (FunctionProto), canonical `AVL<int>::iterator &()`
+                  refers to CXXMethod `operator++` at avl.hpp:26 (first declaration, via its template if any: avl.hpp:26) -> interface: YES
+                  semantic parent: ClassDecl iterator; specialized from: CXXMethod operator++ @avl.hpp:26
+        - CompoundAssignOperator `` file extent rotation_test.cpp:37:52-37:63 (expansion extent 37:52-37:63) text `seen += * it`
+              type `int` (Int), canonical `int`
+              operator from tokens: Some("+=")
+          - DeclRefExpr `seen` file extent rotation_test.cpp:37:52-37:56 (expansion extent 37:52-37:56) text `seen`
+                type `int` (Int), canonical `int`
+                refers to VarDecl `seen` at rotation_test.cpp:36 (first declaration, via its template if any: rotation_test.cpp:36) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - UnexposedExpr `operator*` file extent rotation_test.cpp:37:60-37:63 (expansion extent 37:60-37:63) text `* it`
+                type `int` (Unexposed), canonical `int`
+                refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+            * CallExpr `operator*` file extent rotation_test.cpp:37:60-37:63 (expansion extent 37:60-37:63) text `* it`
+                  type `const int` (Unexposed), canonical `const int`
+                  refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                  semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+                  declared result type `const int &` (LValueReference)
+              - UnexposedExpr `it` file extent rotation_test.cpp:37:61-37:63 (expansion extent 37:61-37:63) text `it`
+                    type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+                    refers to VarDecl `it` at rotation_test.cpp:37 (first declaration, via its template if any: rotation_test.cpp:37) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - DeclRefExpr `it` file extent rotation_test.cpp:37:61-37:63 (expansion extent 37:61-37:63) text `it`
+                      type `AVL<int>::iterator` (Auto), canonical `AVL<int>::iterator`
+                      refers to VarDecl `it` at rotation_test.cpp:37 (first declaration, via its template if any: rotation_test.cpp:37) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              - UnexposedExpr `operator*` file extent rotation_test.cpp:37:60-37:61 (expansion extent 37:60-37:61) text `*`
+                    type `const int &(*)() const` (Pointer), canonical `const int &(*)() const`
+                    refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                    semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+                - DeclRefExpr `operator*` file extent rotation_test.cpp:37:60-37:61 (expansion extent 37:60-37:61) text `*`
+                      type `const int &() const` (FunctionProto), canonical `const int &() const`
+                      refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                      semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+
+[found] operator-shift (rotation_test.cpp:40, want CallExpr)
+      * CallExpr `operator<<` file extent rotation_test.cpp:40:5-40:13 (expansion extent 40:5-40:13) text `out << t`
+            type `std::ostream` (Elaborated), canonical `std::basic_ostream<char>`
+            refers to FunctionDecl `operator<<` at avl.tpp:25 (first declaration, via its template if any: avl.hpp:63) -> interface: YES
+            semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: FunctionTemplate operator<< @avl.tpp:25
+            declared result type `std::ostream &` (LValueReference)
+        - UnexposedExpr `out` file extent rotation_test.cpp:40:5-40:8 (expansion extent 40:5-40:8) text `out`
+              type `std::ostream` (Elaborated), canonical `std::basic_ostream<char>`
+              refers to VarDecl `out` at rotation_test.cpp:39 (first declaration, via its template if any: rotation_test.cpp:39) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - DeclRefExpr `out` file extent rotation_test.cpp:40:5-40:8 (expansion extent 40:5-40:8) text `out`
+                type `std::ostringstream` (Elaborated), canonical `std::basic_ostringstream<char>`
+                refers to VarDecl `out` at rotation_test.cpp:39 (first declaration, via its template if any: rotation_test.cpp:39) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+        - UnexposedExpr `operator<<` file extent rotation_test.cpp:40:9-40:11 (expansion extent 40:9-40:11) text `<<`
+              type `std::ostream &(*)(std::ostream &, const AVL<int> &)` (Pointer), canonical `std::basic_ostream<char> &(*)(std::basic_ostream<char> &, const AVL<int> &)`
+              refers to FunctionDecl `operator<<` at avl.tpp:25 (first declaration, via its template if any: avl.hpp:63) -> interface: YES
+              semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: FunctionTemplate operator<< @avl.tpp:25
+          - DeclRefExpr `operator<<` file extent rotation_test.cpp:40:9-40:11 (expansion extent 40:9-40:11) text `<<`
+                type `std::ostream &(std::ostream &, const AVL<int> &)` (FunctionProto), canonical `std::basic_ostream<char> &(std::basic_ostream<char> &, const AVL<int> &)`
+                refers to FunctionDecl `operator<<` at avl.tpp:25 (first declaration, via its template if any: avl.hpp:63) -> interface: YES
+                semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: FunctionTemplate operator<< @avl.tpp:25
+        - UnexposedExpr `t` file extent rotation_test.cpp:40:12-40:13 (expansion extent 40:12-40:13) text `t`
+              type `const AVL<int>` (Unexposed), canonical `const AVL<int>`
+              refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - DeclRefExpr `t` file extent rotation_test.cpp:40:12-40:13 (expansion extent 40:12-40:13) text `t`
+                type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+
+[found] auto-from-call (rotation_test.cpp:42, want VarDecl)
+      - DeclStmt `` file extent rotation_test.cpp:42:5-42:23 (expansion extent 42:5-42:23) text `auto n = t . size ( ) ;`
+        * VarDecl `n` file extent rotation_test.cpp:42:5-42:22 (expansion extent 42:5-42:22) text `auto n = t . size ( )`
+              type `std::size_t` (Auto), canonical `unsigned long`
+              refers to VarDecl `n` at rotation_test.cpp:42 (first declaration, via its template if any: rotation_test.cpp:42) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - CallExpr `size` file extent rotation_test.cpp:42:14-42:22 (expansion extent 42:14-42:22) text `t . size ( )`
+                type `std::size_t` (Elaborated), canonical `unsigned long`
+                refers to CXXMethod `size` at avl.hpp:40 (first declaration, via its template if any: avl.hpp:40) -> interface: YES
+                semantic parent: ClassDecl AVL; specialized from: CXXMethod size @avl.hpp:40
+                declared result type `std::size_t` (Elaborated)
+            - MemberRefExpr `size` file extent rotation_test.cpp:42:14-42:20 (expansion extent 42:14-42:20) text `t . size`
+                  type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                  refers to CXXMethod `size` at avl.hpp:40 (first declaration, via its template if any: avl.hpp:40) -> interface: YES
+                  semantic parent: ClassDecl AVL; specialized from: CXXMethod size @avl.hpp:40
+              - UnexposedExpr `t` file extent rotation_test.cpp:42:14-42:15 (expansion extent 42:14-42:15) text `t`
+                    type `const AVL<int>` (Record), canonical `const AVL<int>`
+                    refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - DeclRefExpr `t` file extent rotation_test.cpp:42:14-42:15 (expansion extent 42:14-42:15) text `t`
+                      type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                      refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+
+[found] auto-iterator (rotation_test.cpp:43, want VarDecl)
+      - DeclStmt `` file extent rotation_test.cpp:43:5-43:25 (expansion extent 43:5-43:25) text `auto it = t . begin ( ) ;`
+        * VarDecl `it` file extent rotation_test.cpp:43:5-43:24 (expansion extent 43:5-43:24) text `auto it = t . begin ( )`
+              type `AVL<int>::iterator` (Auto), canonical `AVL<int>::iterator`
+              refers to VarDecl `it` at rotation_test.cpp:43 (first declaration, via its template if any: rotation_test.cpp:43) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - UnexposedExpr `` file extent rotation_test.cpp:43:15-43:24 (expansion extent 43:15-43:24) text `t . begin ( )`
+                type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+            - UnexposedExpr `` file extent rotation_test.cpp:43:15-43:24 (expansion extent 43:15-43:24) text `t . begin ( )`
+                  type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+              - CallExpr `begin` file extent rotation_test.cpp:43:15-43:24 (expansion extent 43:15-43:24) text `t . begin ( )`
+                    type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+                    refers to CXXMethod `begin` at avl.hpp:48 (first declaration, via its template if any: avl.hpp:48) -> interface: YES
+                    semantic parent: ClassDecl AVL; specialized from: CXXMethod begin @avl.hpp:48
+                    declared result type `AVL<int>::iterator` (Record)
+                - MemberRefExpr `begin` file extent rotation_test.cpp:43:15-43:22 (expansion extent 43:15-43:22) text `t . begin`
+                      type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                      refers to CXXMethod `begin` at avl.hpp:48 (first declaration, via its template if any: avl.hpp:48) -> interface: YES
+                      semantic parent: ClassDecl AVL; specialized from: CXXMethod begin @avl.hpp:48
+                  - UnexposedExpr `t` file extent rotation_test.cpp:43:15-43:16 (expansion extent 43:15-43:16) text `t`
+                        type `const AVL<int>` (Record), canonical `const AVL<int>`
+                        refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                        semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                    - DeclRefExpr `t` file extent rotation_test.cpp:43:15-43:16 (expansion extent 43:15-43:16) text `t`
+                          type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                          refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+
+[found] conditional (rotation_test.cpp:44, want ConditionalOperator)
+      - DeclStmt `` file extent rotation_test.cpp:44:5-44:59 (expansion extent 44:5-44:59) text `const char * shape = t . height ( ) > 4 ? "tall" : "short" ;`
+        - VarDecl `shape` file extent rotation_test.cpp:44:5-44:58 (expansion extent 44:5-44:58) text `const char * shape = t . height ( ) > 4 ? "tall" : "short"`
+              type `const char *` (Pointer), canonical `const char *`
+              refers to VarDecl `shape` at rotation_test.cpp:44 (first declaration, via its template if any: rotation_test.cpp:44) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          * ConditionalOperator `` file extent rotation_test.cpp:44:25-44:58 (expansion extent 44:25-44:58) text `t . height ( ) > 4 ? "tall" : "short"`
+                type `const char *` (Pointer), canonical `const char *`
+            - BinaryOperator `` file extent rotation_test.cpp:44:25-44:39 (expansion extent 44:25-44:39) text `t . height ( ) > 4`
+                  type `bool` (Bool), canonical `bool`
+                  operator from tokens: Some(">")
+              - CallExpr `height` file extent rotation_test.cpp:44:25-44:35 (expansion extent 44:25-44:35) text `t . height ( )`
+                    type `int` (Int), canonical `int`
+                    refers to CXXMethod `height` at avl.hpp:41 (first declaration, via its template if any: avl.hpp:41) -> interface: YES
+                    semantic parent: ClassDecl AVL; specialized from: CXXMethod height @avl.hpp:41
+                    declared result type `int` (Int)
+                - MemberRefExpr `height` file extent rotation_test.cpp:44:25-44:33 (expansion extent 44:25-44:33) text `t . height`
+                      type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                      refers to CXXMethod `height` at avl.hpp:41 (first declaration, via its template if any: avl.hpp:41) -> interface: YES
+                      semantic parent: ClassDecl AVL; specialized from: CXXMethod height @avl.hpp:41
+                  - UnexposedExpr `t` file extent rotation_test.cpp:44:25-44:26 (expansion extent 44:25-44:26) text `t`
+                        type `const AVL<int>` (Record), canonical `const AVL<int>`
+                        refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                        semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                    - DeclRefExpr `t` file extent rotation_test.cpp:44:25-44:26 (expansion extent 44:25-44:26) text `t`
+                          type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                          refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              - IntegerLiteral `` file extent rotation_test.cpp:44:38-44:39 (expansion extent 44:38-44:39) text `4`
+                    type `int` (Int), canonical `int`
+            - UnexposedExpr `` file extent rotation_test.cpp:44:42-44:48 (expansion extent 44:42-44:48) text `"tall"`
+                  type `const char *` (Pointer), canonical `const char *`
+              - StringLiteral `"tall"` file extent rotation_test.cpp:44:42-44:48 (expansion extent 44:42-44:48) text `"tall"`
+                    type `const char[5]` (ConstantArray), canonical `const char[5]`
+            - UnexposedExpr `` file extent rotation_test.cpp:44:51-44:58 (expansion extent 44:51-44:58) text `"short"`
+                  type `const char *` (Pointer), canonical `const char *`
+              - StringLiteral `"short"` file extent rotation_test.cpp:44:51-44:58 (expansion extent 44:51-44:58) text `"short"`
+                    type `const char[6]` (ConstantArray), canonical `const char[6]`
+
+[found] lambda-template-callback (rotation_test.cpp:47, want LambdaExpr)
+      - CallExpr `for_each` file extent rotation_test.cpp:47:5-47:52 (expansion extent 47:5-47:52) text `t . for_each ( [ & ] ( const int & k ) { visited += k ; } )`
+            type `void` (Void), canonical `void`
+            refers to CXXMethod `for_each` at avl.hpp:52 (first declaration, via its template if any: avl.hpp:52) -> interface: YES
+            semantic parent: ClassDecl AVL; specialized from: FunctionTemplate for_each @avl.hpp:52
+            declared result type `void` (Void)
+        - MemberRefExpr `for_each` file extent rotation_test.cpp:47:5-47:15 (expansion extent 47:5-47:15) text `t . for_each`
+              type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+              refers to CXXMethod `for_each` at avl.hpp:52 (first declaration, via its template if any: avl.hpp:52) -> interface: YES
+              semantic parent: ClassDecl AVL; specialized from: FunctionTemplate for_each @avl.hpp:52
+          - UnexposedExpr `t` file extent rotation_test.cpp:47:5-47:6 (expansion extent 47:5-47:6) text `t`
+                type `const AVL<int>` (Record), canonical `const AVL<int>`
+                refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+            - DeclRefExpr `t` file extent rotation_test.cpp:47:5-47:6 (expansion extent 47:5-47:6) text `t`
+                  type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                  refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+        * LambdaExpr `` file extent rotation_test.cpp:47:16-47:51 (expansion extent 47:16-47:51) text `[ & ] ( const int & k ) { visited += k ; }`
+              type `(lambda at tests/rotation_test.cpp:47:16)` (Record), canonical `(lambda at tests/rotation_test.cpp:47:16)`
+          - ParmDecl `k` file extent rotation_test.cpp:47:20-47:32 (expansion extent 47:20-47:32) text `const int & k`
+                type `const int &` (LValueReference), canonical `const int &`
+                refers to ParmDecl `k` at rotation_test.cpp:47 (first declaration, via its template if any: rotation_test.cpp:47) -> interface: no
+                semantic parent: CXXMethod operator(); specialized from: -
+          - CompoundStmt `` file extent rotation_test.cpp:47:34-47:51 (expansion extent 47:34-47:51) text `{ visited += k ; }`
+            - CompoundAssignOperator `` file extent rotation_test.cpp:47:36-47:48 (expansion extent 47:36-47:48) text `visited += k`
+                  type `int` (Int), canonical `int`
+                  operator from tokens: Some("+=")
+              - DeclRefExpr `visited` file extent rotation_test.cpp:47:36-47:43 (expansion extent 47:36-47:43) text `visited`
+                    type `int` (Int), canonical `int`
+                    refers to VarDecl `visited` at rotation_test.cpp:46 (first declaration, via its template if any: rotation_test.cpp:46) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              - UnexposedExpr `k` file extent rotation_test.cpp:47:47-47:48 (expansion extent 47:47-47:48) text `k`
+                    type `int` (Int), canonical `int`
+                    refers to ParmDecl `k` at rotation_test.cpp:47 (first declaration, via its template if any: rotation_test.cpp:47) -> interface: no
+                    semantic parent: CXXMethod operator(); specialized from: -
+                - DeclRefExpr `k` file extent rotation_test.cpp:47:47-47:48 (expansion extent 47:47-47:48) text `k`
+                      type `const int` (Int), canonical `const int`
+                      refers to ParmDecl `k` at rotation_test.cpp:47 (first declaration, via its template if any: rotation_test.cpp:47) -> interface: no
+                      semantic parent: CXXMethod operator(); specialized from: -
+
+[found] lambda-function-callback (rotation_test.cpp:48, want LambdaExpr)
+      - UnexposedExpr `` file extent rotation_test.cpp:48:5-48:76 (expansion extent 48:5-48:76) text `t . visit ( [ & visited ] ( const int & k ) { EXPECT_TRUE...`
+            type `void` (Void), canonical `void`
+        - CallExpr `visit` file extent rotation_test.cpp:48:5-48:76 (expansion extent 48:5-48:76) text `t . visit ( [ & visited ] ( const int & k ) { EXPECT_TRUE...`
+              type `void` (Void), canonical `void`
+              refers to CXXMethod `visit` at avl.hpp:53 (first declaration, via its template if any: avl.hpp:53) -> interface: YES
+              semantic parent: ClassDecl AVL; specialized from: CXXMethod visit @avl.hpp:53
+              declared result type `void` (Void)
+          - MemberRefExpr `visit` file extent rotation_test.cpp:48:5-48:12 (expansion extent 48:5-48:12) text `t . visit`
+                type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                refers to CXXMethod `visit` at avl.hpp:53 (first declaration, via its template if any: avl.hpp:53) -> interface: YES
+                semantic parent: ClassDecl AVL; specialized from: CXXMethod visit @avl.hpp:53
+            - UnexposedExpr `t` file extent rotation_test.cpp:48:5-48:6 (expansion extent 48:5-48:6) text `t`
+                  type `const AVL<int>` (Record), canonical `const AVL<int>`
+                  refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              - DeclRefExpr `t` file extent rotation_test.cpp:48:5-48:6 (expansion extent 48:5-48:6) text `t`
+                    type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                    refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - UnexposedExpr `` file extent rotation_test.cpp:48:13-48:75 (expansion extent 48:13-48:75) text `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ;...`
+                type `const std::function<void (const int &)>` (Elaborated), canonical `const std::function<void (const int &)>`
+            - UnexposedExpr `` file extent rotation_test.cpp:48:13-48:75 (expansion extent 48:13-48:75) text `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ;...`
+                  type `const std::function<void (const int &)>` (Elaborated), canonical `const std::function<void (const int &)>`
+              - UnexposedExpr `` file extent rotation_test.cpp:48:13-48:75 (expansion extent 48:13-48:75) text `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ;...`
+                    type `std::function<void (const int &)>` (Elaborated), canonical `std::function<void (const int &)>`
+                - UnexposedExpr `function` file extent rotation_test.cpp:48:13-48:75 (expansion extent 48:13-48:75) text `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ;...`
+                      type `std::function<void (const int &)>` (Elaborated), canonical `std::function<void (const int &)>`
+                      refers to CXXConstructor `function` at std_function.h:435 (first declaration, via its template if any: std_function.h:435) -> interface: no
+                      semantic parent: ClassDecl function; specialized from: FunctionTemplate function @std_function.h:435
+                  - CallExpr `function` file extent rotation_test.cpp:48:13-48:75 (expansion extent 48:13-48:75) text `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ;...`
+                        type `std::function<void (const int &)>` (Elaborated), canonical `std::function<void (const int &)>`
+                        refers to CXXConstructor `function` at std_function.h:435 (first declaration, via its template if any: std_function.h:435) -> interface: no
+                        semantic parent: ClassDecl function; specialized from: FunctionTemplate function @std_function.h:435
+                        declared result type `void` (Void)
+                    - UnexposedExpr `` file extent rotation_test.cpp:48:13-48:75 (expansion extent 48:13-48:75) text `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ;...`
+                          type `(lambda at tests/rotation_test.cpp:48:13)` (Record), canonical `(lambda at tests/rotation_test.cpp:48:13)`
+                      * LambdaExpr `` file extent rotation_test.cpp:48:13-48:75 (expansion extent 48:13-48:75) text `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ;...`
+                            type `(lambda at tests/rotation_test.cpp:48:13)` (Record), canonical `(lambda at tests/rotation_test.cpp:48:13)`
+                        - VariableRef `visited` file extent rotation_test.cpp:48:15-48:22 (expansion extent 48:15-48:22) text `visited`
+                              type `int` (Int), canonical `int`
+                              refers to VarDecl `visited` at rotation_test.cpp:46 (first declaration, via its template if any: rotation_test.cpp:46) -> interface: no
+                              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                        - ParmDecl `k` file extent rotation_test.cpp:48:24-48:36 (expansion extent 48:24-48:36) text `const int & k`
+                              type `const int &` (LValueReference), canonical `const int &`
+                              refers to ParmDecl `k` at rotation_test.cpp:48 (first declaration, via its template if any: rotation_test.cpp:48) -> interface: no
+                              semantic parent: CXXMethod operator(); specialized from: -
+                        - CompoundStmt `` file extent rotation_test.cpp:48:38-48:75 (expansion extent 48:38-48:75) text `{ EXPECT_TRUE ( k > 0 ) ; visited -= k ; }`
+                          - CallExpr `expect_true` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                type `bool` (Bool), canonical `bool`
+                                refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                                semantic parent: Namespace pedagog; specialized from: -
+                                declared result type `bool` (Bool)
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - UnexposedExpr `expect_true` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                type `bool (*)(const char *, int, const char *, bool, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, bool, const char *)`
+                                refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                                semantic parent: Namespace pedagog; specialized from: -
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - DeclRefExpr `expect_true` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                type `bool (const char *, int, const char *, bool, const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, bool, const char *)`
+                                refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                                semantic parent: Namespace pedagog; specialized from: -
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - NamespaceRef `pedagog` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                                semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - UnexposedExpr `` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                type `const char *` (Pointer), canonical `const char *`
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                type `const char[24]` (ConstantArray), canonical `const char[24]`
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - IntegerLiteral `` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                type `int` (Int), canonical `int`
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - UnexposedExpr `` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                type `const char *` (Pointer), canonical `const char *`
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - StringLiteral `"k > 0"` file extent rotation_test.cpp:48:40-48:58 (expansion extent 48:40-48:58) text `EXPECT_TRUE ( k > 0 )`
+                                type `const char[6]` (ConstantArray), canonical `const char[6]`
+                                inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                          - BinaryOperator `` file extent rotation_test.cpp:48:52-48:57 (expansion extent 48:40-48:40) text `k > 0`
+                                type `bool` (Bool), canonical `bool`
+                                operator from tokens: Some(">")
+                                inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                          - UnexposedExpr `k` file extent rotation_test.cpp:48:52-48:53 (expansion extent 48:40-48:40) text `k`
+                                type `int` (Int), canonical `int`
+                                refers to ParmDecl `k` at rotation_test.cpp:48 (first declaration, via its template if any: rotation_test.cpp:48) -> interface: no
+                                semantic parent: CXXMethod operator(); specialized from: -
+                                inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                          - DeclRefExpr `k` file extent rotation_test.cpp:48:52-48:53 (expansion extent 48:40-48:40) text `k`
+                                type `const int` (Int), canonical `const int`
+                                refers to ParmDecl `k` at rotation_test.cpp:48 (first declaration, via its template if any: rotation_test.cpp:48) -> interface: no
+                                semantic parent: CXXMethod operator(); specialized from: -
+                                inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                          - IntegerLiteral `` file extent rotation_test.cpp:48:56-48:57 (expansion extent 48:40-48:40) text `0`
+                                type `int` (Int), canonical `int`
+                                inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                          - CompoundAssignOperator `` file extent rotation_test.cpp:48:60-48:72 (expansion extent 48:60-48:72) text `visited -= k`
+                                type `int` (Int), canonical `int`
+                                operator from tokens: Some("-=")
+                          - DeclRefExpr `visited` file extent rotation_test.cpp:48:60-48:67 (expansion extent 48:60-48:67) text `visited`
+                                type `int` (Int), canonical `int`
+                                refers to VarDecl `visited` at rotation_test.cpp:46 (first declaration, via its template if any: rotation_test.cpp:46) -> interface: no
+                                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                          - UnexposedExpr `k` file extent rotation_test.cpp:48:71-48:72 (expansion extent 48:71-48:72) text `k`
+                                type `int` (Int), canonical `int`
+                                refers to ParmDecl `k` at rotation_test.cpp:48 (first declaration, via its template if any: rotation_test.cpp:48) -> interface: no
+                                semantic parent: CXXMethod operator(); specialized from: -
+                          - DeclRefExpr `k` file extent rotation_test.cpp:48:71-48:72 (expansion extent 48:71-48:72) text `k`
+                                type `const int` (Int), canonical `const int`
+                                refers to ParmDecl `k` at rotation_test.cpp:48 (first declaration, via its template if any: rotation_test.cpp:48) -> interface: no
+                                semantic parent: CXXMethod operator(); specialized from: -
+
+[found] switch (rotation_test.cpp:50, want SwitchStmt)
+      * SwitchStmt `` file extent rotation_test.cpp:50:5-56:6 (expansion extent 50:5-56:6) text `switch ( t . size ( ) % 3 ) { // @c switch: SwitchStmt ca...`
+        - BinaryOperator `` file extent rotation_test.cpp:50:13-50:25 (expansion extent 50:13-50:25) text `t . size ( ) % 3`
+              type `unsigned long` (ULong), canonical `unsigned long`
+              operator from tokens: Some("%")
+          - CallExpr `size` file extent rotation_test.cpp:50:13-50:21 (expansion extent 50:13-50:21) text `t . size ( )`
+                type `std::size_t` (Elaborated), canonical `unsigned long`
+                refers to CXXMethod `size` at avl.hpp:40 (first declaration, via its template if any: avl.hpp:40) -> interface: YES
+                semantic parent: ClassDecl AVL; specialized from: CXXMethod size @avl.hpp:40
+                declared result type `std::size_t` (Elaborated)
+            - MemberRefExpr `size` file extent rotation_test.cpp:50:13-50:19 (expansion extent 50:13-50:19) text `t . size`
+                  type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                  refers to CXXMethod `size` at avl.hpp:40 (first declaration, via its template if any: avl.hpp:40) -> interface: YES
+                  semantic parent: ClassDecl AVL; specialized from: CXXMethod size @avl.hpp:40
+              - UnexposedExpr `t` file extent rotation_test.cpp:50:13-50:14 (expansion extent 50:13-50:14) text `t`
+                    type `const AVL<int>` (Record), canonical `const AVL<int>`
+                    refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - DeclRefExpr `t` file extent rotation_test.cpp:50:13-50:14 (expansion extent 50:13-50:14) text `t`
+                      type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                      refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - UnexposedExpr `` file extent rotation_test.cpp:50:24-50:25 (expansion extent 50:24-50:25) text `3`
+                type `unsigned long` (ULong), canonical `unsigned long`
+            - IntegerLiteral `` file extent rotation_test.cpp:50:24-50:25 (expansion extent 50:24-50:25) text `3`
+                  type `int` (Int), canonical `int`
+        - CompoundStmt `` file extent rotation_test.cpp:50:27-56:6 (expansion extent 50:27-56:6) text `{ // @c switch: SwitchStmt case 0 : // @c case: CaseStmt ...`
+
+[found] case (rotation_test.cpp:51, want CaseStmt)
+          * CaseStmt `` file extent rotation_test.cpp:51:5-52:26 (expansion extent 51:5-52:26) text `case 0 : // @c case: CaseStmt EXPECT_EQ ( n , 21u )`
+            - UnexposedExpr `` file extent rotation_test.cpp:51:10-51:11 (expansion extent 51:10-51:11) text `0`
+                  type `unsigned long` (ULong), canonical `unsigned long`
+              - IntegerLiteral `` file extent rotation_test.cpp:51:10-51:11 (expansion extent 51:10-51:11) text `0`
+                    type `int` (Int), canonical `int`
+
+[found] or-or-in-check (rotation_test.cpp:55, want BinaryOperator)
+            - UnexposedExpr `` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                  type `bool` (Bool), canonical `bool`
+                  inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+              - CallExpr `expect_true` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                    type `bool` (Bool), canonical `bool`
+                    refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                    semantic parent: Namespace pedagog; specialized from: -
+                    declared result type `bool` (Bool)
+                    inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                - UnexposedExpr `expect_true` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                      type `bool (*)(const char *, int, const char *, bool, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, bool, const char *)`
+                      refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                      semantic parent: Namespace pedagog; specialized from: -
+                      inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                  - DeclRefExpr `expect_true` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                        type `bool (const char *, int, const char *, bool, const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, bool, const char *)`
+                        refers to FunctionDecl `expect_true` at pedagog.hpp:21 (first declaration, via its template if any: pedagog.hpp:21) -> interface: no
+                        semantic parent: Namespace pedagog; specialized from: -
+                        inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                    - NamespaceRef `pedagog` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                          refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                          semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                          inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                - UnexposedExpr `` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                      type `const char *` (Pointer), canonical `const char *`
+                      inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                  - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                        type `const char[24]` (ConstantArray), canonical `const char[24]`
+                        inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                - IntegerLiteral `` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                      type `int` (Int), canonical `int`
+                      inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                - UnexposedExpr `` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                      type `const char *` (Pointer), canonical `const char *`
+                      inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                  - StringLiteral `"t.contains(5) || t.empty()"` file extent rotation_test.cpp:55:9-55:48 (expansion extent 55:9-55:48) text `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )`
+                        type `const char[27]` (ConstantArray), canonical `const char[27]`
+                        inside macro EXPECT_TRUE arg #0 (expansion==spelling)
+                * BinaryOperator `` file extent rotation_test.cpp:55:21-55:47 (expansion extent 55:9-55:9) text `t . contains ( 5 ) || t . empty ( )`
+                      type `bool` (Bool), canonical `bool`
+                      operator from tokens: Some("||")
+                      inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                  - CallExpr `contains` file extent rotation_test.cpp:55:21-55:34 (expansion extent 55:9-55:9) text `t . contains ( 5 )`
+                        type `bool` (Bool), canonical `bool`
+                        refers to CXXMethod `contains` at avl.hpp:39 (first declaration, via its template if any: avl.hpp:39) -> interface: YES
+                        semantic parent: ClassDecl AVL; specialized from: CXXMethod contains @avl.hpp:39
+                        declared result type `bool` (Bool)
+                        inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                    - MemberRefExpr `contains` file extent rotation_test.cpp:55:21-55:31 (expansion extent 55:9-55:9) text `t . contains`
+                          type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                          refers to CXXMethod `contains` at avl.hpp:39 (first declaration, via its template if any: avl.hpp:39) -> interface: YES
+                          semantic parent: ClassDecl AVL; specialized from: CXXMethod contains @avl.hpp:39
+                          inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                      - UnexposedExpr `t` file extent rotation_test.cpp:55:21-55:22 (expansion extent 55:9-55:9) text `t`
+                            type `const AVL<int>` (Record), canonical `const AVL<int>`
+                            refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                            semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                            inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                        - DeclRefExpr `t` file extent rotation_test.cpp:55:21-55:22 (expansion extent 55:9-55:9) text `t`
+                              type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                              refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                              inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                    - UnexposedExpr `` file extent rotation_test.cpp:55:32-55:33 (expansion extent 55:9-55:9) text `5`
+                          type `const int` (Int), canonical `const int`
+                          inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                      - UnexposedExpr `` file extent rotation_test.cpp:55:32-55:33 (expansion extent 55:9-55:9) text `5`
+                            type `const int` (Int), canonical `const int`
+                            inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                        - IntegerLiteral `` file extent rotation_test.cpp:55:32-55:33 (expansion extent 55:9-55:9) text `5`
+                              type `int` (Int), canonical `int`
+                              inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                  - CallExpr `empty` file extent rotation_test.cpp:55:38-55:47 (expansion extent 55:9-55:9) text `t . empty ( )`
+                        type `bool` (Bool), canonical `bool`
+                        refers to CXXMethod `empty` at avl.hpp:42 (first declaration, via its template if any: avl.hpp:42) -> interface: YES
+                        semantic parent: ClassDecl AVL; specialized from: CXXMethod empty @avl.hpp:42
+                        declared result type `bool` (Bool)
+                        inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                    - MemberRefExpr `empty` file extent rotation_test.cpp:55:38-55:45 (expansion extent 55:9-55:9) text `t . empty`
+                          type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                          refers to CXXMethod `empty` at avl.hpp:42 (first declaration, via its template if any: avl.hpp:42) -> interface: YES
+                          semantic parent: ClassDecl AVL; specialized from: CXXMethod empty @avl.hpp:42
+                          inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                      - UnexposedExpr `t` file extent rotation_test.cpp:55:38-55:39 (expansion extent 55:9-55:9) text `t`
+                            type `const AVL<int>` (Record), canonical `const AVL<int>`
+                            refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                            semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                            inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+                        - DeclRefExpr `t` file extent rotation_test.cpp:55:38-55:39 (expansion extent 55:9-55:9) text `t`
+                              type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                              refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                              inside macro EXPECT_TRUE arg #0 (spelled in macro arg)
+
+[found] try (rotation_test.cpp:59, want CXXTryStmt)
+      * CXXTryStmt `` file extent rotation_test.cpp:59:5-63:6 (expansion extent 59:5-63:6) text `try { // @c try: CXXTryStmt ( void ) empty . min ( ) ; } ...`
+        - CompoundStmt `` file extent rotation_test.cpp:59:9-61:6 (expansion extent 59:9-61:6) text `{ // @c try: CXXTryStmt ( void ) empty . min ( ) ; }`
+
+[found] catch (rotation_test.cpp:61, want CXXCatchStmt)
+        * CXXCatchStmt `` file extent rotation_test.cpp:61:7-63:6 (expansion extent 61:7-63:6) text `catch ( const std :: out_of_range & e ) { // @c catch: CX...`
+          - VarDecl `e` file extent rotation_test.cpp:61:14-61:40 (expansion extent 61:14-61:40) text `const std :: out_of_range & e`
+                type `const std::out_of_range &` (LValueReference), canonical `const std::out_of_range &`
+                refers to VarDecl `e` at rotation_test.cpp:61 (first declaration, via its template if any: rotation_test.cpp:61) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+            - NamespaceRef `std` file extent rotation_test.cpp:61:20-61:23 (expansion extent 61:20-61:23) text `std`
+                  refers to Namespace `std` at functional:79 (first declaration, via its template if any: c++config.h:306) -> interface: no
+                  semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+            - TypeRef `class std::out_of_range` file extent rotation_test.cpp:61:25-61:37 (expansion extent 61:25-61:37) text `out_of_range`
+                  type `std::out_of_range` (Record), canonical `std::out_of_range`
+                  refers to ClassDecl `out_of_range` at stdexcept:200 (first declaration, via its template if any: stdexcept:200) -> interface: no
+                  semantic parent: Namespace std; specialized from: -
+          - CompoundStmt `` file extent rotation_test.cpp:61:42-63:6 (expansion extent 61:42-63:6) text `{ // @c catch: CXXCatchStmt caught = true ; }`
+
+[found] nontemplate-helper-in-check (rotation_test.cpp:65, want CallExpr)
+      - UnexposedExpr `` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+            type `bool` (Bool), canonical `bool`
+            inside macro EXPECT_EQ arg #0 (expansion==spelling)
+        * CallExpr `expect_eq` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+              type `bool` (Bool), canonical `bool`
+              refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+              semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+              declared result type `bool` (Bool)
+              inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `expect_eq` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+                type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+                refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - DeclRefExpr `expect_eq` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+                  type `bool (const char *, int, const char *, const int &, const int &, const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, const int &, const int &, const char *)`
+                  refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                  semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - NamespaceRef `pedagog` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+                    refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                    semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+                  type `const char[24]` (ConstantArray), canonical `const char[24]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - IntegerLiteral `` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+                type `int` (Int), canonical `int`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"leftmost_key(t.root()), 1"` file extent rotation_test.cpp:65:5-65:41 (expansion extent 65:5-65:41) text `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )`
+                  type `const char[26]` (ConstantArray), canonical `const char[26]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:65:15-65:37 (expansion extent 65:5-65:5) text `leftmost_key ( t . root ( ) )`
+                type `const int` (Int), canonical `const int`
+                inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+            - UnexposedExpr `leftmost_key` file extent rotation_test.cpp:65:15-65:37 (expansion extent 65:5-65:5) text `leftmost_key ( t . root ( ) )`
+                  type `const int` (Int), canonical `const int`
+                  refers to FunctionDecl `leftmost_key` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                  semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                  inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+              * CallExpr `leftmost_key` file extent rotation_test.cpp:65:15-65:37 (expansion extent 65:5-65:5) text `leftmost_key ( t . root ( ) )`
+                    type `int` (Int), canonical `int`
+                    refers to FunctionDecl `leftmost_key` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                    semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                    declared result type `int` (Int)
+                    inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                - UnexposedExpr `leftmost_key` file extent rotation_test.cpp:65:15-65:27 (expansion extent 65:5-65:5) text `leftmost_key`
+                      type `int (*)(const Node<int> *)` (Pointer), canonical `int (*)(const Node<int> *)`
+                      refers to FunctionDecl `leftmost_key` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                      semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                      inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                  - DeclRefExpr `leftmost_key` file extent rotation_test.cpp:65:15-65:27 (expansion extent 65:5-65:5) text `leftmost_key`
+                        type `int (const Node<int> *)` (FunctionProto), canonical `int (const Node<int> *)`
+                        refers to FunctionDecl `leftmost_key` at checks.hpp:22 (first declaration, via its template if any: checks.hpp:22) -> interface: no
+                        semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                        inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                * CallExpr `root` file extent rotation_test.cpp:65:28-65:36 (expansion extent 65:5-65:5) text `t . root ( )`
+                      type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+                      refers to CXXMethod `root` at avl.hpp:44 (first declaration, via its template if any: avl.hpp:44) -> interface: YES
+                      semantic parent: ClassDecl AVL; specialized from: CXXMethod root @avl.hpp:44
+                      declared result type `const Node<int> *` (Pointer)
+                      inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                  - MemberRefExpr `root` file extent rotation_test.cpp:65:28-65:34 (expansion extent 65:5-65:5) text `t . root`
+                        type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                        refers to CXXMethod `root` at avl.hpp:44 (first declaration, via its template if any: avl.hpp:44) -> interface: YES
+                        semantic parent: ClassDecl AVL; specialized from: CXXMethod root @avl.hpp:44
+                        inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                    - UnexposedExpr `t` file extent rotation_test.cpp:65:28-65:29 (expansion extent 65:5-65:5) text `t`
+                          type `const AVL<int>` (Record), canonical `const AVL<int>`
+                          refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                          inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                      - DeclRefExpr `t` file extent rotation_test.cpp:65:28-65:29 (expansion extent 65:5-65:5) text `t`
+                            type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                            refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                            semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                            inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+          - UnexposedExpr `` file extent rotation_test.cpp:65:39-65:40 (expansion extent 65:5-65:5) text `1`
+                type `const int` (Int), canonical `const int`
+                inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+            - UnexposedExpr `` file extent rotation_test.cpp:65:39-65:40 (expansion extent 65:5-65:5) text `1`
+                  type `const int` (Int), canonical `const int`
+                  inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+              - IntegerLiteral `` file extent rotation_test.cpp:65:39-65:40 (expansion extent 65:5-65:5) text `1`
+                    type `int` (Int), canonical `int`
+                    inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+
+[found] call-in-check (rotation_test.cpp:66, want CallExpr)
+      - UnexposedExpr `` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+            type `bool` (Bool), canonical `bool`
+            inside macro EXPECT_EQ arg #0 (expansion==spelling)
+        * CallExpr `expect_eq` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+              type `bool` (Bool), canonical `bool`
+              refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+              semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+              declared result type `bool` (Bool)
+              inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `expect_eq` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+                type `bool (*)(const char *, int, const char *, const unsigned long &, const unsigned int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const unsigned long &, const unsigned int &, const char *)`
+                refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - DeclRefExpr `expect_eq` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+                  type `bool (const char *, int, const char *, const unsigned long &, const unsigned int &, const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, const unsigned long &, const unsigned int &, const char *)`
+                  refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                  semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - NamespaceRef `pedagog` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+                    refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                    semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+                  type `const char[24]` (ConstantArray), canonical `const char[24]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - IntegerLiteral `` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+                type `int` (Int), canonical `int`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"t.size(), 20u"` file extent rotation_test.cpp:66:5-66:29 (expansion extent 66:5-66:29) text `EXPECT_EQ ( t . size ( ) , 20u )`
+                  type `const char[14]` (ConstantArray), canonical `const char[14]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:66:15-66:23 (expansion extent 66:5-66:5) text `t . size ( )`
+                type `const std::size_t` (Elaborated), canonical `const unsigned long`
+                inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+            - UnexposedExpr `size` file extent rotation_test.cpp:66:15-66:23 (expansion extent 66:5-66:5) text `t . size ( )`
+                  type `const std::size_t` (Elaborated), canonical `const unsigned long`
+                  refers to CXXMethod `size` at avl.hpp:40 (first declaration, via its template if any: avl.hpp:40) -> interface: YES
+                  semantic parent: ClassDecl AVL; specialized from: CXXMethod size @avl.hpp:40
+                  inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+              * CallExpr `size` file extent rotation_test.cpp:66:15-66:23 (expansion extent 66:5-66:5) text `t . size ( )`
+                    type `std::size_t` (Elaborated), canonical `unsigned long`
+                    refers to CXXMethod `size` at avl.hpp:40 (first declaration, via its template if any: avl.hpp:40) -> interface: YES
+                    semantic parent: ClassDecl AVL; specialized from: CXXMethod size @avl.hpp:40
+                    declared result type `std::size_t` (Elaborated)
+                    inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                - MemberRefExpr `size` file extent rotation_test.cpp:66:15-66:21 (expansion extent 66:5-66:5) text `t . size`
+                      type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                      refers to CXXMethod `size` at avl.hpp:40 (first declaration, via its template if any: avl.hpp:40) -> interface: YES
+                      semantic parent: ClassDecl AVL; specialized from: CXXMethod size @avl.hpp:40
+                      inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                  - UnexposedExpr `t` file extent rotation_test.cpp:66:15-66:16 (expansion extent 66:5-66:5) text `t`
+                        type `const AVL<int>` (Record), canonical `const AVL<int>`
+                        refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                        semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                        inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                    - DeclRefExpr `t` file extent rotation_test.cpp:66:15-66:16 (expansion extent 66:5-66:5) text `t`
+                          type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                          refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                          inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+          - UnexposedExpr `` file extent rotation_test.cpp:66:25-66:28 (expansion extent 66:5-66:5) text `20u`
+                type `const unsigned int` (UInt), canonical `const unsigned int`
+                inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+            - UnexposedExpr `` file extent rotation_test.cpp:66:25-66:28 (expansion extent 66:5-66:5) text `20u`
+                  type `const unsigned int` (UInt), canonical `const unsigned int`
+                  inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+              - IntegerLiteral `` file extent rotation_test.cpp:66:25-66:28 (expansion extent 66:5-66:5) text `20u`
+                    type `unsigned int` (UInt), canonical `unsigned int`
+                    inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+
+[found] explicit-bool (rotation_test.cpp:67, want IfStmt)
+      * IfStmt `` file extent rotation_test.cpp:67:5-67:18 (expansion extent 67:5-67:18) text `if ( t ) seen ++`
+        - UnexposedExpr `operator bool` file extent rotation_test.cpp:67:9-67:10 (expansion extent 67:9-67:10) text `t`
+              type `bool` (Bool), canonical `bool`
+              refers to CXXConversion `operator bool` at avl.hpp:46 (first declaration, via its template if any: avl.hpp:46) -> interface: YES
+              semantic parent: ClassDecl AVL; specialized from: CXXConversion operator bool @avl.hpp:46
+          - CallExpr `operator bool` file extent rotation_test.cpp:67:9-67:10 (expansion extent 67:9-67:10) text `t`
+                type `bool` (Bool), canonical `bool`
+                refers to CXXConversion `operator bool` at avl.hpp:46 (first declaration, via its template if any: avl.hpp:46) -> interface: YES
+                semantic parent: ClassDecl AVL; specialized from: CXXConversion operator bool @avl.hpp:46
+                declared result type `bool` (Bool)
+            - MemberRefExpr `operator bool` file extent rotation_test.cpp:67:9-67:10 (expansion extent 67:9-67:10) text `t`
+                  type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                  refers to CXXConversion `operator bool` at avl.hpp:46 (first declaration, via its template if any: avl.hpp:46) -> interface: YES
+                  semantic parent: ClassDecl AVL; specialized from: CXXConversion operator bool @avl.hpp:46
+              - UnexposedExpr `t` file extent rotation_test.cpp:67:9-67:10 (expansion extent 67:9-67:10) text `t`
+                    type `const AVL<int>` (Record), canonical `const AVL<int>`
+                    refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - DeclRefExpr `t` file extent rotation_test.cpp:67:9-67:10 (expansion extent 67:9-67:10) text `t`
+                      type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                      refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+        - UnaryOperator `` file extent rotation_test.cpp:67:12-67:18 (expansion extent 67:12-67:18) text `seen ++`
+              type `int` (Int), canonical `int`
+              operator from tokens: Some("++ (postfix)")
+          - DeclRefExpr `seen` file extent rotation_test.cpp:67:12-67:16 (expansion extent 67:12-67:16) text `seen`
+                type `int` (Int), canonical `int`
+                refers to VarDecl `seen` at rotation_test.cpp:36 (first declaration, via its template if any: rotation_test.cpp:36) -> interface: no
+                semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+
+[found] copy-construct (rotation_test.cpp:68, want VarDecl)
+      - DeclStmt `` file extent rotation_test.cpp:68:5-68:23 (expansion extent 68:5-68:23) text `AVL < int > copy = t ;`
+        * VarDecl `copy` file extent rotation_test.cpp:68:5-68:22 (expansion extent 68:5-68:22) text `AVL < int > copy = t`
+              type `AVL<int>` (Unexposed), canonical `AVL<int>`
+              refers to VarDecl `copy` at rotation_test.cpp:68 (first declaration, via its template if any: rotation_test.cpp:68) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - TemplateRef `AVL` file extent rotation_test.cpp:68:5-68:8 (expansion extent 68:5-68:8) text `AVL`
+                refers to ClassTemplate `AVL` at avl.hpp:21 (first declaration, via its template if any: avl.hpp:21) -> interface: YES
+                semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+          - CallExpr `AVL` file extent rotation_test.cpp:68:21-68:22 (expansion extent 68:21-68:22) text `t`
+                type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                refers to CXXConstructor `AVL` at avl.hpp:34 (first declaration, via its template if any: avl.hpp:34) -> interface: YES
+                semantic parent: ClassDecl AVL; specialized from: CXXConstructor AVL<K> @avl.hpp:34
+                declared result type `void` (Void)
+            - UnexposedExpr `t` file extent rotation_test.cpp:68:21-68:22 (expansion extent 68:21-68:22) text `t`
+                  type `const AVL<int>` (Record), canonical `const AVL<int>`
+                  refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                  semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+              - DeclRefExpr `t` file extent rotation_test.cpp:68:21-68:22 (expansion extent 68:21-68:22) text `t`
+                    type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                    refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+
+[found] static-member (rotation_test.cpp:69, want CallExpr)
+      - UnexposedExpr `` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+            type `bool` (Bool), canonical `bool`
+            inside macro EXPECT_EQ arg #0 (expansion==spelling)
+        * CallExpr `expect_eq` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+              type `bool` (Bool), canonical `bool`
+              refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+              semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+              declared result type `bool` (Bool)
+              inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `expect_eq` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+                type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+                refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - DeclRefExpr `expect_eq` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+                  type `bool (const char *, int, const char *, const int &, const int &, const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, const int &, const int &, const char *)`
+                  refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                  semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - NamespaceRef `pedagog` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+                    refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                    semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+                  type `const char[24]` (ConstantArray), canonical `const char[24]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - IntegerLiteral `` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+                type `int` (Int), canonical `int`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"AVL<int>::max_height(20), 6"` file extent rotation_test.cpp:69:5-69:43 (expansion extent 69:5-69:43) text `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )`
+                  type `const char[28]` (ConstantArray), canonical `const char[28]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:69:15-69:39 (expansion extent 69:5-69:5) text `AVL < int > :: max_height ( 20 )`
+                type `const int` (Int), canonical `const int`
+                inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+            - UnexposedExpr `max_height` file extent rotation_test.cpp:69:15-69:39 (expansion extent 69:5-69:5) text `AVL < int > :: max_height ( 20 )`
+                  type `const int` (Int), canonical `const int`
+                  refers to CXXMethod `max_height` at avl.hpp:55 (first declaration, via its template if any: avl.hpp:55) -> interface: YES
+                  semantic parent: ClassDecl AVL; specialized from: CXXMethod max_height @avl.hpp:55
+                  inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+              * CallExpr `max_height` file extent rotation_test.cpp:69:15-69:39 (expansion extent 69:5-69:5) text `AVL < int > :: max_height ( 20 )`
+                    type `int` (Int), canonical `int`
+                    refers to CXXMethod `max_height` at avl.hpp:55 (first declaration, via its template if any: avl.hpp:55) -> interface: YES
+                    semantic parent: ClassDecl AVL; specialized from: CXXMethod max_height @avl.hpp:55
+                    declared result type `int` (Int)
+                    inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                - UnexposedExpr `max_height` file extent rotation_test.cpp:69:15-69:35 (expansion extent 69:5-69:5) text `AVL < int > :: max_height`
+                      type `int (*)(std::size_t)` (Pointer), canonical `int (*)(unsigned long)`
+                      refers to CXXMethod `max_height` at avl.hpp:55 (first declaration, via its template if any: avl.hpp:55) -> interface: YES
+                      semantic parent: ClassDecl AVL; specialized from: CXXMethod max_height @avl.hpp:55
+                      inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                  - DeclRefExpr `max_height` file extent rotation_test.cpp:69:15-69:35 (expansion extent 69:5-69:5) text `AVL < int > :: max_height`
+                        type `int (std::size_t)` (FunctionProto), canonical `int (unsigned long)`
+                        refers to CXXMethod `max_height` at avl.hpp:55 (first declaration, via its template if any: avl.hpp:55) -> interface: YES
+                        semantic parent: ClassDecl AVL; specialized from: CXXMethod max_height @avl.hpp:55
+                        inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                    - TemplateRef `AVL` file extent rotation_test.cpp:69:15-69:18 (expansion extent 69:5-69:5) text `AVL`
+                          refers to ClassTemplate `AVL` at avl.hpp:21 (first declaration, via its template if any: avl.hpp:21) -> interface: YES
+                          semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                          inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                - UnexposedExpr `` file extent rotation_test.cpp:69:36-69:38 (expansion extent 69:5-69:5) text `20`
+                      type `std::size_t` (Elaborated), canonical `unsigned long`
+                      inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                  - IntegerLiteral `` file extent rotation_test.cpp:69:36-69:38 (expansion extent 69:5-69:5) text `20`
+                        type `int` (Int), canonical `int`
+                        inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+          - UnexposedExpr `` file extent rotation_test.cpp:69:41-69:42 (expansion extent 69:5-69:5) text `6`
+                type `const int` (Int), canonical `const int`
+                inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+            - UnexposedExpr `` file extent rotation_test.cpp:69:41-69:42 (expansion extent 69:5-69:5) text `6`
+                  type `const int` (Int), canonical `const int`
+                  inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+              - IntegerLiteral `` file extent rotation_test.cpp:69:41-69:42 (expansion extent 69:5-69:5) text `6`
+                    type `int` (Int), canonical `int`
+                    inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+
+[found] extern-global (rotation_test.cpp:70, want DeclRefExpr)
+      - UnexposedExpr `` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+            type `bool` (Bool), canonical `bool`
+            inside macro EXPECT_EQ arg #0 (expansion==spelling)
+        - CallExpr `expect_eq` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+              type `bool` (Bool), canonical `bool`
+              refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+              semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+              declared result type `bool` (Bool)
+              inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `expect_eq` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+                type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+                refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            * DeclRefExpr `expect_eq` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+                  type `bool (const char *, int, const char *, const int &, const int &, const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, const int &, const int &, const char *)`
+                  refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                  semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - NamespaceRef `pedagog` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+                    refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                    semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+                  type `const char[24]` (ConstantArray), canonical `const char[24]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - IntegerLiteral `` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+                type `int` (Int), canonical `int`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"avl_rotations, 3"` file extent rotation_test.cpp:70:5-70:32 (expansion extent 70:5-70:32) text `EXPECT_EQ ( avl_rotations , 3 )`
+                  type `const char[17]` (ConstantArray), canonical `const char[17]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `avl_rotations` file extent rotation_test.cpp:70:15-70:28 (expansion extent 70:5-70:5) text `avl_rotations`
+                type `const int` (Unexposed), canonical `const int`
+                refers to VarDecl `avl_rotations` at avl.hpp:10 (first declaration, via its template if any: avl.hpp:10) -> interface: YES
+                semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+            * DeclRefExpr `avl_rotations` file extent rotation_test.cpp:70:15-70:28 (expansion extent 70:5-70:5) text `avl_rotations`
+                  type `int` (Int), canonical `int`
+                  refers to VarDecl `avl_rotations` at avl.hpp:10 (first declaration, via its template if any: avl.hpp:10) -> interface: YES
+                  semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                  inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+          - UnexposedExpr `` file extent rotation_test.cpp:70:30-70:31 (expansion extent 70:5-70:5) text `3`
+                type `const int` (Int), canonical `const int`
+                inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+            - UnexposedExpr `` file extent rotation_test.cpp:70:30-70:31 (expansion extent 70:5-70:5) text `3`
+                  type `const int` (Int), canonical `const int`
+                  inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+              - IntegerLiteral `` file extent rotation_test.cpp:70:30-70:31 (expansion extent 70:5-70:5) text `3`
+                    type `int` (Int), canonical `int`
+                    inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+
+[found] plain-class (rotation_test.cpp:71, want VarDecl)
+      - DeclStmt `` file extent rotation_test.cpp:71:5-71:20 (expansion extent 71:5-71:20) text `Interpreter in ;`
+        * VarDecl `in` file extent rotation_test.cpp:71:5-71:19 (expansion extent 71:5-71:19) text `Interpreter in`
+              type `Interpreter` (Record), canonical `Interpreter`
+              refers to VarDecl `in` at rotation_test.cpp:71 (first declaration, via its template if any: rotation_test.cpp:71) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - TypeRef `class Interpreter` file extent rotation_test.cpp:71:5-71:16 (expansion extent 71:5-71:16) text `Interpreter`
+                type `Interpreter` (Record), canonical `Interpreter`
+                refers to ClassDecl `Interpreter` at avl.hpp:65 (first declaration, via its template if any: avl.hpp:65) -> interface: YES
+                semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+          - CallExpr `Interpreter` file extent rotation_test.cpp:71:17-71:19 (expansion extent 71:17-71:19) text `in`
+                type `Interpreter` (Record), canonical `Interpreter`
+                refers to CXXConstructor `Interpreter` at avl.hpp:65 (first declaration, via its template if any: avl.hpp:65) -> interface: YES
+                semantic parent: ClassDecl Interpreter; specialized from: -
+                declared result type `void` (Void)
+
+[found] plain-class-call (rotation_test.cpp:72, want CallExpr)
+      - UnexposedExpr `` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+            type `bool` (Bool), canonical `bool`
+            inside macro EXPECT_EQ arg #0 (expansion==spelling)
+        * CallExpr `expect_eq` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+              type `bool` (Bool), canonical `bool`
+              refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+              semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+              declared result type `bool` (Bool)
+              inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `expect_eq` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+                type `bool (*)(const char *, int, const char *, const std::basic_string<char> &, const char &[3], const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const std::basic_string<char> &, const char (&)[3], const char *)`
+                refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - DeclRefExpr `expect_eq` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+                  type `bool (const char *, int, const char *, const std::basic_string<char> &, const char &[3], const char *)` (FunctionProto), canonical `bool (const char *, int, const char *, const std::basic_string<char> &, const char (&)[3], const char *)`
+                  refers to FunctionDecl `expect_eq` at pedagog.hpp:19 (first declaration, via its template if any: pedagog.hpp:19) -> interface: no
+                  semantic parent: Namespace pedagog; specialized from: FunctionTemplate expect_eq @pedagog.hpp:19
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+              - NamespaceRef `pedagog` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+                    refers to Namespace `pedagog` at pedagog.hpp:8 (first declaration, via its template if any: pedagog.hpp:8) -> interface: no
+                    semantic parent: TranslationUnit tests/rotation_test.cpp; specialized from: -
+                    inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"tests/rotation_test.cpp"` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+                  type `const char[24]` (ConstantArray), canonical `const char[24]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - IntegerLiteral `` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+                type `int` (Int), canonical `int`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+                type `const char *` (Pointer), canonical `const char *`
+                inside macro EXPECT_EQ arg #0 (expansion==spelling)
+            - StringLiteral `"in.run(\"insert 5\"), \"ok\""` file extent rotation_test.cpp:72:5-72:40 (expansion extent 72:5-72:40) text `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )`
+                  type `const char[25]` (ConstantArray), canonical `const char[25]`
+                  inside macro EXPECT_EQ arg #0 (expansion==spelling)
+          - UnexposedExpr `` file extent rotation_test.cpp:72:15-72:33 (expansion extent 72:5-72:5) text `in . run ( "insert 5" )`
+                type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+                inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+            - UnexposedExpr `` file extent rotation_test.cpp:72:15-72:33 (expansion extent 72:5-72:5) text `in . run ( "insert 5" )`
+                  type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+                  inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+              - UnexposedExpr `` file extent rotation_test.cpp:72:15-72:33 (expansion extent 72:5-72:5) text `in . run ( "insert 5" )`
+                    type `std::string` (Elaborated), canonical `std::basic_string<char>`
+                    inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                * CallExpr `run` file extent rotation_test.cpp:72:15-72:33 (expansion extent 72:5-72:5) text `in . run ( "insert 5" )`
+                      type `std::string` (Elaborated), canonical `std::basic_string<char>`
+                      refers to CXXMethod `run` at avl.hpp:67 (first declaration, via its template if any: avl.hpp:67) -> interface: YES
+                      semantic parent: ClassDecl Interpreter; specialized from: -
+                      declared result type `std::string` (Elaborated)
+                      inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                  - MemberRefExpr `run` file extent rotation_test.cpp:72:15-72:21 (expansion extent 72:5-72:5) text `in . run`
+                        type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                        refers to CXXMethod `run` at avl.hpp:67 (first declaration, via its template if any: avl.hpp:67) -> interface: YES
+                        semantic parent: ClassDecl Interpreter; specialized from: -
+                        inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                    - DeclRefExpr `in` file extent rotation_test.cpp:72:15-72:17 (expansion extent 72:5-72:5) text `in`
+                          type `Interpreter` (Record), canonical `Interpreter`
+                          refers to VarDecl `in` at rotation_test.cpp:71 (first declaration, via its template if any: rotation_test.cpp:71) -> interface: no
+                          semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                          inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                  - UnexposedExpr `` file extent rotation_test.cpp:72:22-72:32 (expansion extent 72:5-72:5) text `"insert 5"`
+                        type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+                        inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                    - UnexposedExpr `` file extent rotation_test.cpp:72:22-72:32 (expansion extent 72:5-72:5) text `"insert 5"`
+                          type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+                          inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                      * CallExpr `basic_string` file extent rotation_test.cpp:72:22-72:32 (expansion extent 72:5-72:5) text `"insert 5"`
+                            type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+                            refers to CXXConstructor `basic_string` at basic_string.h:641 (first declaration, via its template if any: basic_string.h:641) -> interface: no
+                            semantic parent: ClassDecl basic_string; specialized from: FunctionTemplate basic_string @basic_string.h:641
+                            declared result type `void` (Void)
+                            inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                        - UnexposedExpr `` file extent rotation_test.cpp:72:22-72:32 (expansion extent 72:5-72:5) text `"insert 5"`
+                              type `const char *` (Pointer), canonical `const char *`
+                              inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+                          - StringLiteral `"insert 5"` file extent rotation_test.cpp:72:22-72:32 (expansion extent 72:5-72:5) text `"insert 5"`
+                                type `const char[9]` (ConstantArray), canonical `const char[9]`
+                                inside macro EXPECT_EQ arg #0 (spelled in macro arg)
+          - StringLiteral `"ok"` file extent rotation_test.cpp:72:35-72:39 (expansion extent 72:5-72:5) text `"ok"`
+                type `const char[3]` (ConstantArray), canonical `const char[3]`
+                inside macro EXPECT_EQ arg #1 (spelled in macro arg)
+
+[found] compound-assign (rotation_test.cpp:75, want CompoundAssignOperator)
+      * CompoundAssignOperator `` file extent rotation_test.cpp:75:5-75:53 (expansion extent 75:5-75:53) text `visited += t . empty ( ) ? 1 : static_cast < int > ( * it )`
+            type `int` (Int), canonical `int`
+            operator from tokens: Some("+=")
+        - DeclRefExpr `visited` file extent rotation_test.cpp:75:5-75:12 (expansion extent 75:5-75:12) text `visited`
+              type `int` (Int), canonical `int`
+              refers to VarDecl `visited` at rotation_test.cpp:46 (first declaration, via its template if any: rotation_test.cpp:46) -> interface: no
+              semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+        - ConditionalOperator `` file extent rotation_test.cpp:75:16-75:53 (expansion extent 75:16-75:53) text `t . empty ( ) ? 1 : static_cast < int > ( * it )`
+              type `int` (Int), canonical `int`
+          - CallExpr `empty` file extent rotation_test.cpp:75:16-75:25 (expansion extent 75:16-75:25) text `t . empty ( )`
+                type `bool` (Bool), canonical `bool`
+                refers to CXXMethod `empty` at avl.hpp:42 (first declaration, via its template if any: avl.hpp:42) -> interface: YES
+                semantic parent: ClassDecl AVL; specialized from: CXXMethod empty @avl.hpp:42
+                declared result type `bool` (Bool)
+            - MemberRefExpr `empty` file extent rotation_test.cpp:75:16-75:23 (expansion extent 75:16-75:23) text `t . empty`
+                  type `<bound member function type>` (Unexposed), canonical `<bound member function type>`
+                  refers to CXXMethod `empty` at avl.hpp:42 (first declaration, via its template if any: avl.hpp:42) -> interface: YES
+                  semantic parent: ClassDecl AVL; specialized from: CXXMethod empty @avl.hpp:42
+              - UnexposedExpr `t` file extent rotation_test.cpp:75:16-75:17 (expansion extent 75:16-75:17) text `t`
+                    type `const AVL<int>` (Record), canonical `const AVL<int>`
+                    refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                    semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - DeclRefExpr `t` file extent rotation_test.cpp:75:16-75:17 (expansion extent 75:16-75:17) text `t`
+                      type `AVL<int>` (Unexposed), canonical `AVL<int>`
+                      refers to VarDecl `t` at rotation_test.cpp:27 (first declaration, via its template if any: rotation_test.cpp:27) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+          - IntegerLiteral `` file extent rotation_test.cpp:75:28-75:29 (expansion extent 75:28-75:29) text `1`
+                type `int` (Int), canonical `int`
+          - CXXStaticCastExpr `` file extent rotation_test.cpp:75:32-75:53 (expansion extent 75:32-75:53) text `static_cast < int > ( * it )`
+                type `int` (Int), canonical `int`
+            - UnexposedExpr `operator*` file extent rotation_test.cpp:75:49-75:52 (expansion extent 75:49-75:52) text `* it`
+                  type `int` (Unexposed), canonical `int`
+                  refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                  semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+              - CallExpr `operator*` file extent rotation_test.cpp:75:49-75:52 (expansion extent 75:49-75:52) text `* it`
+                    type `const int` (Unexposed), canonical `const int`
+                    refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                    semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+                    declared result type `const int &` (LValueReference)
+                - UnexposedExpr `it` file extent rotation_test.cpp:75:50-75:52 (expansion extent 75:50-75:52) text `it`
+                      type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+                      refers to VarDecl `it` at rotation_test.cpp:43 (first declaration, via its template if any: rotation_test.cpp:43) -> interface: no
+                      semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                  - DeclRefExpr `it` file extent rotation_test.cpp:75:50-75:52 (expansion extent 75:50-75:52) text `it`
+                        type `AVL<int>::iterator` (Auto), canonical `AVL<int>::iterator`
+                        refers to VarDecl `it` at rotation_test.cpp:43 (first declaration, via its template if any: rotation_test.cpp:43) -> interface: no
+                        semantic parent: FunctionDecl pedagog_test_26; specialized from: -
+                - UnexposedExpr `operator*` file extent rotation_test.cpp:75:49-75:50 (expansion extent 75:49-75:50) text `*`
+                      type `const int &(*)() const` (Pointer), canonical `const int &(*)() const`
+                      refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                      semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+                  - DeclRefExpr `operator*` file extent rotation_test.cpp:75:49-75:50 (expansion extent 75:49-75:50) text `*`
+                        type `const int &() const` (FunctionProto), canonical `const int &() const`
+                        refers to CXXMethod `operator*` at avl.hpp:25 (first declaration, via its template if any: avl.hpp:25) -> interface: YES
+                        semantic parent: ClassDecl iterator; specialized from: CXXMethod operator* @avl.hpp:25
+
+== constructs not found: 0 ==
+
+== range-for children (implicit begin/end/operator++ calls?) ==
+  line 15: children ["VarDecl", "UnexposedExpr", "CallExpr"]; CallExprs in subtree: 1
+    call `insert` line 15
+  line 20: children ["VarDecl", "UnexposedExpr", "CallExpr"]; CallExprs in subtree: 1
+    call `insert` line 20
+  line 28: children ["VarDecl", "UnexposedExpr", "CallExpr"]; CallExprs in subtree: 3
+    call `insert` line 28
+    call `shuffled` line 28
+    call `operator*` line 28
+  line 31: children ["VarDecl", "DeclRefExpr", "CompoundStmt"]; CallExprs in subtree: 1
+    call `operator*` line 31
+
+== lambdas ==
+  line 47: children ["ParmDecl `k`", "CompoundStmt ``"]
+    parents up to the call: ["CallExpr `for_each`"]
+  line 48: children ["VariableRef `visited`", "ParmDecl `k`", "CompoundStmt ``"]
+    parents up to the call: ["UnexposedExpr ``", "CallExpr `function`"]
+
+== destructors / implicit calls ==
+  CallExpr cursors named ~X: 0 (implicit destructor calls at scope end are not in libclang's AST)
+
+== unexposed cursors ==
+     1 x UnexposedExpr children=["CXXFunctionalCastExpr"]
+     1 x UnexposedExpr children=["CXXNullPtrLiteralExpr"]
+    35 x UnexposedExpr children=["CallExpr"]
+    92 x UnexposedExpr children=["DeclRefExpr"]
+     3 x UnexposedExpr children=["InitListExpr"]
+    16 x UnexposedExpr children=["IntegerLiteral"]
+     1 x UnexposedExpr children=["LambdaExpr"]
+     3 x UnexposedExpr children=["MemberRefExpr"]
+     2 x UnexposedExpr children=["ParenExpr"]
+    42 x UnexposedExpr children=["StringLiteral"]
+     2 x UnexposedExpr children=["UnaryOperator"]
+    39 x UnexposedExpr children=["UnexposedExpr"]
+    20 x UnexposedExpr children=[]
+
+== cursor kinds seen ==
+     21 BinaryOperator
+      1 BreakStmt
+      1 CStyleCastExpr
+      7 CXXBoolLiteralExpr
+      1 CXXCatchStmt
+      4 CXXForRangeStmt
+      1 CXXFunctionalCastExpr
+      2 CXXNullPtrLiteralExpr
+      1 CXXStaticCastExpr
+      1 CXXTryStmt
+     72 CallExpr
+      1 CaseStmt
+      4 CompoundAssignOperator
+     13 CompoundStmt
+      4 ConditionalOperator
+    123 DeclRefExpr
+     21 DeclStmt
+      1 DefaultStmt
+      1 ForStmt
+      5 FunctionDecl
+      2 FunctionTemplate
+      5 IfStmt
+      7 InitListExpr
+     56 IntegerLiteral
+      2 LambdaExpr
+     32 MemberRefExpr
+      2 Namespace
+     32 NamespaceRef
+      3 OverloadedDeclRef
+      2 ParenExpr
+      6 ParmDecl
+      4 ReturnStmt
+     47 StringLiteral
+      1 SwitchStmt
+     11 TemplateRef
+      2 TemplateTypeParameter
+     10 TypeRef
+      4 UnaryOperator
+    257 UnexposedExpr
+      2 UsingDirective
+     29 VarDecl
+      1 VariableRef
+      1 WhileStmt

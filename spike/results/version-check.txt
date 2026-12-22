@@ -1,0 +1,31 @@
+## 15 only (the image)
+libclang: /usr/lib/aarch64-linux-gnu/libclang-15.so.15.0.7
+  clang_getClangVersion: Ubuntu clang version 15.0.7
+  clang-sys version(): Some(V12_0)
+  clang_getCursorBinaryOperatorKind available: false
+  load: 50.6 ms
+exit 0
+## 14 and 15 installed
+libclang: /usr/lib/aarch64-linux-gnu/libclang-15.so.15.0.7
+  clang_getClangVersion: Ubuntu clang version 15.0.7
+  clang-sys version(): Some(V12_0)
+  clang_getCursorBinaryOperatorKind available: false
+  load: 26.2 ms
+exit 0
+## LIBCLANG_PATH pinned to 14
+error: libclang 14 at /usr/lib/llvm-14/lib/libclang-14.so.1 is too old: pedagog needs 15 or later (Ubuntu clang version 14.0.0-1ubuntu1.1)
+exit 2
+## LIBCLANG_PATH pinned to 15 by file
+libclang: /usr/lib/llvm-15/lib/libclang.so.1
+  clang_getClangVersion: Ubuntu clang version 15.0.7
+  clang-sys version(): Some(V12_0)
+  clang_getCursorBinaryOperatorKind available: false
+  load: 7.6 ms
+exit 0
+## only 14
+error: libclang 14 at /usr/lib/aarch64-linux-gnu/libclang-14.so.14.0.0 is too old: pedagog needs 15 or later (Ubuntu clang version 14.0.0-1ubuntu1.1)
+exit 2
+## none
+error: libclang not found: couldn't find any valid shared libraries matching: ['libclang.so', 'libclang-*.so', 'libclang.so.*', 'libclang-*.so.*'], set the `LIBCLANG_PATH` environment variable to a path where one of these files can be found (invalid: [])
+  install libclang1-15 and libclang-common-15-dev (or set LIBCLANG_PATH)
+exit 2

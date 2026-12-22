@@ -1,0 +1,12 @@
+### arm64 
+parse median 147.3 ms (min 110.0), walk+inspect median 46.0 ms, over 10 runs
+same, against the real student AVL headers (more template code):
+parse median 116.7 ms (min 110.3), walk+inspect median 43.2 ms, over 10 runs
+process start + load + version only:
+19 ms per run
+### amd64 (qemu emulation: not a timing)
+parse median 1936.6 ms (min 1877.5), walk+inspect median 131.1 ms, over 10 runs
+same, against the real student AVL headers (more template code):
+parse median 2031.4 ms (min 1978.9), walk+inspect median 128.4 ms, over 10 runs
+process start + load + version only:
+183 ms per run

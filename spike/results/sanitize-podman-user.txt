@@ -1,0 +1,22 @@
+### podman, --user runner (no capabilities), default seccomp
+uid=901 caps: CapEff:	0000000000000000  ptrace_scope=0
+g++-11  heap-overflow    exit=1                  /spike/sanitize/buggy.cpp:11:55: runtime error: load of address 0x… with insufficient space for an object of type 'int'
+g++-11  use-after-free   exit=1   buggy.cpp:12   ==33==ERROR: AddressSanitizer: heap-use-after-free on address 0x… at pc 0x… bp 0x… sp 0x…
+g++-11  stack-overflow   exit=1                  /spike/sanitize/buggy.cpp:13:71: runtime error: index 5 out of bounds for type 'int [4]'
+g++-11  signed-overflow  exit=1                  /spike/sanitize/buggy.cpp:14:48: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+g++-11  null-deref       exit=1                  /spike/sanitize/buggy.cpp:15:44: runtime error: member access within null pointer of type 'struct Node'
+g++-11  shift            exit=1                  /spike/sanitize/buggy.cpp:16:36: runtime error: shift exponent 33 is too large for 32-bit type 'int'
+g++-11  leak             exit=1   buggy.cpp:17   ==93==ERROR: LeakSanitizer: detected memory leaks
+g++-11  double-free      exit=1   buggy.cpp:19   ==106==ERROR: AddressSanitizer: attempting double-free on 0x… in thread T0:
+g++-11  vector-oob       exit=1   buggy.cpp:20   ==118==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x… at pc 0x… bp 0x… sp 0x…
+g++-11  none             exit=0                  ok
+g++-13  heap-overflow    exit=1                  /spike/sanitize/buggy.cpp:11:55: runtime error: load of address 0x… with insufficient space for an object of type 'int'
+g++-13  use-after-free   exit=1   buggy.cpp:12   ==155==ERROR: AddressSanitizer: heap-use-after-free on address 0x… at pc 0x… bp 0x… sp 0x…
+g++-13  stack-overflow   exit=1                  /spike/sanitize/buggy.cpp:13:71: runtime error: index 5 out of bounds for type 'int [4]'
+g++-13  signed-overflow  exit=1                  /spike/sanitize/buggy.cpp:29:71: runtime error: signed integer overflow: 2 + 2147483646 cannot be represented in type 'int'
+g++-13  null-deref       exit=1                  /spike/sanitize/buggy.cpp:15:44: runtime error: member access within null pointer of type 'struct Node'
+g++-13  shift            exit=1                  /spike/sanitize/buggy.cpp:16:36: runtime error: shift exponent 33 is too large for 32-bit type 'int'
+g++-13  leak             exit=1   buggy.cpp:17   ==215==ERROR: LeakSanitizer: detected memory leaks
+g++-13  double-free      exit=1   buggy.cpp:19   ==229==ERROR: AddressSanitizer: attempting double-free on 0x… in thread T0:
+g++-13  vector-oob       exit=1   buggy.cpp:20   ==241==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x… at pc 0x… bp 0x… sp 0x…
+g++-13  none             exit=0                  ok

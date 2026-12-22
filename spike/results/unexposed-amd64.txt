@@ -1,0 +1,273 @@
+== unexposed cursors ==
+  checks.hpp:10 UnexposedExpr `std :: abs` type `int (*)(int) noexcept(true)` (Pointer), canonical `int (*)(int) noexcept`
+  checks.hpp:10 UnexposedExpr `l` type `int` (Int), canonical `int`
+  checks.hpp:10 UnexposedExpr `r` type `int` (Int), canonical `int`
+  checks.hpp:10 UnexposedExpr `( l > r ? l : r )` type `int` (Int), canonical `int`
+  checks.hpp:10 UnexposedExpr `l` type `int` (Int), canonical `int`
+  checks.hpp:10 UnexposedExpr `r` type `int` (Int), canonical `int`
+  checks.hpp:11 UnexposedExpr `( l > r ? l : r )` type `int` (Int), canonical `int`
+  checks.hpp:11 UnexposedExpr `l` type `int` (Int), canonical `int`
+  checks.hpp:11 UnexposedExpr `r` type `int` (Int), canonical `int`
+  checks.hpp:18 UnexposedExpr `ok` type `bool` (Bool), canonical `bool`
+  checks.hpp:23 UnexposedExpr `n -> left` type `Node<int> *` (Pointer), canonical `Node<int> *`
+  checks.hpp:23 UnexposedExpr `n` type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+  checks.hpp:23 UnexposedExpr `nullptr` type `Node<int> *` (Pointer), canonical `Node<int> *`
+  checks.hpp:23 UnexposedExpr `n -> left` type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+  checks.hpp:23 UnexposedExpr `n -> left` type `Node<int> *` (Pointer), canonical `Node<int> *`
+  checks.hpp:23 UnexposedExpr `n` type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+  checks.hpp:24 UnexposedExpr `n -> key` type `int` (Unexposed), canonical `int`
+  checks.hpp:24 UnexposedExpr `n` type `const Node<int> *` (Pointer), canonical `const Node<int> *`
+  rotation_test.cpp:12 UnexposedExpr `points` type `pedagog::option (*)(double)` (Pointer), canonical `pedagog::option (*)(double)`
+  rotation_test.cpp:12 UnexposedExpr `8` type `double` (Double), canonical `double`
+  rotation_test.cpp:12 UnexposedExpr `number` type `pedagog::option (*)(const char *)` (Pointer), canonical `pedagog::option (*)(const char *)`
+  rotation_test.cpp:12 UnexposedExpr `"1.2"` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:15 UnexposedExpr `:` type `int` (Unexposed), canonical `int`
+  rotation_test.cpp:15 UnexposedExpr `:` type `std::initializer_list<int>::const_iterator` (Auto), canonical `const int *`
+  rotation_test.cpp:15 UnexposedExpr `{ 30 , 20 , 10 }` type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+  rotation_test.cpp:15 UnexposedExpr `{ 30 , 20 , 10 }` type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+  rotation_test.cpp:15 UnexposedExpr `{ 30 , 20 , 10 }` type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+  rotation_test.cpp:15 UnexposedExpr `{ 30 , 20 , 10 }` type `const int[3]` (ConstantArray), canonical `const int[3]`
+  rotation_test.cpp:15 UnexposedExpr `k` type `const int` (Unexposed), canonical `const int`
+  rotation_test.cpp:16 UnexposedExpr `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should be 20" )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:16 UnexposedExpr `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should be 20" )` type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+  rotation_test.cpp:16 UnexposedExpr `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should be 20" )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:16 UnexposedExpr `EXPECT_EQ ( t . root ( ) -> key , 20 , "the root should be 20" )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:16 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:16 UnexposedExpr `20` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:16 UnexposedExpr `20` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:16 UnexposedExpr `"the root should be 20"` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:20 UnexposedExpr `:` type `int` (Unexposed), canonical `int`
+  rotation_test.cpp:20 UnexposedExpr `:` type `std::initializer_list<int>::const_iterator` (Auto), canonical `const int *`
+  rotation_test.cpp:20 UnexposedExpr `{ 30 , 10 , 20 }` type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+  rotation_test.cpp:20 UnexposedExpr `{ 30 , 10 , 20 }` type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+  rotation_test.cpp:20 UnexposedExpr `{ 30 , 10 , 20 }` type `std::initializer_list<int>` (Auto), canonical `std::initializer_list<int>`
+  rotation_test.cpp:20 UnexposedExpr `{ 30 , 10 , 20 }` type `const int[3]` (ConstantArray), canonical `const int[3]`
+  rotation_test.cpp:20 UnexposedExpr `k` type `const int` (Unexposed), canonical `const int`
+  rotation_test.cpp:21 UnexposedExpr `EXPECT_EQ ( t . root ( ) -> key , 20 )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:21 UnexposedExpr `EXPECT_EQ ( t . root ( ) -> key , 20 )` type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+  rotation_test.cpp:21 UnexposedExpr `EXPECT_EQ ( t . root ( ) -> key , 20 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:21 UnexposedExpr `EXPECT_EQ ( t . root ( ) -> key , 20 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:21 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:21 UnexposedExpr `20` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:21 UnexposedExpr `20` type `const int` (Int), canonical `const int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:22 UnexposedExpr `EXPECT_TRUE ( is_avl ( t . root ( ) ) )` type `bool (*)(const char *, int, const char *, bool, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, bool, const char *)`
+  rotation_test.cpp:22 UnexposedExpr `EXPECT_TRUE ( is_avl ( t . root ( ) ) )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:22 UnexposedExpr `EXPECT_TRUE ( is_avl ( t . root ( ) ) )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:22 UnexposedExpr `is_avl` type `bool (*)(const Node<int> *)` (Pointer), canonical `bool (*)(const Node<int> *)`
+  rotation_test.cpp:22 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:26 UnexposedExpr `points` type `pedagog::option (*)(double)` (Pointer), canonical `pedagog::option (*)(double)`
+  rotation_test.cpp:26 UnexposedExpr `6` type `double` (Double), canonical `double`
+  rotation_test.cpp:26 UnexposedExpr `number` type `pedagog::option (*)(const char *)` (Pointer), canonical `pedagog::option (*)(const char *)`
+  rotation_test.cpp:26 UnexposedExpr `"1.3"` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:28 UnexposedExpr `:` type `int` (Unexposed), canonical `int`
+  rotation_test.cpp:28 UnexposedExpr `:` type `const __gnu_cxx::__normal_iterator<int *, std::vector<int>>` (Record), canonical `const __gnu_cxx::__normal_iterator<int *, std::vector<int>>`
+  rotation_test.cpp:28 UnexposedExpr `:` type `__gnu_cxx::__normal_iterator<int *, std::vector<int>>::reference (*)() const noexcept` (Pointer), canonical `int &(*)() const noexcept`
+  rotation_test.cpp:28 UnexposedExpr `shuffled ( 20 , 3 )` type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+  rotation_test.cpp:28 UnexposedExpr `shuffled ( 20 , 3 )` type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+  rotation_test.cpp:28 UnexposedExpr `shuffled ( 20 , 3 )` type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+  rotation_test.cpp:28 UnexposedExpr `shuffled` type `std::vector<int> (*)(int, unsigned int)` (Pointer), canonical `std::vector<int> (*)(int, unsigned int)`
+  rotation_test.cpp:28 UnexposedExpr `3` type `unsigned int` (UInt), canonical `unsigned int`
+  rotation_test.cpp:28 UnexposedExpr `k` type `const int` (Unexposed), canonical `const int`
+  rotation_test.cpp:31 UnexposedExpr `:` type `int` (Unexposed), canonical `int`
+  rotation_test.cpp:31 UnexposedExpr `:` type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+  rotation_test.cpp:31 UnexposedExpr `:` type `const int &(*)() const` (Pointer), canonical `const int &(*)() const`
+  rotation_test.cpp:32 UnexposedExpr `sorted` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:32 UnexposedExpr `prev` type `int` (Int), canonical `int`
+  rotation_test.cpp:32 UnexposedExpr `k` type `int` (Int), canonical `int`
+  rotation_test.cpp:33 UnexposedExpr `k` type `int` (Int), canonical `int`
+  rotation_test.cpp:35 UnexposedExpr `EXPECT_TRUE ( sorted )` type `bool (*)(const char *, int, const char *, bool, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, bool, const char *)`
+  rotation_test.cpp:35 UnexposedExpr `EXPECT_TRUE ( sorted )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:35 UnexposedExpr `EXPECT_TRUE ( sorted )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:35 UnexposedExpr `sorted` type `bool` (Bool), canonical `bool`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:37 UnexposedExpr `t . begin ( )` type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+  rotation_test.cpp:37 UnexposedExpr `t . begin ( )` type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+  rotation_test.cpp:37 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:37 UnexposedExpr `it != t . end ( )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:37 UnexposedExpr `it` type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+  rotation_test.cpp:37 UnexposedExpr `!=` type `bool (*)(const AVL<int>::iterator &) const` (Pointer), canonical `bool (*)(const AVL<int>::iterator &) const`
+  rotation_test.cpp:37 UnexposedExpr `t . end ( )` type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+  rotation_test.cpp:37 UnexposedExpr `t . end ( )` type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+  rotation_test.cpp:37 UnexposedExpr `t . end ( )` type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+  rotation_test.cpp:37 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:37 UnexposedExpr `++` type `AVL<int>::iterator &(*)()` (Pointer), canonical `AVL<int>::iterator &(*)()`
+  rotation_test.cpp:37 UnexposedExpr `* it` type `int` (Unexposed), canonical `int`
+  rotation_test.cpp:37 UnexposedExpr `it` type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+  rotation_test.cpp:37 UnexposedExpr `*` type `const int &(*)() const` (Pointer), canonical `const int &(*)() const`
+  rotation_test.cpp:38 UnexposedExpr `EXPECT_EQ ( seen , 210 )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:38 UnexposedExpr `EXPECT_EQ ( seen , 210 )` type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+  rotation_test.cpp:38 UnexposedExpr `EXPECT_EQ ( seen , 210 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:38 UnexposedExpr `EXPECT_EQ ( seen , 210 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:38 UnexposedExpr `seen` type `const int` (Unexposed), canonical `const int`
+  rotation_test.cpp:38 UnexposedExpr `210` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:38 UnexposedExpr `210` type `const int` (Int), canonical `const int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:40 UnexposedExpr `out` type `std::ostream` (Elaborated), canonical `std::basic_ostream<char>`
+  rotation_test.cpp:40 UnexposedExpr `<<` type `std::ostream &(*)(std::ostream &, const AVL<int> &)` (Pointer), canonical `std::basic_ostream<char> &(*)(std::basic_ostream<char> &, const AVL<int> &)`
+  rotation_test.cpp:40 UnexposedExpr `t` type `const AVL<int>` (Unexposed), canonical `const AVL<int>`
+  rotation_test.cpp:41 UnexposedExpr `EXPECT_EQ ( out . str ( ) , "[1 2 3]" )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:41 UnexposedExpr `EXPECT_EQ ( out . str ( ) , "[1 2 3]" )` type `bool (*)(const char *, int, const char *, const std::basic_string<char> &, const char &[8], const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const std::basic_string<char> &, const char (&)[8], const char *)`
+  rotation_test.cpp:41 UnexposedExpr `EXPECT_EQ ( out . str ( ) , "[1 2 3]" )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:41 UnexposedExpr `EXPECT_EQ ( out . str ( ) , "[1 2 3]" )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:41 UnexposedExpr `out . str ( )` type `const std::basic_ostringstream<char>::__string_type` (Typedef), canonical `const std::basic_string<char>`
+  rotation_test.cpp:41 UnexposedExpr `out . str ( )` type `const std::basic_ostringstream<char>::__string_type` (Typedef), canonical `const std::basic_string<char>`
+  rotation_test.cpp:41 UnexposedExpr `out . str ( )` type `std::basic_ostringstream<char>::__string_type` (Typedef), canonical `std::basic_string<char>`
+  rotation_test.cpp:41 UnexposedExpr `out` type `const std::basic_ostringstream<char>` (Record), canonical `const std::basic_ostringstream<char>`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:42 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:43 UnexposedExpr `t . begin ( )` type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+  rotation_test.cpp:43 UnexposedExpr `t . begin ( )` type `AVL<int>::iterator` (Record), canonical `AVL<int>::iterator`
+  rotation_test.cpp:43 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:44 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:44 UnexposedExpr `"tall"` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:44 UnexposedExpr `"short"` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:45 UnexposedExpr `EXPECT_EQ ( std :: string ( shape ) , "short" )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:45 UnexposedExpr `EXPECT_EQ ( std :: string ( shape ) , "short" )` type `bool (*)(const char *, int, const char *, const std::basic_string<char> &, const char &[6], const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const std::basic_string<char> &, const char (&)[6], const char *)`
+  rotation_test.cpp:45 UnexposedExpr `EXPECT_EQ ( std :: string ( shape ) , "short" )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:45 UnexposedExpr `EXPECT_EQ ( std :: string ( shape ) , "short" )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:45 UnexposedExpr `std :: string ( shape )` type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+  rotation_test.cpp:45 UnexposedExpr `std :: string ( shape )` type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+  rotation_test.cpp:45 UnexposedExpr `std :: string ( shape )` type `std::string` (Elaborated), canonical `std::basic_string<char>`
+  rotation_test.cpp:45 UnexposedExpr `shape` type `const char *` (Pointer), canonical `const char *`
+  :0 UnexposedExpr `` type `const std::allocator<char>` (Unexposed), canonical `const std::allocator<char>`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:47 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:47 UnexposedExpr `k` type `int` (Int), canonical `int`
+  rotation_test.cpp:48 UnexposedExpr `t . visit ( [ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ; visited -= k ; } )` type `void` (Void), canonical `void`
+  rotation_test.cpp:48 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:48 UnexposedExpr `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ; visited -= k ; }` type `const std::function<void (const int &)>` (Elaborated), canonical `const std::function<void (const int &)>`
+  rotation_test.cpp:48 UnexposedExpr `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ; visited -= k ; }` type `const std::function<void (const int &)>` (Elaborated), canonical `const std::function<void (const int &)>`
+  rotation_test.cpp:48 UnexposedExpr `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ; visited -= k ; }` type `std::function<void (const int &)>` (Elaborated), canonical `std::function<void (const int &)>`
+  rotation_test.cpp:48 UnexposedExpr `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ; visited -= k ; }` type `std::function<void (const int &)>` (Elaborated), canonical `std::function<void (const int &)>`
+  rotation_test.cpp:48 UnexposedExpr `[ & visited ] ( const int & k ) { EXPECT_TRUE ( k > 0 ) ; visited -= k ; }` type `(lambda at tests/rotation_test.cpp:48:13)` (Record), canonical `(lambda at tests/rotation_test.cpp:48:13)`
+  rotation_test.cpp:48 UnexposedExpr `EXPECT_TRUE ( k > 0 )` type `bool (*)(const char *, int, const char *, bool, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, bool, const char *)`
+  rotation_test.cpp:48 UnexposedExpr `EXPECT_TRUE ( k > 0 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:48 UnexposedExpr `EXPECT_TRUE ( k > 0 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:48 UnexposedExpr `k` type `int` (Int), canonical `int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:48 UnexposedExpr `k` type `int` (Int), canonical `int`
+  rotation_test.cpp:49 UnexposedExpr `EXPECT_EQ ( visited , 0 )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:49 UnexposedExpr `EXPECT_EQ ( visited , 0 )` type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+  rotation_test.cpp:49 UnexposedExpr `EXPECT_EQ ( visited , 0 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:49 UnexposedExpr `EXPECT_EQ ( visited , 0 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:49 UnexposedExpr `visited` type `const int` (Unexposed), canonical `const int`
+  rotation_test.cpp:49 UnexposedExpr `0` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:49 UnexposedExpr `0` type `const int` (Int), canonical `const int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:50 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:50 UnexposedExpr `3` type `unsigned long` (ULong), canonical `unsigned long`
+  rotation_test.cpp:51 UnexposedExpr `0` type `unsigned long` (ULong), canonical `unsigned long`
+  rotation_test.cpp:52 UnexposedExpr `EXPECT_EQ ( n , 21u )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:52 UnexposedExpr `EXPECT_EQ ( n , 21u )` type `bool (*)(const char *, int, const char *, const unsigned long &, const unsigned int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const unsigned long &, const unsigned int &, const char *)`
+  rotation_test.cpp:52 UnexposedExpr `EXPECT_EQ ( n , 21u )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:52 UnexposedExpr `EXPECT_EQ ( n , 21u )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:52 UnexposedExpr `n` type `const unsigned long` (Unexposed), canonical `const unsigned long`
+  rotation_test.cpp:52 UnexposedExpr `21u` type `const unsigned int` (UInt), canonical `const unsigned int`
+  rotation_test.cpp:52 UnexposedExpr `21u` type `const unsigned int` (UInt), canonical `const unsigned int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:55 UnexposedExpr `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:55 UnexposedExpr `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )` type `bool (*)(const char *, int, const char *, bool, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, bool, const char *)`
+  rotation_test.cpp:55 UnexposedExpr `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:55 UnexposedExpr `EXPECT_TRUE ( t . contains ( 5 ) || t . empty ( ) )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:55 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:55 UnexposedExpr `5` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:55 UnexposedExpr `5` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:55 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:60 UnexposedExpr `empty` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:64 UnexposedExpr `EXPECT_TRUE ( caught )` type `bool (*)(const char *, int, const char *, bool, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, bool, const char *)`
+  rotation_test.cpp:64 UnexposedExpr `EXPECT_TRUE ( caught )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:64 UnexposedExpr `EXPECT_TRUE ( caught )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:64 UnexposedExpr `caught` type `bool` (Bool), canonical `bool`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:65 UnexposedExpr `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:65 UnexposedExpr `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )` type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+  rotation_test.cpp:65 UnexposedExpr `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:65 UnexposedExpr `EXPECT_EQ ( leftmost_key ( t . root ( ) ) , 1 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:65 UnexposedExpr `leftmost_key ( t . root ( ) )` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:65 UnexposedExpr `leftmost_key ( t . root ( ) )` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:65 UnexposedExpr `leftmost_key` type `int (*)(const Node<int> *)` (Pointer), canonical `int (*)(const Node<int> *)`
+  rotation_test.cpp:65 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:65 UnexposedExpr `1` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:65 UnexposedExpr `1` type `const int` (Int), canonical `const int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:66 UnexposedExpr `EXPECT_EQ ( t . size ( ) , 20u )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:66 UnexposedExpr `EXPECT_EQ ( t . size ( ) , 20u )` type `bool (*)(const char *, int, const char *, const unsigned long &, const unsigned int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const unsigned long &, const unsigned int &, const char *)`
+  rotation_test.cpp:66 UnexposedExpr `EXPECT_EQ ( t . size ( ) , 20u )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:66 UnexposedExpr `EXPECT_EQ ( t . size ( ) , 20u )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:66 UnexposedExpr `t . size ( )` type `const std::size_t` (Elaborated), canonical `const unsigned long`
+  rotation_test.cpp:66 UnexposedExpr `t . size ( )` type `const std::size_t` (Elaborated), canonical `const unsigned long`
+  rotation_test.cpp:66 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:66 UnexposedExpr `20u` type `const unsigned int` (UInt), canonical `const unsigned int`
+  rotation_test.cpp:66 UnexposedExpr `20u` type `const unsigned int` (UInt), canonical `const unsigned int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:67 UnexposedExpr `t` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:67 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:68 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:69 UnexposedExpr `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:69 UnexposedExpr `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )` type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+  rotation_test.cpp:69 UnexposedExpr `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:69 UnexposedExpr `EXPECT_EQ ( AVL < int > :: max_height ( 20 ) , 6 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:69 UnexposedExpr `AVL < int > :: max_height ( 20 )` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:69 UnexposedExpr `AVL < int > :: max_height ( 20 )` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:69 UnexposedExpr `AVL < int > :: max_height` type `int (*)(std::size_t)` (Pointer), canonical `int (*)(unsigned long)`
+  rotation_test.cpp:69 UnexposedExpr `20` type `std::size_t` (Elaborated), canonical `unsigned long`
+  rotation_test.cpp:69 UnexposedExpr `6` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:69 UnexposedExpr `6` type `const int` (Int), canonical `const int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:70 UnexposedExpr `EXPECT_EQ ( avl_rotations , 3 )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:70 UnexposedExpr `EXPECT_EQ ( avl_rotations , 3 )` type `bool (*)(const char *, int, const char *, const int &, const int &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const int &, const int &, const char *)`
+  rotation_test.cpp:70 UnexposedExpr `EXPECT_EQ ( avl_rotations , 3 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:70 UnexposedExpr `EXPECT_EQ ( avl_rotations , 3 )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:70 UnexposedExpr `avl_rotations` type `const int` (Unexposed), canonical `const int`
+  rotation_test.cpp:70 UnexposedExpr `3` type `const int` (Int), canonical `const int`
+  rotation_test.cpp:70 UnexposedExpr `3` type `const int` (Int), canonical `const int`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:72 UnexposedExpr `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:72 UnexposedExpr `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )` type `bool (*)(const char *, int, const char *, const std::basic_string<char> &, const char &[3], const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const std::basic_string<char> &, const char (&)[3], const char *)`
+  rotation_test.cpp:72 UnexposedExpr `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:72 UnexposedExpr `EXPECT_EQ ( in . run ( "insert 5" ) , "ok" )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:72 UnexposedExpr `in . run ( "insert 5" )` type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+  rotation_test.cpp:72 UnexposedExpr `in . run ( "insert 5" )` type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+  rotation_test.cpp:72 UnexposedExpr `in . run ( "insert 5" )` type `std::string` (Elaborated), canonical `std::basic_string<char>`
+  rotation_test.cpp:72 UnexposedExpr `"insert 5"` type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+  rotation_test.cpp:72 UnexposedExpr `"insert 5"` type `const std::string` (Elaborated), canonical `const std::basic_string<char>`
+  rotation_test.cpp:72 UnexposedExpr `"insert 5"` type `const char *` (Pointer), canonical `const char *`
+  :0 UnexposedExpr `` type `const std::allocator<char>` (Unexposed), canonical `const std::allocator<char>`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:73 UnexposedExpr `t . inorder ( )` type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+  rotation_test.cpp:73 UnexposedExpr `t . inorder ( )` type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+  rotation_test.cpp:73 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:74 UnexposedExpr `EXPECT_EQ ( keys , std :: vector < int > { 3 , 5 , 8 } )` type `bool` (Bool), canonical `bool`
+  rotation_test.cpp:74 UnexposedExpr `EXPECT_EQ ( keys , std :: vector < int > { 3 , 5 , 8 } )` type `bool (*)(const char *, int, const char *, const std::vector<int> &, const std::vector<int> &, const char *)` (Pointer), canonical `bool (*)(const char *, int, const char *, const std::vector<int> &, const std::vector<int> &, const char *)`
+  rotation_test.cpp:74 UnexposedExpr `EXPECT_EQ ( keys , std :: vector < int > { 3 , 5 , 8 } )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:74 UnexposedExpr `EXPECT_EQ ( keys , std :: vector < int > { 3 , 5 , 8 } )` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:74 UnexposedExpr `keys` type `const std::vector<int>` (Unexposed), canonical `const std::vector<int>`
+  rotation_test.cpp:74 UnexposedExpr `std :: vector < int > { 3 , 5 , 8 }` type `const std::vector<int>` (Elaborated), canonical `const std::vector<int>`
+  rotation_test.cpp:74 UnexposedExpr `std :: vector < int > { 3 , 5 , 8 }` type `const std::vector<int>` (Elaborated), canonical `const std::vector<int>`
+  rotation_test.cpp:74 UnexposedExpr `std :: vector < int > { 3 , 5 , 8 }` type `std::vector<int>` (Elaborated), canonical `std::vector<int>`
+  rotation_test.cpp:74 UnexposedExpr `{ 3 , 5 , 8 }` type `initializer_list<std::vector<int, std::allocator<int>>::value_type>` (Unexposed), canonical `std::initializer_list<int>`
+  rotation_test.cpp:74 UnexposedExpr `{ 3 , 5 , 8 }` type `const int[3]` (ConstantArray), canonical `const int[3]`
+  :0 UnexposedExpr `` type `const std::vector<int>::allocator_type` (Typedef), canonical `const std::allocator<int>`
+  :0 UnexposedExpr `` type `const char *` (Pointer), canonical `const char *`
+  rotation_test.cpp:75 UnexposedExpr `t` type `const AVL<int>` (Record), canonical `const AVL<int>`
+  rotation_test.cpp:75 UnexposedExpr `* it` type `int` (Unexposed), canonical `int`
+  rotation_test.cpp:75 UnexposedExpr `it` type `const AVL<int>::iterator` (Record), canonical `const AVL<int>::iterator`
+  rotation_test.cpp:75 UnexposedExpr `*` type `const int &(*)() const` (Pointer), canonical `const int &(*)() const`
+     1 x UnexposedExpr children=["CXXFunctionalCastExpr"]
+     1 x UnexposedExpr children=["CXXNullPtrLiteralExpr"]
+    35 x UnexposedExpr children=["CallExpr"]
+    92 x UnexposedExpr children=["DeclRefExpr"]
+     3 x UnexposedExpr children=["InitListExpr"]
+    16 x UnexposedExpr children=["IntegerLiteral"]
+     1 x UnexposedExpr children=["LambdaExpr"]
+     3 x UnexposedExpr children=["MemberRefExpr"]
+     2 x UnexposedExpr children=["ParenExpr"]
+    42 x UnexposedExpr children=["StringLiteral"]
+     2 x UnexposedExpr children=["UnaryOperator"]
+    39 x UnexposedExpr children=["UnexposedExpr"]
+    20 x UnexposedExpr children=[]
+
+== cursor kinds seen ==

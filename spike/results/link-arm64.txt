@@ -1,0 +1,51 @@
+### podman arm64, free
+nproc=6 cpu.max=max 100000 pin=none
+oneway  n=20000000  arg=8        0.087 s  returned=20000000 (230.75 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=20000000  arg=8        0.086 s  returned=20000000 (232.89 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=20000000  arg=8        0.085 s  returned=20000000 (235.50 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=5000000   arg=64       0.049 s  returned=5000000 (101.41 M/s)  asks=0 (0/s)  sum=12499997500000
+oneway  n=5000000   arg=64       0.057 s  returned=5000000 (87.27 M/s)  asks=0 (0/s)  sum=12499997500000
+oneway  n=5000000   arg=64       0.050 s  returned=5000000 (99.55 M/s)  asks=0 (0/s)  sum=12499997500000
+ask     n=200000    arg=8        3.635 s  returned=0 (0.00 M/s)  asks=200000 (55027/s)  sum=0
+ask     n=200000    arg=8        3.619 s  returned=0 (0.00 M/s)  asks=200000 (55257/s)  sum=0
+ask     n=200000    arg=8        3.766 s  returned=0 (0.00 M/s)  asks=200000 (53111/s)  sum=0
+mixed   n=5000000   arg=100      0.857 s  returned=5000000 (5.83 M/s)  asks=50000 (58329/s)  sum=12499997500000
+mixed   n=5000000   arg=100      0.867 s  returned=5000000 (5.76 M/s)  asks=50000 (57649/s)  sum=12499997500000
+mixed   n=5000000   arg=100      0.913 s  returned=5000000 (5.48 M/s)  asks=50000 (54790/s)  sum=12499997500000
+mixed   n=2000000   arg=10       3.743 s  returned=2000000 (0.53 M/s)  asks=200000 (53432/s)  sum=1999999000000
+mixed   n=2000000   arg=10       3.700 s  returned=2000000 (0.54 M/s)  asks=200000 (54049/s)  sum=1999999000000
+mixed   n=2000000   arg=10       3.657 s  returned=2000000 (0.55 M/s)  asks=200000 (54693/s)  sum=1999999000000
+### podman arm64, cpus1
+nproc=6 cpu.max=100000 100000 pin=none
+oneway  n=20000000  arg=8        0.146 s  returned=20000000 (136.67 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=20000000  arg=8        0.152 s  returned=20000000 (131.51 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=20000000  arg=8        0.149 s  returned=20000000 (134.31 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=5000000   arg=64       0.095 s  returned=5000000 (52.49 M/s)  asks=0 (0/s)  sum=12499997500000
+oneway  n=5000000   arg=64       0.152 s  returned=5000000 (32.89 M/s)  asks=0 (0/s)  sum=12499997500000
+oneway  n=5000000   arg=64       0.092 s  returned=5000000 (54.27 M/s)  asks=0 (0/s)  sum=12499997500000
+ask     n=200000    arg=8        3.749 s  returned=0 (0.00 M/s)  asks=200000 (53344/s)  sum=0
+ask     n=200000    arg=8        3.707 s  returned=0 (0.00 M/s)  asks=200000 (53958/s)  sum=0
+ask     n=200000    arg=8        3.835 s  returned=0 (0.00 M/s)  asks=200000 (52151/s)  sum=0
+mixed   n=5000000   arg=100      0.848 s  returned=5000000 (5.90 M/s)  asks=50000 (58986/s)  sum=12499997500000
+mixed   n=5000000   arg=100      0.870 s  returned=5000000 (5.75 M/s)  asks=50000 (57504/s)  sum=12499997500000
+mixed   n=5000000   arg=100      0.889 s  returned=5000000 (5.63 M/s)  asks=50000 (56253/s)  sum=12499997500000
+mixed   n=2000000   arg=10       3.619 s  returned=2000000 (0.55 M/s)  asks=200000 (55258/s)  sum=1999999000000
+mixed   n=2000000   arg=10       3.557 s  returned=2000000 (0.56 M/s)  asks=200000 (56221/s)  sum=1999999000000
+mixed   n=2000000   arg=10       3.611 s  returned=2000000 (0.55 M/s)  asks=200000 (55385/s)  sum=1999999000000
+### podman arm64, pinned
+nproc=6 cpu.max=max 100000 pin=0
+oneway  n=20000000  arg=8        0.134 s  returned=20000000 (149.02 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=20000000  arg=8        0.134 s  returned=20000000 (149.70 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=20000000  arg=8        0.133 s  returned=20000000 (150.71 M/s)  asks=0 (0/s)  sum=199999990000000
+oneway  n=5000000   arg=64       0.071 s  returned=5000000 (70.28 M/s)  asks=0 (0/s)  sum=12499997500000
+oneway  n=5000000   arg=64       0.070 s  returned=5000000 (71.02 M/s)  asks=0 (0/s)  sum=12499997500000
+oneway  n=5000000   arg=64       0.071 s  returned=5000000 (70.81 M/s)  asks=0 (0/s)  sum=12499997500000
+ask     n=200000    arg=8        0.569 s  returned=0 (0.00 M/s)  asks=200000 (351726/s)  sum=0
+ask     n=200000    arg=8        0.567 s  returned=0 (0.00 M/s)  asks=200000 (352623/s)  sum=0
+ask     n=200000    arg=8        0.569 s  returned=0 (0.00 M/s)  asks=200000 (351466/s)  sum=0
+mixed   n=5000000   arg=100      0.155 s  returned=5000000 (32.21 M/s)  asks=50000 (322099/s)  sum=12499997500000
+mixed   n=5000000   arg=100      0.159 s  returned=5000000 (31.53 M/s)  asks=50000 (315301/s)  sum=12499997500000
+mixed   n=5000000   arg=100      0.157 s  returned=5000000 (31.80 M/s)  asks=50000 (318015/s)  sum=12499997500000
+mixed   n=2000000   arg=10       0.588 s  returned=2000000 (3.40 M/s)  asks=200000 (340333/s)  sum=1999999000000
+mixed   n=2000000   arg=10       0.560 s  returned=2000000 (3.57 M/s)  asks=200000 (357004/s)  sum=1999999000000
+mixed   n=2000000   arg=10       0.582 s  returned=2000000 (3.43 M/s)  asks=200000 (343497/s)  sum=1999999000000

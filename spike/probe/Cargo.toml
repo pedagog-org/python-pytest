@@ -1,0 +1,14 @@
+[package]
+name = "rewrite-probe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Spike: what libclang 15 (loaded at run time) exposes for the C/C++ test rewriter"
+
+[dependencies]
+# runtime: dlopen libclang when the program starts, never link or bundle it.
+# clang_15_0: declare the functions up to libclang 15, the oldest we support.
+clang-sys = { version = "1.8", features = ["runtime", "clang_15_0"] }
+
+[profile.release]
+debug = false

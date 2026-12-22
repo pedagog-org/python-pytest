@@ -1,0 +1,28 @@
+## default pick with 15 and 18 installed
+libclang: /usr/lib/llvm-18/lib/libclang-18.so.1
+  clang_getClangVersion: Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)
+## libclang 18, libstdc++ 11, cxx20-ranges.cpp
+  clang_getClangVersion: Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)
+  clang-sys version(): Some(V17_0)
+  clang_getCursorBinaryOperatorKind available: true
+  load: 4.1 ms
+headers/cxx20-ranges.cpp : 276 ms, 0 errors, 0 warnings
+## libclang 18, libstdc++ 12, cxx20-ranges.cpp
+  clang_getClangVersion: Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)
+  clang-sys version(): Some(V17_0)
+  clang_getCursorBinaryOperatorKind available: true
+  load: 5.7 ms
+headers/cxx20-ranges.cpp : 262 ms, 0 errors, 0 warnings
+## libclang 18, libstdc++ 13, cxx20-ranges.cpp
+  clang_getClangVersion: Ubuntu clang version 18.1.8 (++20240731024944+3b5b5c1ec4a3-1~exp1~20240731145000.144)
+  clang-sys version(): Some(V17_0)
+  clang_getCursorBinaryOperatorKind available: true
+  load: 6.7 ms
+headers/cxx20-ranges.cpp : 201 ms, 0 errors, 0 warnings
+## libclang 18 on the construct probe (same output as 15?)
+parse: 138.3 ms, 0 errors, 0 warnings
+== constructs not found: 0 ==
+diff lines between 15 and 18 construct reports: 0
+libclang-common-18-dev 13276
+libclang1-18 32660
+libllvm18 113541

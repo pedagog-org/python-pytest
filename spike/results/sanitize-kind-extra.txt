@@ -1,0 +1,47 @@
+### kind pod extras
+## leak, LSAN_OPTIONS=exitcode=0 (report, don't fail)
+==369==ERROR: LeakSanitizer: detected memory leaks
+SUMMARY: AddressSanitizer: 32 byte(s) leaked in 2 allocation(s).
+exit 0
+## full leak report
+running leak
+
+=================================================================
+==373==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x… in operator new(unsigned long) (/opt/spike/buggy-g++-13+0x…) (BuildId: c6a1918cb612107557bed7bba5d631df2abc9a3b)
+    #1 0x… in leak /spike/sanitize/buggy.cpp:17
+    #2 0x… in main /spike/sanitize/buggy.cpp:37
+    #3 0x…  (/lib/aarch64-linux-gnu/libc.so.6+0x…) (BuildId: 31be1de705332fc412158e2f71046c6bea0dad2d)
+    #4 0x… in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x…) (BuildId: 31be1de705332fc412158e2f71046c6bea0dad2d)
+    #5 0x… in _start (/opt/spike/buggy-g++-13+0x…) (BuildId: c6a1918cb612107557bed7bba5d631df2abc9a3b)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x… in operator new(unsigned long) (/opt/spike/buggy-g++-13+0x…) (BuildId: c6a1918cb612107557bed7bba5d631df2abc9a3b)
+    #1 0x… in leak /spike/sanitize/buggy.cpp:17
+    #2 0x… in main /spike/sanitize/buggy.cpp:37
+    #3 0x…  (/lib/aarch64-linux-gnu/libc.so.6+0x…) (BuildId: 31be1de705332fc412158e2f71046c6bea0dad2d)
+    #4 0x… in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x…) (BuildId: 31be1de705332fc412158e2f71046c6bea0dad2d)
+    #5 0x… in _start (/opt/spike/buggy-g++-13+0x…) (BuildId: c6a1918cb612107557bed7bba5d631df2abc9a3b)
+
+SUMMARY: AddressSanitizer: 32 byte(s) leaked in 2 allocation(s).
+## ASan under ulimit -v 1 GiB (RLIMIT_AS)
+==377==ERROR: AddressSanitizer failed to allocate 0x200001000 (8589938688) bytes at address ffffff000 (errno: 12)
+==377==ReserveShadowMemoryRange failed while trying to map 0x200001000 bytes. Perhaps you're using ulimit -v
+/opt/spike/extra-checks.sh: line 7:   377 Aborted                 setpriv --reuid="$runner" --regid="$runner" --clear-groups -- "$@"
+exit 134
+## hog 400 MB with hard_rss_limit_mb=256
+==380==AddressSanitizer: hard rss limit exhausted (256Mb vs 282Mb)
+exit 1
+## hog 400 MB, no limit (the pod's 1Gi still applies)
+SUMMARY: AddressSanitizer: 419430400 byte(s) leaked in 400 allocation(s).
+exit 1
+## UBSan with print_stacktrace=1
+running shift
+buggy.cpp:16:36: runtime error: shift exponent 33 is too large for 32-bit type 'int'
+    #0 0x… in shift /spike/sanitize/buggy.cpp:16
+    #1 0x… in main /spike/sanitize/buggy.cpp:36
+    #2 0x…  (/lib/aarch64-linux-gnu/libc.so.6+0x…) (BuildId: 31be1de705332fc412158e2f71046c6bea0dad2d)
+    #3 0x… in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x…) (BuildId: 31be1de705332fc412158e2f71046c6bea0dad2d)
+command terminated with exit code 1

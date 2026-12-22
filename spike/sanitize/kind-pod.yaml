@@ -1,0 +1,36 @@
+# Q3 in the kind cluster: one pod in a scratch namespace with the grading pods' security
+# context and limits (pedagog crates/k8s/src/validate.rs test_run_job, crates/jobs config
+# defaults: cpu 1, memory 1Gi, disk 256Mi/1Gi). The image is plain ubuntu:22.04; the
+# sanitized binaries are copied in (statically linked runtimes), then run as uid 901.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: spike-cpp
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/warn: baseline
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sanitizers
+  namespace: spike-cpp
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  containers:
+    - name: run
+      image: docker.io/library/ubuntu:22.04
+      command: ["sleep", "3600"]
+      resources:
+        requests: { cpu: "1", memory: 1Gi, ephemeral-storage: 256Mi }
+        limits: { cpu: "1", memory: 1Gi, ephemeral-storage: 1Gi }
+      securityContext:
+        runAsUser: 0
+        runAsNonRoot: false
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+          add: ["SETUID", "SETGID", "CHOWN", "FOWNER", "DAC_OVERRIDE", "KILL"]
+        seccompProfile: { type: RuntimeDefault }

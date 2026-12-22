@@ -1,0 +1,21 @@
+# The spike's environment: Ubuntu 22.04 with the planned compilers and libclang 15
+# from the OS packages (loaded at run time by clang-sys), plus a Rust toolchain to
+# build the probe. Build per arch: podman build --platform linux/arm64|linux/amd64.
+FROM docker.io/library/ubuntu:22.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl build-essential g++-11 g++-12 time python3 \
+      software-properties-common gpg-agent \
+ && add-apt-repository -y ppa:ubuntu-toolchain-r/test && apt-get update \
+ && apt-get install -y --no-install-recommends g++-13 \
+ && rm -rf /var/lib/apt/lists/*
+# libclang1-15: the shared library; libclang-common-15-dev: its resource headers
+# (stddef.h etc.), installed separately below so the spike can test without them.
+RUN apt-get update && apt-get install -y --no-install-recommends libclang1-15 \
+ && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.83.0
+ENV PATH=/root/.cargo/bin:$PATH
+RUN useradd -m -u 900 grader && useradd -m -u 901 runner
+# Without this, libclang can't find its own headers: "fatal error: 'stddef.h' file not found".
+RUN apt-get update && apt-get install -y --no-install-recommends libclang-common-15-dev \
+ && rm -rf /var/lib/apt/lists/*

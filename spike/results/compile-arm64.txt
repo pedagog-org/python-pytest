@@ -1,0 +1,14 @@
+compiler: g++-13 (Ubuntu 13.4.0-6ubuntu1~22~ppa2) 13.4.0; cpu.max=100000 100000
+flags                         validator student-obj  runner-cc runner-link runner-total
+O0                                0.301      0.176      0.176      0.022      0.198
+O2                                0.567      0.249      0.284      0.021      0.305
+O0+san                            0.397      0.204      0.242      0.023      0.265
+O1+san (planned)                  0.895      0.355      0.364      0.023      0.387
+O2+san                            1.339      0.519      0.512      0.024      0.536
+# with a precompiled header (std headers + stand-ins for the validator; std headers + the student's avl.hpp for the runner), planned sanitized flags
+build validator PCH .490358360 s (once), validator with PCH .809670201 s; build runner PCH .439247334 s (once per submission), runner-cc with PCH .258078760 s
+53885575 /tmp/c/pch-r/pre.hpp.gch
+59328889 /tmp/c/pch-v/pre.hpp.gch
+# one TU per test file (6 cases in one program, picked by argv), same flags
+O0                           validator-file 0.295  runner-file-cc 0.195
+O1+san (planned)             validator-file 1.157  runner-file-cc 0.634
