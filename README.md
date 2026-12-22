@@ -248,7 +248,8 @@ plugin writes `results.yaml` (as JSON, which is valid YAML):
   can't pass vacuously), `output` (what stopped them, pytest's report; for staff) and
   `output-sanitized` (the same for students: `linked_list.py, line 2: SyntaxError: expected
   ':'` with the line and its caret), and `notes` when there's something students should
-  know (a module of theirs the tests ignored, see [Process isolation](#process-isolation));
+  know (a file or folder of theirs the tests ignored, see [Process isolation](#process-isolation);
+  file and module names are in backticks, to show as code);
 - one entry per test: `id` (only if declared), `node` (pytest node id), `name`, `status`
   (`pass`/`fail`/`error`/`skip`), `score`, `max`, `stdout`, `error`, `error-sanitized`,
   `trace`, `visibility`
@@ -298,8 +299,9 @@ Rules:
 - **Test helpers come first.** A module in the tests' directory (a helper such as
   `_golden.py`, a test module, `conftest.py`) is what the tests import, even if the student
   submits one of the same name. The tests ignore the student's (their own code still imports
-  it), and the results say so in `run.notes`: "Your module _golden was ignored because a
-  test helper has that name."
+  it), and the results say so in `run.notes`, naming the student's file (or folder, for a
+  package):
+  ``Your file `_golden.py` was ignored: a test helper is also named `_golden`, so the tests import that instead.``
 - **Arguments cross as copies.** Plain data (numbers, strings, bytes, lists, tuples, dicts,
   sets) is copied; functions, generators and other live objects can't be passed. Tests that
   need callbacks use `isolation: in-process`.

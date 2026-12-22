@@ -283,10 +283,45 @@ def test_test_helpers_take_precedence_over_student_files(pytester, runner):
     assert_all_pass(results, "test_reads_the_helper", "test_student_code_keeps_its_own")
     assert doc["run"]["status"] == "complete"
     assert doc["run"]["notes"] == [
-        f"Your module {name} was ignored because a test helper has that name."
+        f"Your file `{name}.py` was ignored: a test helper is also named `{name}`, so the tests import that instead."
         for name in ("_golden", "_shared", "test_suite")
     ]
-    log.stdout.fnmatch_lines(["pedagog note: Your module _golden was ignored because a test helper has that name."])
+    log.stdout.fnmatch_lines([
+        "pedagog note: Your file `_golden.py` was ignored: a test helper is also named `_golden`,"
+        " so the tests import that instead."
+    ])
+
+
+def test_a_shadowed_student_package_is_named_as_a_folder(pytester, runner, tmp_path):
+    runner()
+    package = tmp_path / "code" / "util"
+    package.mkdir()
+    (package / "__init__.py").write_text("NAME = 'student'\n")
+    pytester.makepyfile(util="NAME = 'helper'\n")
+    pytester.makepyfile(test_suite="from util import NAME\n\ndef test_helper():\n    assert NAME == 'helper'\n")
+    out = pytester.path / "results.yaml"
+    log = pytester.runpytest_subprocess("--pedagog-results", str(out))
+    doc = json.loads(out.read_text())
+    assert doc["tests"][0]["status"] == "pass"
+    note = "Your folder `util/` was ignored: a test helper is also named `util`, so the tests import that instead."
+    assert doc["run"]["notes"] == [note]
+    log.stdout.fnmatch_lines([f"pedagog note: {note}"])
+
+
+def test_the_runner_lists_student_files_and_folders(tmp_path):
+    from pedagog_pytest.isolation.server import StudentService
+
+    for name in ("util.py", "linked_list.py", "pkg.py", "not-a-module.py", "notes.txt"):
+        (tmp_path / name).write_text("")
+    for folder in ("util", "pkg", "plain_dir"):
+        (tmp_path / folder).mkdir()
+    (tmp_path / "util" / "__init__.py").write_text("")
+    # A package wins over a module file of the same name, as when Python imports it.
+    assert StudentService(tmp_path).exposed_modules() == (
+        ("linked_list", "linked_list.py"),
+        ("pkg", "pkg.py"),
+        ("util", "util/"),
+    )
 
 
 def test_module_constants_are_copied(pytester, runner):

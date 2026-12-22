@@ -410,10 +410,12 @@ class StudentFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
     A module the tests can import from their own directory (a test helper, or
     a test module itself) takes precedence over a student module of the same
     name; those student modules are listed in ``shadowed``. (In the runner,
-    student code still imports its own.)"""
+    student code still imports its own.) ``files`` maps each student module
+    to its file or folder (``util.py``, ``util/``)."""
 
-    def __init__(self, names: tuple[str, ...], tests: Path | None = None) -> None:
-        self.names = frozenset(names)
+    def __init__(self, modules: tuple[tuple[str, str], ...], tests: Path | None = None) -> None:
+        self.files = dict(modules)
+        self.names = frozenset(self.files)
         self.tests = tests.resolve() if tests is not None else None
         self.shadowed: set[str] = set()
         # Helpers the tests imported before this finder existed (e.g. from conftest.py).
@@ -455,9 +457,11 @@ class StudentFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
         pass
 
 
-def install(names: object, tests: Path | None = None) -> StudentFinder:
-    if type(names) is not tuple or not all(type(n) is str for n in names):
+def install(modules: object, tests: Path | None = None) -> StudentFinder:
+    if type(modules) is not tuple or not all(
+        type(m) is tuple and len(m) == 2 and all(type(part) is str for part in m) for m in modules
+    ):
         raise IsolationError("malformed module list from the student process")
-    finder = StudentFinder(cast(tuple[str, ...], names), tests)
+    finder = StudentFinder(cast(tuple[tuple[str, str], ...], modules), tests)
     sys.meta_path.insert(0, finder)
     return finder
