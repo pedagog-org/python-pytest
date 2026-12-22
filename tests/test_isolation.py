@@ -251,6 +251,44 @@ def test_missing_student_name_is_a_collection_error(pytester, runner):
     assert "Missing" in run["output"]
 
 
+def test_test_helpers_take_precedence_over_student_files(pytester, runner):
+    runner(
+        _golden="EXPECTED = ['forged']\n",
+        _shared="NAME = 'student'\n",
+        linked_list="from _golden import EXPECTED\n\ndef theirs():\n    return EXPECTED\n",
+        test_suite="def test_forged():\n    pass\n",
+    )
+    pytester.makepyfile(
+        _golden="EXPECTED = [1, 2]\n",
+        _shared="NAME = 'helper'\n",
+        conftest="import _shared\n",
+    )
+    pytester.makepyfile(
+        test_suite="""
+        from _golden import EXPECTED
+        from linked_list import theirs
+
+        def test_reads_the_helper():
+            import _shared
+            assert EXPECTED == [1, 2] and _shared.NAME == "helper"
+
+        def test_student_code_keeps_its_own():
+            assert theirs() == ["forged"]
+        """
+    )
+    out = pytester.path / "results.yaml"
+    log = pytester.runpytest_subprocess("--pedagog-results", str(out))
+    doc = json.loads(out.read_text())
+    results = {t["node"].split("::")[-1]: t for t in doc["tests"]}
+    assert_all_pass(results, "test_reads_the_helper", "test_student_code_keeps_its_own")
+    assert doc["run"]["status"] == "complete"
+    assert doc["run"]["notes"] == [
+        f"Your module {name} was ignored because a test helper has that name."
+        for name in ("_golden", "_shared", "test_suite")
+    ]
+    log.stdout.fnmatch_lines(["pedagog note: Your module _golden was ignored because a test helper has that name."])
+
+
 def test_module_constants_are_copied(pytester, runner):
     runner(config="LIMIT = 5\nNAMES = ['a', 'b']\n")
     results = run(

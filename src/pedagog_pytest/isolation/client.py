@@ -27,6 +27,7 @@ import threading
 import time
 import types
 from collections.abc import Callable, Sequence
+from pathlib import Path
 from typing import Any, cast
 
 import rpyc
@@ -399,11 +400,33 @@ class StudentModule(types.ModuleType):
         return value if not isinstance(value, Proxy) else LateProxy((self.__name__, name))
 
 
-class StudentFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
-    """Makes `import <student module>` in tests yield a StudentModule."""
+def _within(path: object, root: Path) -> bool:
+    return isinstance(path, str) and Path(path).resolve().is_relative_to(root)
 
-    def __init__(self, names: tuple[str, ...]) -> None:
+
+class StudentFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
+    """Makes `import <student module>` in tests yield a StudentModule.
+
+    A module the tests can import from their own directory (a test helper, or
+    a test module itself) takes precedence over a student module of the same
+    name; those student modules are listed in ``shadowed``. (In the runner,
+    student code still imports its own.)"""
+
+    def __init__(self, names: tuple[str, ...], tests: Path | None = None) -> None:
         self.names = frozenset(names)
+        self.tests = tests.resolve() if tests is not None else None
+        self.shadowed: set[str] = set()
+        # Helpers the tests imported before this finder existed (e.g. from conftest.py).
+        for name in self.names:
+            module = sys.modules.get(name)
+            if module is not None and self._is_helper(module.__spec__):
+                self.shadowed.add(name)
+
+    def _is_helper(self, spec: importlib.machinery.ModuleSpec | None) -> bool:
+        if self.tests is None or spec is None:
+            return False
+        tests = self.tests
+        return _within(spec.origin, tests) or any(_within(p, tests) for p in spec.submodule_search_locations or ())
 
     def find_spec(
         self,
@@ -411,7 +434,11 @@ class StudentFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
         path: Sequence[str] | None = None,
         target: types.ModuleType | None = None,
     ) -> importlib.machinery.ModuleSpec | None:
-        if fullname.split(".")[0] not in self.names:
+        top = fullname.split(".")[0]
+        if top not in self.names or top in self.shadowed:
+            return None
+        if "." not in fullname and self._is_helper(importlib.machinery.PathFinder.find_spec(fullname)):
+            self.shadowed.add(fullname)
             return None
         # Submodules must really exist: `from pkg import missing` otherwise falls
         # back to importing `pkg.missing`, which we'd happily fabricate.
@@ -428,9 +455,9 @@ class StudentFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
         pass
 
 
-def install(names: object) -> StudentFinder:
+def install(names: object, tests: Path | None = None) -> StudentFinder:
     if type(names) is not tuple or not all(type(n) is str for n in names):
         raise IsolationError("malformed module list from the student process")
-    finder = StudentFinder(cast(tuple[str, ...], names))
+    finder = StudentFinder(cast(tuple[str, ...], names), tests)
     sys.meta_path.insert(0, finder)
     return finder

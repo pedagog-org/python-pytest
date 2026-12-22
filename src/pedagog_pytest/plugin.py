@@ -277,7 +277,7 @@ class IsolationPlugin:
 
         self._open(COLLECTION_TIMEOUT)
         assert client.current.session is not None
-        self.finder = client.install(client.current.session.root.module_names())
+        self.finder = client.install(client.current.session.root.module_names(), session.config.rootpath)
 
     def pytest_collection_finish(self, session: pytest.Session) -> None:
         self._close()
@@ -289,6 +289,15 @@ class IsolationPlugin:
     @pytest.hookimpl(trylast=True)
     def pytest_runtest_teardown(self, item: pytest.Item, nextitem: pytest.Item | None) -> None:
         self._close()
+
+    def notes(self) -> list[str]:
+        """For students: their modules the tests didn't use."""
+        shadowed = sorted(self.finder.shadowed) if self.finder is not None else []
+        return [f"Your module {name} was ignored because a test helper has that name." for name in shadowed]
+
+    def pytest_terminal_summary(self, terminalreporter: Any) -> None:
+        for note in self.notes():
+            terminalreporter.write_line(f"pedagog note: {note}")
 
     def pytest_unconfigure(self, config: pytest.Config) -> None:
         self._close()
@@ -517,6 +526,8 @@ class ResultsRecorder:
 
     def pytest_sessionfinish(self, session: pytest.Session) -> None:
         entries = self._sorted()
+        isolation = session.config.pluginmanager.get_plugin("pedagog-isolation")
+        notes: list[str] = isolation.notes() if isolation is not None else []
         doc = {
             "format": RESULTS_FORMAT,
             "submission-id": None,
@@ -528,6 +539,8 @@ class ResultsRecorder:
                 "status": "error" if self.collection_errors else "complete",
                 "output": "\n\n".join(self.collection_errors)[:MAX_OUTPUT_CHARS],
                 "output-sanitized": "\n\n".join(self.collection_errors_sanitized)[:MAX_OUTPUT_CHARS],
+                # What students should know about how their code was tested (when anything).
+                **({"notes": notes} if notes else {}),
             },
             "summary": {
                 "score": sum(e.earned() for e in entries),

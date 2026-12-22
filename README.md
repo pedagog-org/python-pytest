@@ -247,7 +247,8 @@ plugin writes `results.yaml` (as JSON, which is valid YAML):
   fails to import because the student's code is broken: its tests never ran, so the run
   can't pass vacuously), `output` (what stopped them, pytest's report; for staff) and
   `output-sanitized` (the same for students: `linked_list.py, line 2: SyntaxError: expected
-  ':'` with the line and its caret);
+  ':'` with the line and its caret), and `notes` when there's something students should
+  know (a module of theirs the tests ignored, see [Process isolation](#process-isolation));
 - one entry per test: `id` (only if declared), `node` (pytest node id), `name`, `status`
   (`pass`/`fail`/`error`/`skip`), `score`, `max`, `stdout`, `error`, `error-sanitized`,
   `trace`, `visibility`
@@ -260,7 +261,7 @@ plugin writes `results.yaml` (as JSON, which is valid YAML):
 - `summary` totals the scores and maxes.
 
 Version 3 writes `format: 3` and adds nested parts; `visibility.name` came after 3.0.0 (results
-without it read as visible). Version 2.2 added `error-sanitized`, `run.output-sanitized` and `sanitizes-errors`. Version 2
+without it read as visible), and `run.notes` after 3.1.0. Version 2.2 added `error-sanitized`, `run.output-sanitized` and `sanitizes-errors`. Version 2
 changed the format: `output` became `error`, text `feedback` became items'
 `steps`, `<collection>` entries became `run`, and `@visibility(output=)` became four parts.
 pedagog reads both.
@@ -294,6 +295,11 @@ Rules:
 
 - **Fresh process per test.** Each test talks to a newly forked runner process, so student
   module state never leaks between tests, and a hang or crash only fails that test.
+- **Test helpers come first.** A module in the tests' directory (a helper such as
+  `_golden.py`, a test module, `conftest.py`) is what the tests import, even if the student
+  submits one of the same name. The tests ignore the student's (their own code still imports
+  it), and the results say so in `run.notes`: "Your module _golden was ignored because a
+  test helper has that name."
 - **Arguments cross as copies.** Plain data (numbers, strings, bytes, lists, tuples, dicts,
   sets) is copied; functions, generators and other live objects can't be passed. Tests that
   need callbacks use `isolation: in-process`.
