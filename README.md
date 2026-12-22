@@ -262,7 +262,7 @@ plugin writes `results.yaml` (as JSON, which is valid YAML):
 - `summary` totals the scores and maxes.
 
 Version 3 writes `format: 3` and adds nested parts; `visibility.name` came after 3.0.0 (results
-without it read as visible), and `run.notes` in 3.1.1. Version 2.2 added `error-sanitized`, `run.output-sanitized` and `sanitizes-errors`. Version 2
+without it read as visible), and `run.notes` in 3.1.1 (naming the ignored file or folder since 3.1.2). Version 2.2 added `error-sanitized`, `run.output-sanitized` and `sanitizes-errors`. Version 2
 changed the format: `output` became `error`, text `feedback` became items'
 `steps`, `<collection>` entries became `run`, and `@visibility(output=)` became four parts.
 pedagog reads both.
