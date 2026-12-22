@@ -251,6 +251,44 @@ def test_missing_student_name_is_a_collection_error(pytester, runner):
     assert "Missing" in run["output"]
 
 
+def test_test_helpers_take_precedence_over_student_files(pytester, runner):
+    runner(
+        _golden="EXPECTED = ['forged']\n",
+        _shared="NAME = 'student'\n",
+        linked_list="from _golden import EXPECTED\n\ndef theirs():\n    return EXPECTED\n",
+        test_suite="def test_forged():\n    pass\n",
+    )
+    pytester.makepyfile(
+        _golden="EXPECTED = [1, 2]\n",
+        _shared="NAME = 'helper'\n",
+        conftest="import _shared\n",
+    )
+    pytester.makepyfile(
+        test_suite="""
+        from _golden import EXPECTED
+        from linked_list import theirs
+
+        def test_reads_the_helper():
+            import _shared
+            assert EXPECTED == [1, 2] and _shared.NAME == "helper"
+
+        def test_student_code_keeps_its_own():
+            assert theirs() == ["forged"]
+        """
+    )
+    out = pytester.path / "results.yaml"
+    log = pytester.runpytest_subprocess("--pedagog-results", str(out))
+    doc = json.loads(out.read_text())
+    results = {t["node"].split("::")[-1]: t for t in doc["tests"]}
+    assert_all_pass(results, "test_reads_the_helper", "test_student_code_keeps_its_own")
+    assert doc["run"]["status"] == "complete"
+    assert doc["run"]["notes"] == [
+        f"Your module {name} was ignored because a test helper has that name."
+        for name in ("_golden", "_shared", "test_suite")
+    ]
+    log.stdout.fnmatch_lines(["pedagog note: Your module _golden was ignored because a test helper has that name."])
+
+
 def test_module_constants_are_copied(pytester, runner):
     runner(config="LIMIT = 5\nNAMES = ['a', 'b']\n")
     results = run(
@@ -403,6 +441,70 @@ def test_a_timeout_across_the_boundary_is_plain(pytester, runner):
     assert "rpyc" not in results["test_hangs"]["error-sanitized"]
 
 
+# The slow fixture starts the student process's clock (at setup) 0.3 s before
+# the grader's (at the call), so the student process is the one stopped.
+RUNNER_FIRST = """
+    import time
+
+    import pytest
+    from pedagog_pytest import Score, rubric_item, timeout
+    from spin import forever
+
+    @pytest.fixture
+    def slow():
+        time.sleep(0.3)
+"""
+
+
+@pytest.mark.parametrize(
+    "body, line",
+    [
+        ("forever()", 14),
+        ("with score.check(reason='spins'):\n                forever()", 15),
+    ],
+    ids=["outside-a-check", "inside-a-check"],
+)
+def test_a_timeout_in_the_student_process_is_a_timeout(pytester, runner, body, line):
+    runner(spin="def forever():\n    while True:\n        pass\n")
+    results = run(
+        pytester,
+        textwrap.dedent(RUNNER_FIRST)
+        + textwrap.dedent(f"""
+        @rubric_item(points=1)
+        @timeout(0.5)
+        def test_hangs(slow, score: Score):
+            {body}
+            score.award()
+        """),
+    )
+    t = results["test_hangs"]
+    assert t["status"] == "fail" and t["score"] == 0
+    assert t["error-sanitized"].split("\n\n")[0] == f"test_suite.py:{line}: ran past its 0.5 s time limit"
+    assert "EOFError" not in t["error"]
+    assert t["items"][0]["steps"] == []
+
+
+def test_a_timeout_in_a_fixture_is_a_timeout(pytester, runner):
+    runner(spin="def forever():\n    while True:\n        pass\n")
+    results = run(
+        pytester,
+        textwrap.dedent(RUNNER_FIRST)
+        + textwrap.dedent("""
+        @pytest.fixture
+        def spun():
+            forever()
+
+        @timeout(0.5)
+        def test_hangs(spun):
+            pass
+        """),
+    )
+    t = results["test_hangs"]
+    assert t["status"] == "error"
+    assert t["error-sanitized"].split("\n\n")[0] == "test_suite.py:13: ran past its 0.5 s time limit"
+    assert "EOFError" not in t["error"]
+
+
 def test_a_student_process_that_dies_is_said_plainly(pytester, runner):
     runner(crash="import os\n\ndef die():\n    os._exit(3)\n")
     results = run(
@@ -426,6 +528,14 @@ def test_a_syntax_error_across_the_boundary_is_named(pytester, runner):
     assert doc["run"]["status"] == "error"
     assert doc["run"]["output-sanitized"].splitlines()[0] == "broken.py, line 1: SyntaxError: expected ':'"
     assert "Derived" not in doc["run"]["output-sanitized"]
+
+
+def test_a_student_process_that_dies_while_loading_is_said_plainly(pytester, runner):
+    runner(crash="import os\nos._exit(3)\n\ndef f():\n    pass\n")
+    doc = run_doc(pytester, "from crash import f\n\ndef test_a():\n    pass\n")
+    assert doc["run"]["status"] == "error"
+    assert doc["run"]["output-sanitized"] == "ran past its 60 s time limit or stopped unexpectedly"
+    assert "EOFError" not in doc["run"]["output"]
 
 
 CHATTY = """

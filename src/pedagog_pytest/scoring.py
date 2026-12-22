@@ -216,13 +216,19 @@ class Score:
         # The failures for students (see sanitize.py).
         self.sanitized: list[str] = []
         self.failed_checks = 0
+        # Checks without points= share what the checks with points= leave of
+        # the item, all or nothing: their feedback steps (kept current), the
+        # named checks' worth, and what the shared ones have earned so far.
+        self._shared: list[dict[str, object]] = []
+        self._named_worth = 0.0
+        self._shared_earned = 0.0
         # Set by the plugin: failure paths are shown relative to the test suite.
         self.root: Path | None = None
 
     @property
     def attempted(self) -> bool:
         """Any points awarded (or ``attempt()``), here or in a part below."""
-        return self._attempted or any(c.attempted for c in self.children)
+        return self._attempted or self._shared_earned > 0 or any(c.attempted for c in self.children)
 
     @attempted.setter
     def attempted(self, value: bool) -> None:
@@ -289,7 +295,7 @@ class Score:
         if amount > 0:
             self._attempted = True
 
-    def _step(self, id: str | None, step: dict[str, object]) -> None:
+    def _step(self, id: str | None, step: dict[str, object]) -> dict[str, object]:
         if id is not None:
             if not (isinstance(id, str) and id.strip()):
                 raise ValueError(f"step id must be a non-empty string, got {id!r}")
@@ -297,6 +303,32 @@ class Score:
                 raise ValueError(f"step id {id!r} is already used in item {self.id!r}")
             step = {"id": id, **step}
         self.feedback_steps.append(step)
+        return step
+
+    def _forget_shared(self) -> None:
+        self._shared = []
+        self._named_worth = 0.0
+        self._shared_earned = 0.0
+
+    def _settle(self) -> float:
+        """Credit the checks without points= with their share, or nothing if
+        any of them failed; returns the change to the total."""
+        if not self._shared:
+            return 0.0
+        share = max(self.points - self._named_worth, 0.0)
+        each = share / len(self._shared)
+        earned = share if all(s["result"] == "pass" for s in self._shared) else 0.0
+        for s in self._shared:
+            s["worth"] = each
+            s["points"] = each if earned else 0.0
+        delta = earned - self._shared_earned
+        self._shared_earned = earned
+        self.total += delta
+        return delta
+
+    def _all_or_nothing(self) -> str:
+        n = len(self._shared)
+        return f"  [{n} checks without points=: all or nothing]" if n > 1 else ""
 
     def award(self, points: float | Full = FULL, reason: str | None = None, *, id: str | None = None) -> None:
         """Add points (negative to deduct); by default the rest of the item's points.
@@ -314,6 +346,8 @@ class Score:
         """Replace the running total (for computed scores). Shown in the trace,
         not in the feedback."""
         self.total = self._amount(points)
+        # What earlier checks earned is part of the total it replaces.
+        self._forget_shared()
         if self.total > 0:
             self._attempted = True
         self.steps.append(f"set {_num(self.total)}{'  ' + reason if reason else ''}  = {_num(self.total)}")
@@ -322,6 +356,7 @@ class Score:
         """Back to 0 points, with no feedback and not attempted, as if never touched."""
         self.total = 0.0
         self._attempted = False
+        self._forget_shared()
         self.feedback_steps.clear()
         self.steps.append("nil()  = 0 (feedback and attempted cleared)")
 
@@ -338,14 +373,19 @@ class Score:
         record the failure, and carry on (the test still ends as failed). Time
         limits and skips propagate.
 
+        Checks without ``points`` share what the checks with points leave of
+        the item (all of it, for a lone check), and earn it only if every one
+        of them passes.
+
         Every check is a step of the item's feedback; a failed one carries the
         assert's message, if the test wrote one. What it raised goes to the
         test's error. ``id`` names the step (unique within the item)."""
         label = f"{reason} " if reason else ""
+        shared = isinstance(points, Full)
         try:
             yield
         except (Exception, pytest.fail.Exception) as e:
-            worth = self._amount(points)
+            worth = 0.0 if shared else self._amount(points)
             failure = describe_failure(e, self.root)
             self.failed_checks += 1
             self.failures.append(failure)
@@ -354,21 +394,51 @@ class Score:
             for_students = sanitize(e, self.root)
             if for_students is not None:
                 self.sanitized.append(for_students)
-            self.steps.append(f"check ✗ +0  {label}(worth {_num(worth)}): {type(e).__name__}  = {_num(self.total)}")
             step: dict[str, object] = {"result": "fail", "points": 0.0, "worth": worth}
             if reason:
                 step["reason"] = reason
             message = assert_message(e)
             if message:
                 step["message"] = message
-            self._step(id, step)
+            step = self._step(id, step)
+            if shared:
+                self._shared.append(step)
+                delta = self._settle()
+                worth = cast(float, step["worth"])
+                change = f"{_signed(delta)}" if delta else "+0"
+                self.steps.append(
+                    f"check ✗ {change}  {label}(worth {_num(worth)}): {type(e).__name__}  = {_num(self.total)}"
+                    + self._all_or_nothing()
+                )
+            else:
+                self._named_worth += worth
+                self.steps.append(f"check ✗ +0  {label}(worth {_num(worth)}): {type(e).__name__}  = {_num(self.total)}")
+                self._resettle()
         else:
-            amount = self._amount(points)
-            self._add(amount)
-            self.steps.append(f"check ✓ {_signed(amount)}{'  ' + reason if reason else ''}  = {_num(self.total)}")
-            self._step(
-                id, {"result": "pass", "points": amount, "worth": amount, **({"reason": reason} if reason else {})}
-            )
+            if shared:
+                self._shared.append(
+                    self._step(id, {"result": "pass", "points": 0.0, "worth": 0.0, **({"reason": reason} if reason else {})})
+                )
+                delta = self._settle()
+                self.steps.append(
+                    f"check ✓ {_signed(delta)}{'  ' + reason if reason else ''}  = {_num(self.total)}"
+                    + self._all_or_nothing()
+                )
+            else:
+                amount = self._amount(points)
+                self._add(amount)
+                self._named_worth += amount
+                self.steps.append(f"check ✓ {_signed(amount)}{'  ' + reason if reason else ''}  = {_num(self.total)}")
+                self._step(
+                    id, {"result": "pass", "points": amount, "worth": amount, **({"reason": reason} if reason else {})}
+                )
+                self._resettle()
+
+    def _resettle(self) -> None:
+        """A check with points= leaves less for the ones without; say so in the trace."""
+        delta = self._settle()
+        if delta:
+            self.steps.append(f"checks without points= now share less: {_signed(delta)}  = {_num(self.total)}")
 
     def header(self) -> str:
         low, high = self.bounds
