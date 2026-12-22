@@ -251,6 +251,14 @@ def pytest_runtest_call(item: pytest.Item) -> Generator[None, object, object]:
     return result
 
 
+def _shadowed_note(name: str, file: str) -> str:
+    kind = "folder" if file.endswith("/") else "file"
+    return (
+        f"Your {kind} `{file}` was ignored: a test helper is also named `{name}`, "
+        "so the tests import that instead."
+    )
+
+
 class IsolationPlugin:
     """Routes student modules to the runner: one connection for collection, then
     a fresh one (a fresh student process) per test."""
@@ -277,7 +285,7 @@ class IsolationPlugin:
 
         self._open(COLLECTION_TIMEOUT)
         assert client.current.session is not None
-        self.finder = client.install(client.current.session.root.module_names(), session.config.rootpath)
+        self.finder = client.install(client.current.session.root.modules(), session.config.rootpath)
 
     def pytest_collection_finish(self, session: pytest.Session) -> None:
         self._close()
@@ -292,8 +300,9 @@ class IsolationPlugin:
 
     def notes(self) -> list[str]:
         """For students: their modules the tests didn't use."""
-        shadowed = sorted(self.finder.shadowed) if self.finder is not None else []
-        return [f"Your module {name} was ignored because a test helper has that name." for name in shadowed]
+        if self.finder is None:
+            return []
+        return [_shadowed_note(name, self.finder.files[name]) for name in sorted(self.finder.shadowed)]
 
     def pytest_terminal_summary(self, terminalreporter: Any) -> None:
         for note in self.notes():

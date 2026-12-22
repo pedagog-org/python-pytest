@@ -101,14 +101,16 @@ class StudentService(rpyc.Service):  # type: ignore[misc]  # rpyc is untyped
             signal.signal(signal.SIGALRM, lambda *_: os._exit(TIMEOUT_EXIT))
             signal.setitimer(signal.ITIMER_REAL, timeout)
 
-    def exposed_module_names(self) -> tuple[str, ...]:
-        names = []
+    def exposed_modules(self) -> tuple[tuple[str, str], ...]:
+        """The student's top-level modules: (name, ``util.py`` or ``util/``)."""
+        modules: dict[str, str] = {}
+        # Sorted, a folder comes before its namesake .py, and wins as in Python.
         for entry in sorted(self.code_dir.iterdir()):
-            if entry.suffix == ".py" and entry.stem.isidentifier():
-                names.append(entry.stem)
-            elif entry.is_dir() and entry.name.isidentifier() and (entry / "__init__.py").exists():
-                names.append(entry.name)
-        return tuple(names)
+            if entry.is_dir() and entry.name.isidentifier() and (entry / "__init__.py").exists():
+                modules.setdefault(entry.name, f"{entry.name}/")
+            elif entry.suffix == ".py" and entry.stem.isidentifier():
+                modules.setdefault(entry.stem, entry.name)
+        return tuple(modules.items())
 
     def exposed_has_module(self, name: str) -> bool:
         try:
