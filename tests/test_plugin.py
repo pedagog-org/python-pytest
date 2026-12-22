@@ -521,6 +521,117 @@ def test_check_blocks_add_up_and_keep_going(pytester):
     assert t["score"] == 5.0
 
 
+def test_several_checks_without_points_are_all_or_nothing(pytester):
+    results = run(
+        pytester,
+        """
+        from pedagog_pytest import Score, rubric_item
+
+        @rubric_item(points=3)
+        def test_lone_check_takes_the_item(score: Score):
+            with score.check(reason="works"):
+                pass
+
+        @rubric_item(points=3)
+        def test_all_pass(score: Score):
+            for n in range(3):
+                with score.check(reason=f"case {n}"):
+                    pass
+
+        @rubric_item(points=3)
+        def test_a_later_one_fails(score: Score):
+            for n in range(3):
+                with score.check(reason=f"case {n}"):
+                    assert n < 2, f"case {n} is wrong"
+
+        @rubric_item(points=3)
+        def test_the_first_one_fails(score: Score):
+            for n in range(3):
+                with score.check(reason=f"case {n}"):
+                    assert n > 0
+        """,
+    )
+    t = by_id(results)
+    assert t["test_lone_check_takes_the_item"]["score"] == 3.0
+    assert t["test_lone_check_takes_the_item"]["items"][0]["steps"] == [
+        {"result": "pass", "points": 3.0, "worth": 3.0, "reason": "works"}
+    ]
+    assert t["test_all_pass"]["score"] == 3.0
+    assert [s["points"] for s in t["test_all_pass"]["items"][0]["steps"]] == [1.0, 1.0, 1.0]
+    later = t["test_a_later_one_fails"]
+    assert (later["status"], later["score"]) == ("fail", 0.0)
+    assert later["items"][0]["steps"] == [
+        {"result": "pass", "points": 0.0, "worth": 1.0, "reason": "case 0"},
+        {"result": "pass", "points": 0.0, "worth": 1.0, "reason": "case 1"},
+        {"result": "fail", "points": 0.0, "worth": 1.0, "reason": "case 2", "message": "case 2 is wrong"},
+    ]
+    assert later["items"][0]["attempted"] is False, "points taken back aren't an attempt"
+    assert later["trace"].splitlines()[1:5] == [
+        "  check ✓ +3  case 0  = 3",
+        "  check ✓ +0  case 1  = 3  [2 checks without points=: all or nothing]",
+        "  check ✗ -3  case 2 (worth 1): AssertionError  = 0  [3 checks without points=: all or nothing]",
+        "  final 0  -> 0 / 3",
+    ]
+    assert t["test_the_first_one_fails"]["score"] == 0.0
+
+
+def test_checks_without_points_share_what_the_others_leave(pytester):
+    results = run(
+        pytester,
+        """
+        from pedagog_pytest import Score, rubric_item
+
+        @rubric_item(points=4)
+        def test_named_one_passes(score: Score):
+            with score.check(points=1, reason="empty"):
+                pass
+            with score.check(reason="small"):
+                pass
+            with score.check(reason="large"):
+                assert False
+
+        @rubric_item(points=4)
+        def test_named_one_fails(score: Score):
+            with score.check(points=1, reason="empty"):
+                assert False
+            with score.check(reason="the rest"):
+                pass
+
+        @rubric_item(points=4)
+        def test_in_any_order(score: Score):
+            with score.check(reason="the rest"):
+                pass
+            with score.check(points=1, reason="empty"):
+                pass
+
+        @rubric_item(points=4)
+        def test_awards_are_separate(score: Score):
+            score.award(-1, reason="late")
+            with score.check(reason="works"):
+                pass
+
+        @rubric_item(points=4)
+        def test_set_replaces_what_checks_earned(score: Score):
+            with score.check(reason="a"):
+                pass
+            score.set(1)
+            with score.check(points=1, reason="b"):
+                pass
+        """,
+    )
+    t = by_id(results)
+    passes = t["test_named_one_passes"]
+    assert passes["score"] == 1.0, "the shared 3 are lost with 'large'"
+    assert [(s["points"], s["worth"]) for s in passes["items"][0]["steps"]] == [(1.0, 1.0), (0.0, 1.5), (0.0, 1.5)]
+    assert t["test_named_one_fails"]["score"] == 3.0, "a failed check's points don't go to the others"
+    in_any_order = t["test_in_any_order"]
+    assert in_any_order["score"] == 4.0
+    assert [(s["points"], s["worth"]) for s in in_any_order["items"][0]["steps"]] == [(3.0, 3.0), (1.0, 1.0)]
+    assert "  checks without points= now share less: -1  = 4" in in_any_order["trace"].splitlines()
+    assert t["test_awards_are_separate"]["score"] == 3.0
+    assert t["test_set_replaces_what_checks_earned"]["score"] == 2.0
+
+
 def test_single_item_feedback_and_uncaught_failures(pytester):
     results = run(
         pytester,

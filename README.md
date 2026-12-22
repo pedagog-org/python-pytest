@@ -95,6 +95,11 @@ def test_sort(scores: Sorting):
     the block raises (including `pytest.raises`' "DID NOT RAISE"), it adds nothing, records
     what it raised in the test's error, and the test carries on but ends as failed. Time
     limits still stop it. Every check is a step of the feedback.
+  - Checks without `points=` share the item: a lone one is worth all of it; several are
+    all or nothing, earning the item only if every one passes (each step shows an equal
+    share). Next to checks with `points=`, they share what those leave, passed or not, in
+    any order. Awards stay separate (added or deducted on top, within the clamp), and
+    `set()` replaces what earlier checks earned.
   - `id=` names a step (unique within its item), so it can be followed across runs.
   - `attempt()` marks an `ATTEMPTED_WORK` item attempted without points.
 - **Items:** `item(name=None, points=0, *, id=None, clamp=(0, FULL), extra_credit=NONE)`.
