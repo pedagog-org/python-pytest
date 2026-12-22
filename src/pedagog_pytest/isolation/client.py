@@ -24,6 +24,7 @@ import re
 import socket
 import sys
 import threading
+import time
 import types
 from collections.abc import Callable, Sequence
 from typing import Any, cast
@@ -32,6 +33,7 @@ import rpyc
 from rpyc.core.stream import SocketStream
 from rpyc.utils.factory import connect_stream
 
+from ..plugin import TestTimeout
 from .codec import NotPlain, decode, encode
 from .output import Output
 
@@ -100,8 +102,6 @@ def _remote(method: Callable[..., Any], *args: object) -> Any:
     __tracebackhide__ = True
     try:
         return method(*args)
-    except EOFError:
-        raise
     except Exception as e:
         raise _clean(e) from None
 
@@ -129,11 +129,14 @@ def _check_reply(reply: object) -> tuple[str, str | int]:
 
 class _Root:
     """The runner's methods; after each call, what student code printed is
-    written to the grader's stdout and stderr."""
+    written to the grader's stdout and stderr. If the student's process dies
+    mid-call, the call raises ``ended()``: a BaseException, so neither
+    ``check()`` nor ``except Exception`` in a test can mistake it for a failure."""
 
-    def __init__(self, root: Any, output: Output) -> None:
+    def __init__(self, root: Any, output: Output, ended: Callable[[], BaseException]) -> None:
         self._root = root
         self._output = output
+        self._ended = ended
 
     def __getattr__(self, name: str) -> Callable[..., Any]:
         method = getattr(self._root, name)
@@ -145,7 +148,7 @@ class _Root:
             except EOFError:
                 # The student's process died mid-call: collect its last words.
                 self._output.finish()
-                raise
+                raise self._ended() from None
             finally:
                 self._output.emit()
 
@@ -168,8 +171,19 @@ class Session:
             sock.close()
             raise
         self.conn = connect_stream(SocketStream(sock), service=rpyc.VoidService, config=config)
-        self.root = _Root(self.conn.root, self.output)
+        self.timeout = timeout
+        # Before the runner starts its clock, so a time limit it hit is never
+        # measured short here.
+        self.started = time.monotonic()
+        self.root = _Root(self.conn.root, self.output, self.ended)
         self.root.begin(timeout)
+
+    def ended(self) -> TestTimeout:
+        """The student's process exited mid-call: its time limit, or a crash."""
+        limit = f"its {self.timeout:g}s time limit"
+        if self.timeout > 0 and time.monotonic() - self.started >= self.timeout:
+            return TestTimeout(f"student code exceeded {limit}")
+        return TestTimeout(f"student code exceeded {limit} or its process exited unexpectedly")
 
     def close(self) -> None:
         try:

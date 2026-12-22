@@ -403,6 +403,70 @@ def test_a_timeout_across_the_boundary_is_plain(pytester, runner):
     assert "rpyc" not in results["test_hangs"]["error-sanitized"]
 
 
+# The slow fixture starts the student process's clock (at setup) 0.3 s before
+# the grader's (at the call), so the student process is the one stopped.
+RUNNER_FIRST = """
+    import time
+
+    import pytest
+    from pedagog_pytest import Score, rubric_item, timeout
+    from spin import forever
+
+    @pytest.fixture
+    def slow():
+        time.sleep(0.3)
+"""
+
+
+@pytest.mark.parametrize(
+    "body, line",
+    [
+        ("forever()", 14),
+        ("with score.check(reason='spins'):\n                forever()", 15),
+    ],
+    ids=["outside-a-check", "inside-a-check"],
+)
+def test_a_timeout_in_the_student_process_is_a_timeout(pytester, runner, body, line):
+    runner(spin="def forever():\n    while True:\n        pass\n")
+    results = run(
+        pytester,
+        textwrap.dedent(RUNNER_FIRST)
+        + textwrap.dedent(f"""
+        @rubric_item(points=1)
+        @timeout(0.5)
+        def test_hangs(slow, score: Score):
+            {body}
+            score.award()
+        """),
+    )
+    t = results["test_hangs"]
+    assert t["status"] == "fail" and t["score"] == 0
+    assert t["error-sanitized"].split("\n\n")[0] == f"test_suite.py:{line}: ran past its 0.5 s time limit"
+    assert "EOFError" not in t["error"]
+    assert t["items"][0]["steps"] == []
+
+
+def test_a_timeout_in_a_fixture_is_a_timeout(pytester, runner):
+    runner(spin="def forever():\n    while True:\n        pass\n")
+    results = run(
+        pytester,
+        textwrap.dedent(RUNNER_FIRST)
+        + textwrap.dedent("""
+        @pytest.fixture
+        def spun():
+            forever()
+
+        @timeout(0.5)
+        def test_hangs(spun):
+            pass
+        """),
+    )
+    t = results["test_hangs"]
+    assert t["status"] == "error"
+    assert t["error-sanitized"].split("\n\n")[0] == "test_suite.py:13: ran past its 0.5 s time limit"
+    assert "EOFError" not in t["error"]
+
+
 def test_a_student_process_that_dies_is_said_plainly(pytester, runner):
     runner(crash="import os\n\ndef die():\n    os._exit(3)\n")
     results = run(
@@ -426,6 +490,14 @@ def test_a_syntax_error_across_the_boundary_is_named(pytester, runner):
     assert doc["run"]["status"] == "error"
     assert doc["run"]["output-sanitized"].splitlines()[0] == "broken.py, line 1: SyntaxError: expected ':'"
     assert "Derived" not in doc["run"]["output-sanitized"]
+
+
+def test_a_student_process_that_dies_while_loading_is_said_plainly(pytester, runner):
+    runner(crash="import os\nos._exit(3)\n\ndef f():\n    pass\n")
+    doc = run_doc(pytester, "from crash import f\n\ndef test_a():\n    pass\n")
+    assert doc["run"]["status"] == "error"
+    assert doc["run"]["output-sanitized"] == "ran past its 60 s time limit or stopped unexpectedly"
+    assert "EOFError" not in doc["run"]["output"]
 
 
 CHATTY = """

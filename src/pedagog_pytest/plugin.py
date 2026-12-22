@@ -286,17 +286,6 @@ class IsolationPlugin:
     def pytest_runtest_setup(self, item: pytest.Item) -> None:
         self._open(_timeout_for(item))
 
-    @pytest.hookimpl(wrapper=True)
-    def pytest_runtest_call(self, item: pytest.Item) -> Generator[None, object, object]:
-        try:
-            return (yield)
-        except EOFError as e:
-            # The runner child exited mid-call: its time limit, or a crash.
-            raise TestTimeout(
-                f"student code exceeded its {_timeout_for(item):g}s time limit "
-                "or its process exited unexpectedly"
-            ) from e
-
     @pytest.hookimpl(trylast=True)
     def pytest_runtest_teardown(self, item: pytest.Item, nextitem: pytest.Item | None) -> None:
         self._close()

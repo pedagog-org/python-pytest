@@ -112,18 +112,22 @@ def _kind(error: BaseException) -> str:
     return type(error).__name__
 
 
+def _timeout(message: str) -> str:
+    limit = _LIMIT.search(message)
+    within = f"its {limit.group(1)} s time limit" if limit else "its time limit"
+    if "process exited" in message:
+        # The student's process ended mid-call: a time limit or a crash.
+        return f"ran past {within} or stopped unexpectedly"
+    return f"ran past {within}"
+
+
 def _what(error: BaseException) -> str | None:
     """The error in a line or few; ``None`` for one that only repeats others
     (the closing "rubric checks failed")."""
     message = str(error).strip()
     name = type(error).__name__
     if name == "TestTimeout":
-        limit = _LIMIT.search(message)
-        within = f"its {limit.group(1)} s time limit" if limit else "its time limit"
-        if "process exited" in message:
-            # The student's process ended mid-call: a time limit or a crash.
-            return f"ran past {within} or stopped unexpectedly"
-        return f"ran past {within}"
+        return _timeout(message)
     if name == "Failed":
         if message.startswith("rubric checks failed:"):
             return None
@@ -158,7 +162,8 @@ def sanitize(error: BaseException, root: Path | None, when: str = "call") -> str
     when it only repeats others."""
     frames = _frames(error, root)
     student = [f for f in frames if f.student]
-    if when in ("setup", "teardown") and not student:
+    # A time limit is the student's code, wherever the tests were when it hit.
+    if when in ("setup", "teardown") and not student and type(error).__name__ != "TestTimeout":
         return NOT_YOUR_CODE_SETUP if when == "setup" else NOT_YOUR_CODE_TEARDOWN
     what = _what(error)
     if what is None:
@@ -192,6 +197,9 @@ def sanitize_collection(report: str, root: Path | None) -> str:
     raised = [ln for ln in lines if ln is not None]
     last = raised[-1].strip() if raised else report.strip().splitlines()[-1]
     kind, _, message = last.partition(": ")
+    if kind.rsplit(".", 1)[-1] == "TestTimeout":
+        # The student's process ended while their code loaded.
+        return _timeout(message)
     located: list[tuple[int, re.Match[str]]] = []
     for i, ln in enumerate(raised):
         found = _COLLECT_FILE.search(ln)

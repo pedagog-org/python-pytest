@@ -266,7 +266,9 @@ Plain `pytest` runs without either setting write nothing.
 
 Each test gets 10 s by default (`--pedagog-timeout SECONDS` changes the default, `@timeout`
 overrides per test). The limit raises an exception that `except Exception` in student code
-can't swallow. Under process isolation the runner process enforces it as well.
+can't swallow. Under process isolation the runner process enforces it as well; a test whose
+student process it stops (or that crashes) fails the same way, wherever it was: inside a
+`check()`, in a fixture, or while the student's module loads.
 
 ## Process isolation
 
