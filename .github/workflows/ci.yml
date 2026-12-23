@@ -22,3 +22,21 @@ jobs:
       - run: pip install --root-user-action=ignore -e ".[dev]"
       - run: mypy
       - run: python -m pytest -q -p no:cacheprovider
+
+  c-cpp:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    container: python:${{ matrix.python }}-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          useradd -r -M -u 900 -s /usr/sbin/nologin grader
+          useradd -r -M -u 901 -s /usr/sbin/nologin runner
+      # Not editable: helper frames are then outside the test suite, as when installed.
+      - run: pip install --root-user-action=ignore -e ".[dev]" "./c-cpp[dev]"
+      - run: mypy
+        working-directory: c-cpp
+      - run: python -m pytest -q -p no:cacheprovider
+        working-directory: c-cpp
