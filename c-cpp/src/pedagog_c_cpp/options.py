@@ -22,6 +22,9 @@ WHERE: Final = "assignment.yml: testing.framework.options"
 OPTIONS_ENV: Final = "PEDAGOG_C_CPP_OPTIONS"
 # ... and the runner server's socket.
 RUNNER_ENV: Final = "PEDAGOG_C_CPP_RUNNER"
+# ... and its folder, with the code under test in CODE_DIR.
+ROOT_ENV: Final = "PEDAGOG_C_CPP_ROOT"
+CODE_DIR: Final = "code"
 
 AUTO: Final = "auto"
 C_STANDARDS: Final = ("c11", "c17")
