@@ -183,7 +183,7 @@ Leaks are reported in the test's output (`leaks: report`), or fail it (`leaks: f
 
 Tagged `c-cpp-vX.Y.Z` (pedagog-pytest's tags are `vX.Y.Z`); each release carries
 `pedagog-c-cpp-X.Y.Z-bundle.tar.gz`, the wheel that pedagog's `pedagog-c-cpp` recipe installs
-offline into pedagog-pytest's venv. 1.0.0 needs pedagog-pytest 3.2 or later.
+offline into pedagog-pytest's venv. 1.0.0 needs pedagog-pytest 3.2 (not 3.3: it uses its internals).
 
 ## Licence
 
