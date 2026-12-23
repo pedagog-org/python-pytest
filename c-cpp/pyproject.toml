@@ -9,8 +9,9 @@ description = "C and C++ tests for pedagog (the c-cpp framework): I/O tests and 
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.10"
-# PyYAML comes with pedagog-pytest's bundle from 3.2 on.
-dependencies = ["pedagog-pytest>=3.2,<4", "pyyaml>=6,<7"]
+# PyYAML comes with pedagog-pytest's bundle from 3.2 on. Below 3.3: the launcher and
+# plugin use pedagog-pytest's private helpers and recorder until those are public.
+dependencies = ["pedagog-pytest>=3.2,<3.3", "pyyaml>=6,<7"]
 
 [project.optional-dependencies]
 dev = ["mypy>=1.11"]
