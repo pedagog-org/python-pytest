@@ -9,7 +9,7 @@ description = "pytest helper for pedagog: test metadata, results.yaml output, pr
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.10"
-dependencies = ["pytest>=8,<9", "rpyc>=6,<7"]
+dependencies = ["pytest>=8,<9", "rpyc>=6,<7", "pyyaml>=6,<7"]
 
 [project.optional-dependencies]
 dev = ["mypy>=1.11"]
@@ -30,9 +30,9 @@ pedagog_pytest = ["py.typed"]
 strict = true
 files = ["src"]
 
-# rpyc ships no type information.
+# rpyc and PyYAML ship no type information.
 [[tool.mypy.overrides]]
-module = ["rpyc", "rpyc.*"]
+module = ["rpyc", "rpyc.*", "yaml"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

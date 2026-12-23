@@ -14,6 +14,7 @@ launcher itself uploads results.yaml once pytest has finished.
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import os
 import pwd
 import shutil
@@ -24,6 +25,8 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+
+import yaml
 
 from .isolation.server import _become_subreaper
 
@@ -36,10 +39,34 @@ RUNNER_MAX_PROCS = 64
 # Only these reach the children; everything else (notably the results URL) stays here.
 PASSTHROUGH_ENV = ("PATH", "LANG", "LC_ALL", "TZ")
 REAP_SECONDS = 5.0
+# The assignment's `testing.framework` options, which pedagog copies here unread.
+FRAMEWORK_OPTIONS = Path("/pedagog/framework.yaml")
 
 
 class LaunchError(Exception):
     pass
+
+
+def check_options(path: Path) -> None:
+    """pedagog-pytest takes no options yet, so any is refused. A missing file
+    (an image built before pedagog wrote one) reads as ``{}``."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return
+    try:
+        options = yaml.safe_load(text)
+    except yaml.YAMLError as e:
+        raise LaunchError(f"{path} isn't valid YAML: {e}") from e
+    if options is None:
+        return
+    if not isinstance(options, dict):
+        raise LaunchError(f"{path} must be a map of options, not {type(options).__name__}")
+    if options:
+        framework = "pytest:" + importlib.metadata.version("pedagog-pytest").split(".")[0]
+        names = ", ".join(f"`{name}`" for name in options)
+        plural = "s" if len(options) > 1 else ""
+        raise LaunchError(f"{framework} has no option{plural} {names}")
 
 
 def _clean_env(home: Path, **extra: str) -> dict[str, str]:
@@ -206,9 +233,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--results", type=Path, default=Path("/pedagog/results"))
     parser.add_argument("--isolation", choices=("process", "in-process"),
                         default=os.environ.get("PEDAGOG_ISOLATION", "process"))
+    parser.add_argument("--options", type=Path, default=FRAMEWORK_OPTIONS,
+                        help=f"the framework options pedagog wrote (default: {FRAMEWORK_OPTIONS})")
     parser.add_argument("pytest_args", nargs="*", help="extra pytest arguments (after --)")
     args = parser.parse_args(argv)
     try:
+        check_options(args.options)
         produced = run(args.code, args.tests, args.results, args.isolation, args.pytest_args)
         url = os.environ.get(RESULTS_URL_ENV)
         if url:

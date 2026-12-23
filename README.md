@@ -328,8 +328,9 @@ see the hidden tests.
 ## Releases
 
 Tagging `vX.Y.Z` (matching `pyproject.toml`) builds `pedagog-pytest-X.Y.Z-bundle.tar.gz`, a
-tarball of wheels for this package and all its pinned dependencies (pure Python), and
-attaches it to the GitHub release. pedagog's `pedagog-pytest` addon recipe vends that bundle
+tarball of wheels for this package and all its pinned dependencies (pure Python, except
+PyYAML, whose wheel comes for each of Python 3.10–3.14 on x86_64 and aarch64 so pip picks
+the matching one), and attaches it to the GitHub release. pedagog's `pedagog-pytest` addon recipe vends that bundle
 and installs it offline:
 
 ```sh
@@ -338,7 +339,10 @@ python3 -m venv --system-site-packages /opt/pedagog/pytest
 ```
 
 `/pedagog/bin/run-tests` (the `pedagog-run-tests` entry point) is the root launcher pedagog
-calls; see `src/pedagog_pytest/launcher.py`. PyPI publishing is wired but off until trusted
+calls; see `src/pedagog_pytest/launcher.py`. It first reads `/pedagog/framework.yaml`,
+where pedagog writes the assignment's `testing.framework` options: pedagog-pytest takes
+none yet, so any option stops the run ("pytest:3 has no option `timeout`"), and validation
+fails. `{}`, an empty file or no file are fine. PyPI publishing is wired but off until trusted
 publishing is configured (`PYPI_PUBLISH` repository variable).
 
 ## Development
