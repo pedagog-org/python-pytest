@@ -179,6 +179,12 @@ it crashed: AddressSanitizer found a heap-use-after-free
 
 Leaks are reported in the test's output (`leaks: report`), or fail it (`leaks: fail`).
 
+## Releases
+
+Tagged `c-cpp-vX.Y.Z` (pedagog-pytest's tags are `vX.Y.Z`); each release carries
+`pedagog-c-cpp-X.Y.Z-bundle.tar.gz`, the wheel that pedagog's `pedagog-c-cpp` recipe installs
+offline into pedagog-pytest's venv. 1.0.0 needs pedagog-pytest 3.2 or later.
+
 ## Licence
 
 AGPL-3.0, like pedagog-pytest.
