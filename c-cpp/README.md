@@ -34,6 +34,7 @@ testing:
 
 - **`language`:** a C standard applies to `.c` files and a C++ one to `.cpp` files; the
   other kind keeps its default.
+- **`defaults.timeout`:** seconds, more than 0; `none` (or `~`) runs with no time limit.
 - A misspelled option stops the run before anything compiles, and says which one you meant:
 
   ```text

@@ -85,11 +85,51 @@ def test_a_language_without_a_standard_suggests_the_default_one():
         assert problems({"language": cxx}).endswith("= help: did you mean `c++17`?")
 
 
+def test_a_timeout_of_0_is_refused():
+    assert problems({"defaults": {"timeout": 0}}) == (
+        "error: `defaults.timeout` must be more than 0; it's `0`\n"
+        "  --> assignment.yml: testing.framework.options.defaults.timeout\n"
+        "  = help: write a number of seconds, like `timeout: 2`, or `none` for no time limit"
+    )
+    assert "must be more than 0; it's `0.0`" in problems({"defaults": {"timeout": 0.0}})
+
+
+@pytest.mark.parametrize("none", [None, "none", "None"])
+def test_timeout_none_is_no_time_limit(none):
+    options = parse({"defaults": {"timeout": none, "memory_mb": 64}})
+    assert options.defaults == Defaults(timeout=None, memory_mb=64)
+    assert Options.from_json(options.to_json()) == options
+
+
+@pytest.mark.parametrize(
+    "timeout, message, help",
+    [
+        ("2s", "must be a number of seconds, or `none`; it's `2s`", "write the number alone: `timeout: 2`"),
+        ("1.5 seconds", "it's `1.5 seconds`", "write the number alone: `timeout: 1.5`"),
+        ("forever", "must be a number of seconds, or `none`; it's `forever`", "or `none` for no time limit"),
+        (float("inf"), "must be a number of seconds, or `none`", "or `none` for no time limit"),
+        ("0s", "it's `0s`", "or `none` for no time limit"),
+    ],
+)
+def test_a_timeout_that_isnt_seconds_says_how_to_write_it(timeout, message, help):
+    text = problems({"defaults": {"timeout": timeout}})
+    assert message in text and help in text.split("= help: ")[1]
+
+
+def test_timeouts_read_from_yaml(tmp_path):
+    path = tmp_path / "framework.yaml"
+    for text in ("defaults: { timeout: none }\n", "defaults: { timeout: ~ }\n", "defaults: { timeout: null }\n"):
+        path.write_text(text)
+        assert load(path).defaults.timeout is None
+    path.write_text("defaults: { timeout: 0.5 }\n")
+    assert load(path).defaults.timeout == 0.5
+
+
 def test_every_problem_is_reported_at_once():
     text = problems({"langauge": "c17", "flags": "-Wall", "defaults": {"timeout": -1, "memory_mb": 1.5}})
     assert text.count("error: ") == 4
     assert "`flags` must be a list" in text and "write `flags: [-Wall]`" in text
-    assert "`defaults.timeout` must be a number, 0 or more; it's `-1`" in text
+    assert "`defaults.timeout` must be more than 0; it's `-1`" in text
     assert "`defaults.memory_mb` must be a whole number, 1 or more; it's `1.5`" in text
 
 
@@ -102,7 +142,7 @@ def test_every_problem_is_reported_at_once():
         ({"warnings": {}}, "`warnings` must say what compiling cleanly is worth"),
         ({"warnings": 2}, "`warnings` must be a map"),
         ({"defaults": [1]}, "`defaults` must be a map"),
-        ({"defaults": {"timeout": True}}, "`defaults.timeout` must be a number"),
+        ({"defaults": {"timeout": True}}, "`defaults.timeout` must be a number of seconds, or `none`; it's `true`"),
         (["language"], "the framework's options must be a map"),
     ],
 )

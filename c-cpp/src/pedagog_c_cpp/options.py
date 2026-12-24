@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Final
@@ -29,6 +30,10 @@ DEFAULT_C: Final = "c17"
 DEFAULT_CXX: Final = "c++17"
 # What people write first for `language`, and the standard each one means.
 LANGUAGE_NAMES: Final = {"c": DEFAULT_C, "cpp": DEFAULT_CXX, "c++": DEFAULT_CXX, "cxx": DEFAULT_CXX}
+# `timeout: none` (or `~`): no time limit.
+NO_LIMIT: Final = "none"
+TIMEOUT_HELP: Final = "write a number of seconds, like `timeout: 2`, or `none` for no time limit"
+_WITH_UNITS: Final = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(?:s|secs?|seconds?)\s*$")
 SANITIZERS: Final = ("fail", "report", "off")
 LEAKS: Final = ("fail", "report", "off")
 
@@ -37,7 +42,8 @@ LEAKS: Final = ("fail", "report", "off")
 class Defaults:
     """Each case's limits unless a test sets its own."""
 
-    timeout: float = 10.0
+    # Wall-clock seconds; None: no time limit.
+    timeout: float | None = 10.0
     memory_mb: int = 256
     output_kb: int = 1024
     stack_mb: int = 8
@@ -87,6 +93,32 @@ def _show(value: object) -> str:
     return json.dumps(value) if not isinstance(value, str) else value
 
 
+class BadTimeout(ValueError):
+    """What's wrong with a `timeout` (after its name), and how to write it."""
+
+    def __init__(self, what: str, help: str) -> None:
+        super().__init__(what)
+        self.what = what
+        self.help = help
+
+
+def timeout_seconds(value: object) -> float | None:
+    """A `timeout`: seconds, more than 0, or None (`none`, `~`) for no time
+    limit; ``BadTimeout`` otherwise."""
+    if value is None or (isinstance(value, str) and value.strip().lower() == NO_LIMIT):
+        return None
+    shown = _show(value)
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+        if value > 0:
+            return float(value)
+        raise BadTimeout(f"must be more than 0; it's `{shown}`", TIMEOUT_HELP)
+    units = _WITH_UNITS.match(value) if isinstance(value, str) else None
+    if units and float(units[1]) > 0:
+        raise BadTimeout(f"must be a number of seconds, or `{NO_LIMIT}`; it's `{shown}`",
+                         f"write the number alone: `timeout: {units[1]}`")
+    raise BadTimeout(f"must be a number of seconds, or `{NO_LIMIT}`; it's `{shown}`", TIMEOUT_HELP)
+
+
 class _Checker:
     def __init__(self) -> None:
         self.problems: list[Problem] = []
@@ -117,6 +149,13 @@ class _Checker:
         kind = "a whole number" if integer else "a number"
         self.bad(path, f"`{path}` must be {kind}, {minimum:g} or more; it's `{_show(value)}`")
         return None
+
+    def timeout(self, path: str, value: object) -> float | None:
+        try:
+            return timeout_seconds(value)
+        except BadTimeout as e:
+            self.bad(path, f"`{path}` {e.what}", e.help)
+            return None
 
     def unknown(self, path: str, name: object, known: tuple[str, ...]) -> None:
         shown = name if isinstance(name, str) else _show(name)
@@ -186,20 +225,21 @@ def _defaults(c: _Checker, value: object) -> Defaults | None:
         c.bad("defaults", "`defaults` must be a map", "write `defaults: { timeout: 2, memory_mb: 64 }`")
         return None
     found: dict[str, Any] = {}
+    before = len(c.problems)
     for key, v in value.items():
         if key not in DEFAULT_NAMES:
             c.unknown("defaults", key, DEFAULT_NAMES)
             continue
         path = f"defaults.{key}"
         if key == "timeout":
-            found[key] = c.number(path, v, integer=False, minimum=0)
+            found[key] = c.timeout(path, v)
         else:
             found[key] = c.number(path, v, integer=True, minimum=1)
-    if any(v is None for v in found.values()):
+    if len(c.problems) > before:
         return None
     base = Defaults()
     return Defaults(
-        timeout=float(found.get("timeout", base.timeout)),
+        timeout=found.get("timeout", base.timeout),
         memory_mb=int(found.get("memory_mb", base.memory_mb)),
         output_kb=int(found.get("output_kb", base.output_kb)),
         stack_mb=int(found.get("stack_mb", base.stack_mb)),
