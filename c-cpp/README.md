@@ -43,6 +43,35 @@ testing:
     = help: did you mean `language`?
   ```
 
+## Building the code under test
+
+The student's code is compiled once per run, before any test, as the `runner` user:
+
+- **Each file by its language:** `.c` with `gcc -std=c17`, `.cpp` with `g++ -std=c++17` (or
+  the `language` you set), with your `flags`. A mix links with `g++`; the C side's headers
+  need `extern "C"`.
+- **Two builds:** cases run on the sanitized build (`-g -O1 -fsanitize=address,undefined`)
+  unless they ask for the optimized one (`-O2 -g`); with `sanitizers: off`, only the
+  optimized one is built.
+- **The program** is the file whose object defines `main`, found with `nm`; every compiled
+  file is linked into it, with your `link` flags.
+- **Files compile in parallel,** up to the CPUs the pod may use.
+
+If it doesn't build, nothing runs: the run is an error, and the student sees the compiler's
+messages for their own files, with the line and a caret:
+
+```text
+add.c:2:12: error: ‘heigth’ undeclared (first use in this function)
+  2 |     return heigth;
+    |            ^~~~~~
+```
+
+A missing function is named (`error: undefined reference to `helper``), with a hint. Staff
+also see the commands that ran.
+
+**`warnings: { points: 2 }`** adds a test, "Compiles cleanly", that earns its points when
+the build has no warnings and otherwise lists them.
+
 ## Licence
 
 AGPL-3.0, like pedagog-pytest.
