@@ -60,6 +60,20 @@ def test_a_hang_is_killed_at_its_time_limit(runner):
     assert time.monotonic() - start < 3
 
 
+def test_no_timeout_is_no_time_limit(runner):
+    r, _ = runner
+    assert Limits(timeout=None).to_dict()["timeout"] is None
+    result = r.exec(sh("sleep 0.3; echo done"), limits=Limits(timeout=None))
+    assert result.ok and result.stdout == b"done\n" and not result.timed_out
+
+
+@pytest.mark.parametrize("timeout", [0, -1, "2"])
+def test_a_timeout_must_be_more_than_0(runner, timeout):
+    r, _ = runner
+    with pytest.raises(RunnerError, match=r"limit timeout must be a number > 0, or null for none"):
+        r.exec(["true"], limits=Limits(timeout=timeout))
+
+
 def test_background_children_die_with_the_program(runner):
     r, root = runner
     start = time.monotonic()

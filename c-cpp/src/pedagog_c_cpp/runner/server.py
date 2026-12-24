@@ -32,8 +32,7 @@ from pedagog_pytest.isolation.server import _become_subreaper
 from . import protocol
 
 DEFAULT_MAX_PROCS: Final = 64
-# What a request may ask for, at most, and what it gets by default.
-MAX_TIMEOUT: Final = 600.0
+# What a request gets when it doesn't say.
 DEFAULT_TIMEOUT: Final = 10.0
 DEFAULT_STACK_MB: Final = 8
 DEFAULT_FILE_MB: Final = 16
@@ -65,6 +64,16 @@ def _number(limits: dict[str, Any], key: str, default: float | None) -> float | 
         return None
     if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
         raise RequestError(f"limit {key} must be a number >= 0, got {value!r}")
+    return float(value)
+
+
+def _timeout(limits: dict[str, Any]) -> float | None:
+    """Wall-clock seconds, or None: no time limit (``"timeout": null``)."""
+    value = limits.get("timeout", DEFAULT_TIMEOUT)
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not value > 0:
+        raise RequestError(f"limit timeout must be a number > 0, or null for none, got {value!r}")
     return float(value)
 
 
@@ -142,8 +151,7 @@ def _exec(root: Path, header: dict[str, Any], fds: list[int]) -> tuple[dict[str,
     limits = header.get("limits", {})
     if not isinstance(limits, dict):
         raise RequestError("limits must be a map")
-    timeout = _number(limits, "timeout", DEFAULT_TIMEOUT) or MAX_TIMEOUT
-    timeout = min(timeout, MAX_TIMEOUT)
+    timeout = _timeout(limits)
     cap = int(_number(limits, "output_bytes", DEFAULT_OUTPUT_BYTES) or 0)
     cpu = header.get("cpu")
     if cpu is not None and not (isinstance(cpu, int) and cpu >= 0):
@@ -187,7 +195,7 @@ def _exec(root: Path, header: dict[str, Any], fds: list[int]) -> tuple[dict[str,
     timed_out = False
     status: int | None = None
     usage: Any = None
-    deadline = started + timeout
+    deadline = started + timeout if timeout is not None else None
     drain_until: float | None = None
     with selectors.DefaultSelector() as sel:
         for fd in outputs:
@@ -195,7 +203,7 @@ def _exec(root: Path, header: dict[str, Any], fds: list[int]) -> tuple[dict[str,
             sel.register(fd, selectors.EVENT_READ)
         while sel.get_map():
             now = time.monotonic()
-            if status is None and now >= deadline:
+            if status is None and deadline is not None and now >= deadline:
                 timed_out = True
                 _killpg(pid)
             if drain_until is not None and now >= drain_until:
@@ -227,7 +235,7 @@ def _exec(root: Path, header: dict[str, Any], fds: list[int]) -> tuple[dict[str,
             if done:
                 status, usage = status_now, usage_now
                 break
-            if time.monotonic() >= deadline and not timed_out:
+            if deadline is not None and time.monotonic() >= deadline and not timed_out:
                 timed_out = True
                 _killpg(pid)
             time.sleep(0.005)

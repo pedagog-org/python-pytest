@@ -20,10 +20,10 @@ class RunnerError(Exception):
 
 @dataclass(frozen=True)
 class Limits:
-    """``timeout`` is wall-clock seconds (0: the runner's maximum);
+    """``timeout`` is wall-clock seconds, more than 0 (None: no time limit);
     ``cpu_seconds`` and ``memory_mb`` (address space) are off unless set."""
 
-    timeout: float = 10.0
+    timeout: float | None = 10.0
     cpu_seconds: float | None = None
     memory_mb: int | None = None
     stack_mb: int = 8
@@ -31,7 +31,10 @@ class Limits:
     output_bytes: int = 1 << 20
 
     def to_dict(self) -> dict[str, Any]:
-        return {k: v for k, v in self.__dict__.items() if v is not None}
+        found = {k: v for k, v in self.__dict__.items() if v is not None}
+        # Sent even when None: the runner's default is a limit.
+        found["timeout"] = self.timeout
+        return found
 
 
 @dataclass(frozen=True)
