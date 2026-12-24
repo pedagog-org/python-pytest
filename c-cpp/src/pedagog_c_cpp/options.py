@@ -27,6 +27,8 @@ LANGUAGES: Final = (AUTO, *C_STANDARDS, *CXX_STANDARDS)
 # What `language: auto` compiles each kind of file as.
 DEFAULT_C: Final = "c17"
 DEFAULT_CXX: Final = "c++17"
+# What people write first for `language`, and the standard each one means.
+LANGUAGE_NAMES: Final = {"c": DEFAULT_C, "cpp": DEFAULT_CXX, "c++": DEFAULT_CXX, "cxx": DEFAULT_CXX}
 SANITIZERS: Final = ("fail", "report", "off")
 LEAKS: Final = ("fail", "report", "off")
 
@@ -140,7 +142,7 @@ def parse(raw: object) -> Options:
             c.unknown("", name, NAMES)
             continue
         if name == "language":
-            values[name] = c.choice(name, value, LANGUAGES)
+            values[name] = _language(c, value)
         elif name in ("sources", "program"):
             if value == AUTO:
                 values[name] = None
@@ -166,6 +168,17 @@ def parse(raw: object) -> Options:
     if c.problems:
         raise Problems(c.problems)
     return Options(**{k: v for k, v in values.items() if k != "warnings" or v is not None})
+
+
+def _language(c: _Checker, value: object) -> str | None:
+    meant = LANGUAGE_NAMES.get(value.lower()) if isinstance(value, str) else None
+    if meant is None:
+        return c.choice("language", value, LANGUAGES)
+    c.bad(
+        "language", f"`language` can't be `{value}`", f"did you mean `{meant}`?",
+        why=f"`language` takes a standard: {one_of(LANGUAGES)}",
+    )
+    return None
 
 
 def _defaults(c: _Checker, value: object) -> Defaults | None:

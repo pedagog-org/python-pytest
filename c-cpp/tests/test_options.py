@@ -74,6 +74,17 @@ def test_a_value_out_of_its_choices_suggests_the_closest():
     assert "write one of `fail`, `report` or `off`" in problems({"sanitizers": True})
 
 
+def test_a_language_without_a_standard_suggests_the_default_one():
+    assert problems({"language": "c"}) == (
+        "error: `language` can't be `c`\n"
+        "  --> assignment.yml: testing.framework.options.language\n"
+        "  = note: `language` takes a standard: `auto`, `c11`, `c17`, `c++17` or `c++20`\n"
+        "  = help: did you mean `c17`?"
+    )
+    for cxx in ("cpp", "c++", "cxx", "C++"):
+        assert problems({"language": cxx}).endswith("= help: did you mean `c++17`?")
+
+
 def test_every_problem_is_reported_at_once():
     text = problems({"langauge": "c17", "flags": "-Wall", "defaults": {"timeout": -1, "memory_mb": 1.5}})
     assert text.count("error: ") == 4
