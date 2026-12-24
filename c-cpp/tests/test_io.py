@@ -75,6 +75,35 @@ def test_crashes_timeouts_and_exit_codes_are_feedback(assignment):
     assert message["exit"] == "it exited with code 3, not 0"
 
 
+def test_timeout_none_runs_with_no_time_limit(assignment):
+    assignment.code({"slow.c": """
+        #define _POSIX_C_SOURCE 200809L
+        #include <stdio.h>
+        #include <time.h>
+        int main(void) { nanosleep(&(struct timespec){1, 0}, NULL); puts("done"); return 0; }
+    """})
+    assignment.test_files({
+        "io/a.in": "", "io/a.out": "done\n", "io/b.in": "", "io/b.out": "done\n",
+        "io/cases.yaml": "defaults: { timeout: 0.3 }\ntests:\n  - { cases: a, timeout: none }\n  - { cases: b }\n",
+        "test_slow.py": """
+            def test_no_limit(program):
+                program.run(timeout=None).require_ok()
+
+            def test_the_options_none(program):
+                program.run().require_ok()
+
+            def test_a_timeout_of_0(program):
+                program.run(timeout=0)
+            """,
+    })
+    tests = by_name(assignment.run({"defaults": {"timeout": None}}))
+    assert tests["io[a]"]["status"] == "pass", tests["io[a]"].get("error")
+    assert tests["io[b]"]["error"] == "it timed out: still running after 0.3 seconds"
+    assert tests["test_no_limit"]["status"] == "pass", tests["test_no_limit"].get("error")
+    assert tests["test_the_options_none"]["status"] == "pass", tests["test_the_options_none"].get("error")
+    assert "error: `program.run(timeout=...)` must be more than 0 seconds; it's `0`" in tests["test_a_timeout_of_0"]["error"]
+
+
 def test_the_optimized_build_and_its_memory_limit(assignment):
     assignment.code({"hog.c": """
         #include <stdio.h>

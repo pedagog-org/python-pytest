@@ -4,7 +4,7 @@ import textwrap
 
 import pytest
 
-from pedagog_c_cpp.cases import plan
+from pedagog_c_cpp.cases import DEFAULT, plan
 from pedagog_c_cpp.errors import Problems
 
 
@@ -59,6 +59,25 @@ def test_cases_yaml_groups_cases(tmp_path):
     assert judge.settings.timeout == 2
     assert judge.visibility == {"score": "visible", "feedback": "visible", "stdout": "hidden", "error": "hidden",
                                 "name": "visible"}
+
+
+def test_timeout_none_is_no_time_limit_and_0_is_refused(tmp_path):
+    first, second = plan(layout(tmp_path, {"a.in": "", "a.out": "", "b.in": "", "b.out": ""}, """
+        defaults: { timeout: 2 }
+        tests:
+          - { cases: a, timeout: none }
+          - { cases: b }
+    """))
+    assert (first.settings.timeout, second.settings.timeout) == (None, 2)
+    (only,) = plan(layout(tmp_path / "x", {"a.in": "", "a.out": ""}, "tests: [{ cases: a, timeout: ~ }]\n"))
+    assert only.settings.timeout is None
+    (unset,) = plan(layout(tmp_path / "y", {"a.in": "", "a.out": ""}, "tests: [{ cases: a }]\n"))
+    assert unset.settings.timeout is DEFAULT, "left to the framework's defaults"
+    assert problems(tmp_path / "z", {"a.in": "", "a.out": ""}, "defaults: { timeout: 0 }\ntests: [{ cases: a }]\n") == (
+        "error: `timeout` must be more than 0; it's `0`\n"
+        "  --> tests/io/cases.yaml: defaults.timeout\n"
+        "  = help: write a number of seconds, like `timeout: 2`, or `none` for no time limit"
+    )
 
 
 def test_items_and_parts(tmp_path):

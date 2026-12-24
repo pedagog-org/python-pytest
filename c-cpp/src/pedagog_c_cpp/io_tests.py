@@ -19,7 +19,7 @@ from pedagog_pytest.plugin import SCORE_KEY, SCORES_KEY
 from pedagog_pytest.scoring import FULL, ExtraCredit, Rubric, Score, item, part
 
 from . import compare, execute
-from .cases import IO_DIR, Case, IoTest, Node, Settings
+from .cases import DEFAULT, IO_DIR, Case, Default, IoTest, Node, Settings
 from .execute import ProgramFailed, Run
 
 if TYPE_CHECKING:
@@ -54,18 +54,23 @@ def run_program(
     *,
     stdin: bytes | int | None = None,
     args: list[str] | tuple[str, ...] = (),
-    timeout: float | None = None,
+    timeout: float | None | Default = DEFAULT,
     memory_mb: int | None = None,
     build: str | None = None,
 ) -> Run:
     """Run the student's program once, in a fresh folder, with nothing from an
-    earlier run still alive."""
+    earlier run still alive. ``timeout=None``: no time limit."""
     options = state.options
     variant = build or state.builder.default
     built = state.build(variant)
     if built.program is None:
         raise NoProgram(NO_PROGRAM)
-    seconds = options.defaults.timeout if timeout is None else timeout
+    seconds = options.defaults.timeout if isinstance(timeout, Default) else timeout
+    if seconds is not None and not seconds > 0:
+        raise ValueError(
+            f"error: `program.run(timeout=...)` must be more than 0 seconds; it's `{seconds!r}`\n"
+            "  = help: write a number of seconds, like `timeout=2`, or `timeout=None` for no time limit"
+        )
     memory = memory_mb or options.defaults.memory_mb
     limits = execute.limits(variant, seconds, memory, options.defaults.stack_mb, options.defaults.output_kb)
     env = execute.environment(variant, options.sanitizers, options.leaks, memory)
@@ -92,12 +97,13 @@ class Program:
         self,
         stdin: bytes | str = b"",
         args: list[str] | tuple[str, ...] = (),
-        timeout: float | None = None,
+        timeout: float | None | Default = DEFAULT,
         memory_mb: int | None = None,
         build: str | None = None,
     ) -> Run:
         """``timeout`` and ``memory_mb`` default to the framework's
-        ``defaults``; ``build`` is ``sanitized`` or ``optimized``."""
+        ``defaults``; ``timeout=None`` runs with no time limit; ``build`` is
+        ``sanitized`` or ``optimized``."""
         data = stdin.encode() if isinstance(stdin, str) else stdin
         return run_program(self._state, stdin=data, args=args, timeout=timeout, memory_mb=memory_mb, build=build)
 

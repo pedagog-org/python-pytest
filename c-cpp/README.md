@@ -109,7 +109,7 @@ tests:
 | `cases` | a glob, or a list of them, over case names (paths below `io/`, without `.in`) |
 | `name` | one test for all matched cases; without it, one test per case (`{case}` in a name is the case) |
 | `id`, `number`, `points`, `visibility`, `expect`, `clamp`, `extra_credit` | as in pedagog-pytest (`expect: fail`, `clamp: [unbounded, 0]`, `extra_credit: bonus`) |
-| `timeout`, `memory_mb` | per case; default the options' `defaults` |
+| `timeout`, `memory_mb` | per case; default the options' `defaults` (`timeout: none`: no time limit) |
 | `build` | `sanitized` (default) or `optimized` |
 | `scoring` | `each`: every case is worth its share; `all`: points only when every case passes |
 | `items` / `parts` | a rubric: each with `name`, `cases`, `points` and the keys above; parts take `worth` and nest |
@@ -154,7 +154,7 @@ def check(case, run) -> bool | str:                # True, or what's wrong
 
 | Python helper | Example |
 | --- | --- |
-| `program` fixture | `program.run(stdin=b"insert 5\n", args=["-v"], timeout=2, memory_mb=64, build="optimized")` |
+| `program` fixture | `program.run(stdin=b"insert 5\n", args=["-v"], timeout=2, memory_mb=64, build="optimized")`; `timeout=None`: no time limit |
 | `Run` | `.stdout`, `.stderr`, `.exit_code`, `.signal`, `.timed_out`, `.sanitizer_report`, `.leaks`, `.cpu_seconds`, `.require_ok()` |
 | `io_case(name)` | `.input`, `.expected` (bytes) |
 
@@ -162,7 +162,7 @@ def check(case, run) -> bool | str:                # True, or what's wrong
 
 | Limit | How | Default (`defaults`) |
 | --- | --- | --- |
-| time | wall-clock kill of the program and anything it started; CPU time as a backstop | `timeout: 10` |
+| time | wall-clock kill of the program and anything it started; CPU time as a backstop; `none`: neither | `timeout: 10` |
 | memory | ASan's RSS limit on the sanitized build; the address space on the optimized one | `memory_mb: 256` |
 | output | read up to the cap; past it, the program is stopped and the case fails | `output_kb: 1024` per stream |
 | stack, file size, processes | 8 MiB (`stack_mb`), 16 MiB, 64 | |

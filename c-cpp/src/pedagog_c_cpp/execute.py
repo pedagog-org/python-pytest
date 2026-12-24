@@ -74,12 +74,13 @@ def environment(variant: str, sanitizers: str, leaks: str, memory_mb: int) -> di
     return {"ASAN_OPTIONS": ":".join(asan), "UBSAN_OPTIONS": ":".join(ubsan), "LSAN_OPTIONS": ":".join(lsan)}
 
 
-def limits(variant: str, timeout: float, memory_mb: int, stack_mb: int, output_kb: int) -> Limits:
+def limits(variant: str, timeout: float | None, memory_mb: int, stack_mb: int, output_kb: int) -> Limits:
     """Address space is limited only without ASan (which reserves terabytes);
-    ASan's own RSS limit stands in for it."""
+    ASan's own RSS limit stands in for it. A ``timeout`` of None: no time
+    limit, and no CPU-time backstop either."""
     return Limits(
         timeout=timeout,
-        cpu_seconds=timeout + 1 if timeout else None,
+        cpu_seconds=timeout + 1 if timeout is not None else None,
         memory_mb=memory_mb if variant == OPTIMIZED else None,
         stack_mb=stack_mb,
         output_bytes=output_kb * 1024,

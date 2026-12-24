@@ -8,13 +8,15 @@ import fnmatch
 import math
 import re
 from dataclasses import dataclass, field, replace
+from enum import Enum
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, Literal
 
 import yaml
 
 from . import compare
 from .errors import Problem, Problems, did_you_mean, one_of
+from .options import BadTimeout, timeout_seconds
 
 IO_DIR: Final = "io"
 CASES_FILE: Final = "cases.yaml"
@@ -34,6 +36,14 @@ TEST_KEYS: Final = ("name", "id", "number", "cases", "points", "visibility", "ex
                     "extra_credit", "items", "parts", *SETTING_KEYS)
 
 
+class Default(Enum):
+    DEFAULT = "default"
+
+
+# A setting left to the framework's `defaults` (where None would mean "none").
+DEFAULT: Final = Default.DEFAULT
+
+
 @dataclass(frozen=True)
 class Case:
     name: str
@@ -43,10 +53,11 @@ class Case:
 
 @dataclass(frozen=True)
 class Settings:
-    """How a case runs and is judged; ``None`` means the framework's default."""
+    """How a case runs and is judged; ``None`` means the framework's default,
+    except for ``timeout``, where it means no time limit."""
 
     compare: str = "lines"
-    timeout: float | None = None
+    timeout: float | None | Literal[Default.DEFAULT] = DEFAULT
     memory_mb: int | None = None
     build: str | None = None
     exit_code: int | None = 0  # None: any
@@ -166,7 +177,10 @@ class _Parser:
             else:
                 s = replace(s, compare=spec)
         if "timeout" in raw:
-            s = replace(s, timeout=self.number(f"{where}.timeout", raw["timeout"]))
+            try:
+                s = replace(s, timeout=timeout_seconds(raw["timeout"]))
+            except BadTimeout as e:
+                self.bad(f"{where}.timeout", f"`timeout` {e.what}", e.help)
         if "memory_mb" in raw:
             s = replace(s, memory_mb=self.number(f"{where}.memory_mb", raw["memory_mb"], integer=True, minimum=1))
         if "build" in raw:

@@ -119,6 +119,8 @@ def test_limits_and_environment_by_build():
     sanitized = limits("sanitized", 2, 64, 8, 1024)
     assert sanitized.memory_mb is None and sanitized.cpu_seconds == 3
     assert limits("optimized", 2, 64, 64, 1024).memory_mb == 64
+    unlimited = limits("sanitized", None, 64, 8, 1024)
+    assert unlimited.timeout is None and unlimited.cpu_seconds is None, "no time limit: no CPU backstop either"
     env = environment("sanitized", "fail", "report", 64)
     assert "hard_rss_limit_mb=64" in env["ASAN_OPTIONS"] and env["LSAN_OPTIONS"] == "exitcode=0"
     assert "print_stacktrace=1" in env["UBSAN_OPTIONS"]
