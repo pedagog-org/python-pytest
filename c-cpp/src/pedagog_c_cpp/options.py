@@ -24,6 +24,8 @@ OPTIONS_ENV: Final = "PEDAGOG_C_CPP_OPTIONS"
 RUNNER_ENV: Final = "PEDAGOG_C_CPP_RUNNER"
 # ... and its folder, with the code under test in CODE_DIR.
 ROOT_ENV: Final = "PEDAGOG_C_CPP_ROOT"
+# "1" when the runner may sweep (kill the runner user's leftovers) between runs.
+SWEEP_ENV: Final = "PEDAGOG_C_CPP_SWEEP"
 CODE_DIR: Final = "code"
 
 AUTO: Final = "auto"

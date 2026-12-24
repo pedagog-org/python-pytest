@@ -41,7 +41,7 @@ from pedagog_pytest.launcher import (
 
 from . import options as opts
 from .errors import Problems
-from .options import CODE_DIR, OPTIONS_ENV, ROOT_ENV, RUNNER_ENV
+from .options import CODE_DIR, OPTIONS_ENV, ROOT_ENV, RUNNER_ENV, SWEEP_ENV
 
 PLUGIN: Final = "pedagog_c_cpp.plugin"
 
@@ -106,7 +106,7 @@ def run(code: Path, tests: Path, results: Path, options: opts.Options, pytest_ar
         env = _clean_env(
             _home(work, GRADER_USER),
             PEDAGOG_RESULTS_DIR=str(results),
-            **{OPTIONS_ENV: options.to_json(), RUNNER_ENV: str(sock), ROOT_ENV: str(root)},
+            **{OPTIONS_ENV: options.to_json(), RUNNER_ENV: str(sock), ROOT_ENV: str(root), SWEEP_ENV: "1"},
         )
         cmd = _as(GRADER_USER) + [
             sys.executable, "-m", "pytest", str(tests), "--rootdir", str(tests),

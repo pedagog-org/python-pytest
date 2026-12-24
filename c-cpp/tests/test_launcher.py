@@ -137,3 +137,16 @@ def test_the_runner_runs_as_runner_and_sweeps_between_cases(assignment):
     got = outcomes(results)
     assert {k: v["status"] for k, v in got.items()} == dict.fromkeys(
         ["test_runner_user", "test_cannot_read_the_tests", "test_sweep"], "pass"), got
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="needs gcc")
+def test_an_io_test_end_to_end(assignment):
+    tests, code, results, framework = assignment(
+        {"io/sum.in": "40 2\n", "io/sum.out": "42\n",
+         "io/cases.yaml": "tests:\n  - { name: Sum, cases: sum, points: 3 }\n"},
+        {"add.c": "#include <stdio.h>\nint main(void) { int a, b; scanf(\"%d %d\", &a, &b); printf(\"%d\\n\", a + b); }\n"},
+    )
+    proc = launch(tests, code, results, framework)
+    assert proc.returncode == 0, proc.stderr
+    test = outcomes(results)["Sum"]
+    assert (test["status"], test["score"]) == ("pass", 3.0), test["error"]
