@@ -102,3 +102,38 @@ def test_in_process_is_noted_and_ignored(assignment):
     proc = launch(tests, code, results, framework, "--isolation", "in-process")
     assert proc.returncode == 0, proc.stderr
     assert "has no effect on C and C++ tests" in proc.stderr
+
+
+def test_the_runner_runs_as_runner_and_sweeps_between_cases(assignment):
+    tests, code, results, framework = assignment(
+        {"test_runner.py": """
+            import os, time
+            from pedagog_c_cpp.plugin import runner
+
+            TESTS = os.path.dirname(os.path.abspath(__file__))
+
+            def test_runner_user(request):
+                r = runner(request.config)
+                assert r.exec(["id", "-un"]).stdout == b"runner\\n"
+
+            def test_cannot_read_the_tests(request):
+                r = runner(request.config)
+                assert r.exec(["ls", TESTS]).exit_code != 0
+
+            SLEEPS = ["sh", "-c", "cat /proc/[0-9]*/comm 2>/dev/null | grep -cx sleep"]
+
+            def test_sweep(request):
+                r = runner(request.config)
+                # Escapes its process group, so only the sweep reaches it.
+                assert r.exec(["sh", "-c", "setsid sleep 60 >/dev/null 2>&1 < /dev/null & sleep 0.3"]).ok
+                assert r.exec(SLEEPS).stdout == b"1\\n"
+                r.sweep()
+                assert r.exec(SLEEPS).stdout == b"0\\n"
+            """},
+        {"main.c": "int main(void) { return 0; }\n"},
+    )
+    proc = launch(tests, code, results, framework)
+    assert proc.returncode == 0, proc.stderr
+    got = outcomes(results)
+    assert {k: v["status"] for k, v in got.items()} == dict.fromkeys(
+        ["test_runner_user", "test_cannot_read_the_tests", "test_sweep"], "pass"), got

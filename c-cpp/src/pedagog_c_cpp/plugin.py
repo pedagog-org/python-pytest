@@ -8,7 +8,8 @@ from typing import Final
 
 import pytest
 
-from .options import OPTIONS_ENV, Options
+from .options import OPTIONS_ENV, RUNNER_ENV, Options
+from .runner.client import Runner
 
 OPTIONS_KEY: Final = pytest.StashKey[Options]()
 
@@ -20,3 +21,11 @@ def pytest_configure(config: pytest.Config) -> None:
 
 def options(config: pytest.Config) -> Options:
     return config.stash[OPTIONS_KEY]
+
+
+def runner(config: pytest.Config) -> Runner:
+    """The runner server the launcher started."""
+    path = os.environ.get(RUNNER_ENV)
+    if not path:
+        raise pytest.UsageError(f"{RUNNER_ENV} isn't set: run the tests with pedagog's run-tests")
+    return Runner(path)

@@ -20,6 +20,8 @@ FRAMEWORK: Final = "c-cpp:1"
 WHERE: Final = "assignment.yml: testing.framework.options"
 # The launcher hands the checked options to the plugin in this variable, as JSON.
 OPTIONS_ENV: Final = "PEDAGOG_C_CPP_OPTIONS"
+# ... and the runner server's socket.
+RUNNER_ENV: Final = "PEDAGOG_C_CPP_RUNNER"
 
 AUTO: Final = "auto"
 C_STANDARDS: Final = ("c11", "c17")

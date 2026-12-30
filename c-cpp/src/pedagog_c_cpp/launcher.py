@@ -1,9 +1,10 @@
 """The root launcher behind ``/pedagog/bin/run-tests`` for ``c-cpp:1``.
 
 pedagog-pytest's launcher with the c-cpp plugin: checks the framework's
-options, then runs pytest over the tests as ``grader``. Neither child inherits
-the launcher's environment (the presigned results URL stays here), and the
-launcher uploads results.yaml itself.
+options, starts the runner server as ``runner`` (it compiles and runs the
+student's code), then runs pytest over the tests as ``grader``. Neither child
+inherits the launcher's environment (the presigned results URL stays here),
+and the launcher uploads results.yaml itself.
 """
 
 from __future__ import annotations
@@ -11,9 +12,11 @@ from __future__ import annotations
 import argparse
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Final
 
@@ -22,7 +25,9 @@ from pedagog_pytest.launcher import (
     FRAMEWORK_OPTIONS,
     GRADER_USER,
     RESULTS_URL_ENV,
+    RUNNER_MAX_PROCS,
     RUNNER_USER,
+    SOCKET_WAIT_SECONDS,
     LaunchError,
     _as,
     _chown_tree,
@@ -36,9 +41,42 @@ from pedagog_pytest.launcher import (
 
 from . import options as opts
 from .errors import Problems
-from .options import OPTIONS_ENV
+from .options import OPTIONS_ENV, RUNNER_ENV
 
 PLUGIN: Final = "pedagog_c_cpp.plugin"
+
+
+def _start_runner(work: Path) -> tuple[subprocess.Popen[bytes], Path]:
+    """The runner server, as ``runner``, working in its own folder."""
+    root = work / "runner"
+    root.mkdir()
+    sock_dir = work / "sock"
+    sock_dir.mkdir()
+    _chown_tree(root, RUNNER_USER)
+    _chown_tree(sock_dir, RUNNER_USER)
+    sock = sock_dir / "runner.sock"
+    cmd = _as(RUNNER_USER) + [
+        sys.executable, "-m", "pedagog_c_cpp.runner.server", "--socket", str(sock), "--root", str(root),
+        "--sweep", "--max-procs", str(RUNNER_MAX_PROCS),
+    ]
+    proc = subprocess.Popen(
+        cmd, env=_clean_env(root), start_new_session=True,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    deadline = time.monotonic() + SOCKET_WAIT_SECONDS
+    while not sock.exists():
+        if proc.poll() is not None or time.monotonic() > deadline:
+            raise LaunchError("the student-code runner failed to start")
+        time.sleep(0.05)
+    return proc, sock
+
+
+def _stop(proc: subprocess.Popen[bytes]) -> None:
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.wait()
 
 
 def run(code: Path, tests: Path, results: Path, options: opts.Options, pytest_args: list[str]) -> Path:
@@ -52,6 +90,7 @@ def run(code: Path, tests: Path, results: Path, options: opts.Options, pytest_ar
     _become_subreaper()
     work = Path(tempfile.mkdtemp(prefix="pedagog-run-"))
     os.chmod(work, 0o755)
+    runner = None
     try:
         # The originals may be grader-only (e.g. /pedagog/solution); the
         # runner compiles from this copy.
@@ -64,10 +103,11 @@ def run(code: Path, tests: Path, results: Path, options: opts.Options, pytest_ar
         _chown_tree(results, GRADER_USER)
         (results / "results.yaml").unlink(missing_ok=True)
 
+        runner, sock = _start_runner(work)
         env = _clean_env(
             _home(work, GRADER_USER),
             PEDAGOG_RESULTS_DIR=str(results),
-            **{OPTIONS_ENV: options.to_json()},
+            **{OPTIONS_ENV: options.to_json(), RUNNER_ENV: str(sock)},
         )
         cmd = _as(GRADER_USER) + [
             sys.executable, "-m", "pytest", str(tests), "--rootdir", str(tests),
@@ -75,6 +115,8 @@ def run(code: Path, tests: Path, results: Path, options: opts.Options, pytest_ar
         ]
         subprocess.run(cmd, env=env, cwd=work)
     finally:
+        if runner is not None:
+            _stop(runner)
         _kill_all(GRADER_USER)
         _kill_all(RUNNER_USER)
         _reap_orphans()
