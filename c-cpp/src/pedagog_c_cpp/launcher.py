@@ -41,15 +41,13 @@ from pedagog_pytest.launcher import (
 
 from . import options as opts
 from .errors import Problems
-from .options import OPTIONS_ENV, RUNNER_ENV
+from .options import CODE_DIR, OPTIONS_ENV, ROOT_ENV, RUNNER_ENV
 
 PLUGIN: Final = "pedagog_c_cpp.plugin"
 
 
-def _start_runner(work: Path) -> tuple[subprocess.Popen[bytes], Path]:
-    """The runner server, as ``runner``, working in its own folder."""
-    root = work / "runner"
-    root.mkdir()
+def _start_runner(work: Path, root: Path) -> tuple[subprocess.Popen[bytes], Path]:
+    """The runner server, as ``runner``, working in ``root``."""
     sock_dir = work / "sock"
     sock_dir.mkdir()
     _chown_tree(root, RUNNER_USER)
@@ -93,21 +91,22 @@ def run(code: Path, tests: Path, results: Path, options: opts.Options, pytest_ar
     runner = None
     try:
         # The originals may be grader-only (e.g. /pedagog/solution); the
-        # runner compiles from this copy.
-        code_copy = work / "code"
-        shutil.copytree(code, code_copy, symlinks=True)
-        _chown_tree(code_copy, RUNNER_USER)
-        _make_readable(code_copy)
+        # runner compiles from this copy, in its own folder, which the
+        # grader can read (for diagnostics).
+        root = work / "runner"
+        shutil.copytree(code, root / CODE_DIR, symlinks=True)
+        _chown_tree(root, RUNNER_USER)
+        _make_readable(root)
 
         results.mkdir(parents=True, exist_ok=True)
         _chown_tree(results, GRADER_USER)
         (results / "results.yaml").unlink(missing_ok=True)
 
-        runner, sock = _start_runner(work)
+        runner, sock = _start_runner(work, root)
         env = _clean_env(
             _home(work, GRADER_USER),
             PEDAGOG_RESULTS_DIR=str(results),
-            **{OPTIONS_ENV: options.to_json(), RUNNER_ENV: str(sock)},
+            **{OPTIONS_ENV: options.to_json(), RUNNER_ENV: str(sock), ROOT_ENV: str(root)},
         )
         cmd = _as(GRADER_USER) + [
             sys.executable, "-m", "pytest", str(tests), "--rootdir", str(tests),

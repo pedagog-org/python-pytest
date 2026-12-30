@@ -31,6 +31,7 @@ jobs:
     container: python:${{ matrix.python }}-slim
     steps:
       - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y --no-install-recommends g++ binutils
       - run: |
           useradd -r -M -u 900 -s /usr/sbin/nologin grader
           useradd -r -M -u 901 -s /usr/sbin/nologin runner
