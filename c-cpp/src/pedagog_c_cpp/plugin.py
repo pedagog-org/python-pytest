@@ -1,12 +1,14 @@
 """pytest plugin for C and C++ assignments, loaded by the c-cpp launcher
 (``-p pedagog_c_cpp.plugin``) next to pedagog-pytest's own plugin.
 
-Before any test is collected, the code under test is built; if it doesn't
-build, the run is an error with the compiler's messages and nothing runs.
+Before any test is collected, the tests are checked (I/O cases and
+``cases.yaml``) and the code under test is built; if either fails, the run is
+an error saying why, and nothing runs.
 """
 
 from __future__ import annotations
 
+import itertools
 import os
 from collections.abc import Iterable
 from pathlib import Path
@@ -16,28 +18,50 @@ import pytest
 from pedagog_pytest.markers import rubric_item
 from pedagog_pytest.plugin import SCORE_KEY
 
-from . import diagnostics
+from . import cases, diagnostics
 from .build import Builder, BuildError, Built
-from .options import OPTIONS_ENV, ROOT_ENV, RUNNER_ENV, Options
+from .errors import Problems
+from .io_tests import NO_PROGRAM, IoDir, Program
+from .options import OPTIONS_ENV, ROOT_ENV, RUNNER_ENV, SWEEP_ENV, Options
 from .runner.client import Runner
 
 OPTIONS_KEY: Final = pytest.StashKey[Options]()
 STATE_KEY: Final = pytest.StashKey["State"]()
 COMPILES_CLEANLY: Final = "Compiles cleanly"
+UNIT_DIR: Final = "unit"
+NOT_YOUR_CODE: Final = "The tests couldn't run because of a problem in the tests, not in your code."
 
 
 class State:
     """The run's runner and builds (present only under the launcher)."""
 
-    def __init__(self, options: Options, runner: Runner, root: Path) -> None:
+    def __init__(self, options: Options, runner: Runner, root: Path, tests: Path, sweeps: bool) -> None:
         self.options = options
         self.runner = runner
         self.root = root
+        self.tests = tests
+        # Kill what's left of the last case before each run (the launcher's runner only).
+        self.sweeps = sweeps
         self.builder = Builder(runner, root, options)
         self.failure: BuildError | None = None
+        self.io_tests: list[cases.IoTest] = []
+        self._cases = itertools.count(1)
 
     def build(self, variant: str | None = None) -> Built:
         return self.builder.build(variant or self.builder.default)
+
+    def next_case(self) -> str:
+        """A fresh folder (under the runner's) for one run of the program."""
+        return f"cases/{next(self._cases)}"
+
+
+_ACTIVE: State | None = None
+
+
+def active() -> State:
+    if _ACTIVE is None:
+        raise RuntimeError(f"no c-cpp run is active: run the tests with pedagog's run-tests ({RUNNER_ENV})")
+    return _ACTIVE
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -45,7 +69,16 @@ def pytest_configure(config: pytest.Config) -> None:
     config.stash[OPTIONS_KEY] = Options.from_json(text) if text else Options()
     sock, root = os.environ.get(RUNNER_ENV), os.environ.get(ROOT_ENV)
     if sock and root:
-        config.stash[STATE_KEY] = State(config.stash[OPTIONS_KEY], Runner(sock), Path(root))
+        global _ACTIVE
+        _ACTIVE = config.stash[STATE_KEY] = State(
+            config.stash[OPTIONS_KEY], Runner(sock), Path(root), config.rootpath, os.environ.get(SWEEP_ENV) == "1",
+        )
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    global _ACTIVE
+    if _ACTIVE is config.stash.get(STATE_KEY, None):
+        _ACTIVE = None
 
 
 def options(config: pytest.Config) -> Options:
@@ -67,6 +100,31 @@ def state(config: pytest.Config) -> State:
     return found
 
 
+@pytest.fixture
+def program(request: pytest.FixtureRequest) -> Program:
+    """The student's program: ``program.run(stdin=..., args=[...], timeout=2)``."""
+    run = state(request.config)
+    if run.build().program is None:
+        pytest.fail(NO_PROGRAM, pytrace=False)
+    return Program(run)
+
+
+def _check_tests(run: State) -> None:
+    """Mistakes in the tests themselves, before anything compiles."""
+    if (run.tests / UNIT_DIR).is_dir():
+        message = (
+            f"error: `tests/{UNIT_DIR}/` holds unit tests, which c-cpp:1 doesn't run yet\n"
+            f"  = help: test through the program for now: I/O tests in `tests/{cases.IO_DIR}/`, "
+            "or Python checks in `tests/test_*.py` with the `program` fixture"
+        )
+        raise BuildError(message, NOT_YOUR_CODE)
+    if (run.tests / cases.IO_DIR).is_dir():
+        try:
+            run.io_tests = cases.plan(run.tests)
+        except Problems as e:
+            raise BuildError(e.render(), NOT_YOUR_CODE) from e
+
+
 def _run_error(config: pytest.Config, error: BuildError) -> None:
     """The run can't go on: say why, for staff and for the student."""
     recorder: Any = config.pluginmanager.get_plugin("pedagog-results")
@@ -81,7 +139,10 @@ class Tests(pytest.Dir):  # type: ignore[misc]  # Dir is final only to type chec
     def collect(self) -> Iterable[pytest.Item | pytest.Collector]:
         run = state(self.config)
         try:
-            run.build()
+            _check_tests(run)
+            built = run.build()
+            if run.io_tests and built.program is None:
+                raise BuildError(NO_PROGRAM, NO_PROGRAM)
         except BuildError as e:
             run.failure = e
             _run_error(self.config, e)
@@ -95,8 +156,13 @@ class Tests(pytest.Dir):  # type: ignore[misc]  # Dir is final only to type chec
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_collect_directory(path: Path, parent: pytest.Collector) -> pytest.Collector | None:
-    if isinstance(parent, pytest.Session) and path == parent.config.rootpath and STATE_KEY in parent.config.stash:
+    config = parent.config
+    if STATE_KEY not in config.stash:
+        return None
+    if isinstance(parent, pytest.Session) and path == config.rootpath:
         return Tests.from_parent(parent, path=path)
+    if path == config.rootpath / cases.IO_DIR:
+        return IoDir.from_parent(parent, path=path)
     return None
 
 
