@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pedagog-c-cpp"
+version = "1.0.0.dev0"
+description = "C and C++ tests for pedagog (the c-cpp framework): I/O tests and special checks, on pedagog-pytest"
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.10"
+# PyYAML comes with pedagog-pytest's bundle from 3.2 on. Below 3.3: the launcher and
+# plugin use pedagog-pytest's private helpers and recorder until those are public.
+dependencies = ["pedagog-pytest>=3.2,<3.3", "pyyaml>=6,<7"]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11"]
+
+[project.scripts]
+pedagog-c-cpp-run-tests = "pedagog_c_cpp.launcher:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pedagog_c_cpp = ["py.typed"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["yaml"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
