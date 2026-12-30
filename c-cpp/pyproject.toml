@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pedagog-c-cpp"
-version = "1.0.0.dev0"
+version = "1.0.0"
 description = "C and C++ tests for pedagog (the c-cpp framework): I/O tests and special checks, on pedagog-pytest"
 readme = "README.md"
 license = "AGPL-3.0-only"
