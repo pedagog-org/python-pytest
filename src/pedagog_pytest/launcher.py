@@ -3,7 +3,7 @@
 Runs as root in a validation or grading pod and immediately splits into two
 unprivileged processes:
 
-- the student-code runner server, as ``runner`` (process isolation only);
+- the student-code runner server, as ``runner`` (isolated only);
 - pytest over the hidden tests, as ``grader``.
 
 Nothing student-controlled ever runs as root, neither child inherits the
@@ -41,6 +41,8 @@ PASSTHROUGH_ENV = ("PATH", "LANG", "LC_ALL", "TZ")
 REAP_SECONDS = 5.0
 # The assignment's `testing.framework` options, which pedagog copies here unread.
 FRAMEWORK_OPTIONS = Path("/pedagog/framework.yaml")
+ISOLATION_ENV = "PEDAGOG_ISOLATION"
+ISOLATIONS = ("isolated", "in-process")
 
 
 class LaunchError(Exception):
@@ -199,7 +201,7 @@ def run(code: Path, tests: Path, results: Path, isolation: str, pytest_args: lis
         (results / "results.yaml").unlink(missing_ok=True)
 
         env = _clean_env(_home(work, GRADER_USER), PEDAGOG_RESULTS_DIR=str(results), PEDAGOG_ISOLATION=isolation)
-        if isolation == "process":
+        if isolation == "isolated":
             runner, sock = _start_runner(work, code_copy)
             env["PEDAGOG_RUNNER_SOCKET"] = str(sock)
         else:
@@ -231,12 +233,15 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--code", type=Path, required=True, help="code under test (e.g. /pedagog/solution)")
     parser.add_argument("--tests", type=Path, default=Path("/pedagog/tests"))
     parser.add_argument("--results", type=Path, default=Path("/pedagog/results"))
-    parser.add_argument("--isolation", choices=("process", "in-process"),
-                        default=os.environ.get("PEDAGOG_ISOLATION", "process"))
+    parser.add_argument("--isolation", choices=ISOLATIONS, default=os.environ.get(ISOLATION_ENV, "isolated"),
+                        help=f"isolated (the default) or in-process; the flag wins over {ISOLATION_ENV}")
     parser.add_argument("--options", type=Path, default=FRAMEWORK_OPTIONS,
                         help=f"the framework options pedagog wrote (default: {FRAMEWORK_OPTIONS})")
     parser.add_argument("pytest_args", nargs="*", help="extra pytest arguments (after --)")
     args = parser.parse_args(argv)
+    if args.isolation not in ISOLATIONS:
+        # argparse checks only the flag's value, not a default from the environment.
+        parser.error(f"{ISOLATION_ENV} is `{args.isolation}`, expected `isolated` or `in-process`")
     try:
         check_options(args.options)
         produced = run(args.code, args.tests, args.results, args.isolation, args.pytest_args)

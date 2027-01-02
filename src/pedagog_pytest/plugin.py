@@ -35,7 +35,7 @@ from .markers import (
 )
 
 RESULTS_DIR_ENV: Final = "PEDAGOG_RESULTS_DIR"
-# Set by the launcher: "process" runs student code in the runner process.
+# Set by the launcher: "isolated" runs student code in the runner process.
 ISOLATION_ENV: Final = "PEDAGOG_ISOLATION"
 RUNNER_SOCKET_ENV: Final = "PEDAGOG_RUNNER_SOCKET"
 # Collection only imports modules; generous, but still bounded.
@@ -97,10 +97,14 @@ def pytest_configure(config: pytest.Config) -> None:
         path = os.path.join(os.environ[RESULTS_DIR_ENV], "results.yaml")
     if path is not None:
         config.pluginmanager.register(ResultsRecorder(Path(path)), "pedagog-results")
-    if os.environ.get(ISOLATION_ENV) == "process":
+    isolation = os.environ.get(ISOLATION_ENV)
+    if isolation not in (None, "isolated", "in-process"):
+        # Anything else would run student code in-process, unasked.
+        raise pytest.UsageError(f"{ISOLATION_ENV} is `{isolation}`, expected `isolated` or `in-process`")
+    if isolation == "isolated":
         socket_path = os.environ.get(RUNNER_SOCKET_ENV)
         if not socket_path:
-            raise pytest.UsageError(f"{ISOLATION_ENV}=process requires {RUNNER_SOCKET_ENV}")
+            raise pytest.UsageError(f"{ISOLATION_ENV}=isolated requires {RUNNER_SOCKET_ENV}")
         config.pluginmanager.register(IsolationPlugin(socket_path), "pedagog-isolation")
 
 
