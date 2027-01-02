@@ -248,7 +248,7 @@ plugin writes `results.yaml` (as JSON, which is valid YAML):
   can't pass vacuously), `output` (what stopped them, pytest's report; for staff) and
   `output-sanitized` (the same for students: `linked_list.py, line 2: SyntaxError: expected
   ':'` with the line and its caret), and `notes` when there's something students should
-  know (a file or folder of theirs the tests ignored, see [Process isolation](#process-isolation);
+  know (a file or folder of theirs the tests ignored, see [Isolated](#isolated);
   file and module names are in backticks, to show as code);
 - one entry per test: `id` (only if declared), `node` (pytest node id), `name`, `status`
   (`pass`/`fail`/`error`/`skip`), `score`, `max`, `stdout`, `error`, `error-sanitized`,
@@ -273,13 +273,13 @@ Plain `pytest` runs without either setting write nothing.
 
 Each test gets 10 s by default (`--pedagog-timeout SECONDS` changes the default, `@timeout`
 overrides per test). The limit raises an exception that `except Exception` in student code
-can't swallow. Under process isolation the runner process enforces it as well; a test whose
+can't swallow. Isolated, the runner process enforces it as well; a test whose
 student process it stops (or that crashes) fails the same way, wherever it was: inside a
 `check()`, in a fixture, or while the student's module loads.
 
-## Process isolation
+## Isolated
 
-With `testing.isolation: process` (pedagog's default), student code never runs in the test
+With `testing.isolation: isolated` (pedagog's default), student code never runs in the test
 process. pedagog's launcher starts a runner server as the unprivileged `runner` user and runs
 pytest as `grader`; the plugin routes student modules to the runner:
 
@@ -342,7 +342,9 @@ python3 -m venv --system-site-packages /opt/pedagog/pytest
 calls; see `src/pedagog_pytest/launcher.py`. Since 3.2.0 it first reads `/pedagog/framework.yaml`,
 where pedagog writes the assignment's `testing.framework` options: pedagog-pytest takes
 none yet, so any option stops the run ("pytest:3 has no option `timeout`"), and validation
-fails. `{}`, an empty file or no file are fine. PyPI publishing is wired but off until trusted
+fails. `{}`, an empty file or no file are fine. Since 3.3.0 its `--isolation` (or
+`PEDAGOG_ISOLATION`, which the flag overrides) is `isolated` or `in-process`; before, `isolated`
+was spelled `process`, which is now refused. PyPI publishing is wired but off until trusted
 publishing is configured (`PYPI_PUBLISH` repository variable).
 
 ## Development

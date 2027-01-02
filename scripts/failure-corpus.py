@@ -51,9 +51,9 @@ def block(text: str) -> str:
 
 def from_results(results: Path, broken: Path | None) -> None:
     """corpus/REPORT-isolated.md from a real grading's results (the corpus graded on
-    a cluster under process isolation), and optionally the broken file's run."""
+    a cluster, isolated), and optionally the broken file's run."""
     r = json.loads(results.read_text())
-    lines = ["# Failure corpus, graded under process isolation\n",
+    lines = ["# Failure corpus, graded isolated\n",
              "From a real grading run (validation of the corpus as an assignment). `error` as",
              "students would see it today, and the trace's status line (what `describe_failure`",
              "made of it).\n"]

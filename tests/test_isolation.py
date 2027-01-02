@@ -1,4 +1,4 @@
-"""Process isolation, end to end: a real runner server hosts the student code and
+"""Isolated, end to end: a real runner server hosts the student code and
 pytester sessions act as the grader. (Separate users are covered by the launcher
 tests; here everything runs as one user.)"""
 
@@ -53,7 +53,7 @@ def runner(tmp_path, monkeypatch):
         while not sock.exists():
             assert time.monotonic() < deadline, "runner didn't start"
             time.sleep(0.05)
-        monkeypatch.setenv("PEDAGOG_ISOLATION", "process")
+        monkeypatch.setenv("PEDAGOG_ISOLATION", "isolated")
         monkeypatch.setenv("PEDAGOG_RUNNER_SOCKET", str(sock))
 
     yield start

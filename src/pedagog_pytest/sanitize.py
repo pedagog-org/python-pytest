@@ -19,7 +19,7 @@ from .scoring import _suite_frame
 NOT_YOUR_CODE_SETUP = "The tests couldn't set up; this isn't your code."
 NOT_YOUR_CODE_TEARDOWN = "The tests couldn't clean up after themselves; this isn't your code."
 
-# What process isolation appends to an error raised in student code.
+# What isolation appends to an error raised in student code.
 _STUDENT_NOTE = "student code traceback:"
 _NOTE_FRAME = re.compile(r'\s*File "(?P<file>[^"]+)", line (?P<line>\d+), in (?P<func>.+)')
 _BOUND = re.compile(r"<bound method (?P<name>[\w.]+) of <[^<>]*>>")
@@ -73,7 +73,7 @@ def scrub(text: str) -> str:
 
 
 def _note_frames(error: BaseException) -> list[Frame]:
-    """The student's frames that process isolation attached to the error."""
+    """The student's frames that isolation attached to the error."""
     frames: list[Frame] = []
     for note in getattr(error, "__notes__", None) or ():
         text = str(note)

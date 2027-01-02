@@ -70,7 +70,7 @@ def test_deep_recursion():
 
 @rubric_item("prints the list", points=1, id="show")
 def test_wrong_output(score: Score, capsys):
-    """9. Comparing printed output (under process isolation, capsys doesn't see the
+    """9. Comparing printed output (isolated, capsys doesn't see the
     student's prints: they happen in the other process)."""
     filled(1, 2, 3).show()
     assert capsys.readouterr().out == "1 -> 2 -> 3\n"

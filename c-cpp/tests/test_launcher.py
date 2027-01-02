@@ -97,6 +97,13 @@ def test_tests_run_as_grader_with_the_checked_options(assignment):
     assert {k: v["status"] for k, v in got.items()} == {"test_grader": "pass", "test_options": "pass"}, got
 
 
+def test_isolated_runs_without_a_note(assignment):
+    tests, code, results, framework = assignment({"test_x.py": "def test_x():\n    pass\n"}, {})
+    proc = launch(tests, code, results, framework, "--isolation", "isolated")
+    assert proc.returncode == 0, proc.stderr
+    assert "has no effect" not in proc.stderr
+
+
 def test_in_process_is_noted_and_ignored(assignment):
     tests, code, results, framework = assignment({"test_x.py": "def test_x():\n    pass\n"}, {})
     proc = launch(tests, code, results, framework, "--isolation", "in-process")

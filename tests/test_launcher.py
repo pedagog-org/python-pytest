@@ -98,7 +98,7 @@ SNOOP = """
 """
 
 
-def test_process_isolation_separates_users(assignment):
+def test_isolated_separates_users(assignment):
     tests, code, results = assignment(
         """
         import os, pwd
@@ -340,7 +340,7 @@ print(left)
 """
 
 
-@pytest.mark.parametrize("isolation, user", [("process", "runner"), ("in-process", "grader")])
+@pytest.mark.parametrize("isolation, user", [("isolated", "runner"), ("in-process", "grader")])
 def test_nothing_student_code_started_outlives_the_launcher(assignment, isolation, user):
     """Not even as zombies, whatever the container's PID 1 does."""
     tests, code, results = assignment(
