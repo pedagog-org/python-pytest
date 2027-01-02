@@ -133,7 +133,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--tests", type=Path, default=Path("/pedagog/tests"))
     parser.add_argument("--results", type=Path, default=Path("/pedagog/results"))
     # pedagog passes it to every framework; C and C++ always run in their own processes.
-    parser.add_argument("--isolation", choices=("process", "in-process"), default="process")
+    parser.add_argument("--isolation", choices=("isolated", "in-process"), default="isolated")
     parser.add_argument("--options", type=Path, default=FRAMEWORK_OPTIONS,
                         help=f"the framework options pedagog wrote (default: {FRAMEWORK_OPTIONS})")
     parser.add_argument("pytest_args", nargs="*", help="extra pytest arguments (after --)")
