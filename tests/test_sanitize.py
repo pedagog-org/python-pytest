@@ -1,5 +1,5 @@
 """error-sanitized: what students see of a failure (the corpus's cases, in-process;
-process isolation is in test_isolation.py)."""
+isolated is in test_isolation.py)."""
 
 import json
 import textwrap

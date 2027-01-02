@@ -170,8 +170,8 @@ def solution_expect(outcome: Expect) -> pytest.MarkDecorator:
 def timeout(seconds: float = DEFAULT_TIMEOUT) -> pytest.MarkDecorator:
     """The test's time limit in seconds; 0 disables it.
 
-    A test that runs longer fails. Under process isolation the student's
-    process is also killed, so one hang can't affect later tests.
+    A test that runs longer fails. Isolated, the student's process is
+    also killed, so one hang can't affect later tests.
     """
     if seconds < 0:
         raise ValueError(f"timeout must be >= 0, got {seconds!r}")

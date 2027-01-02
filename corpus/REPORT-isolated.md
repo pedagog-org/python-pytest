@@ -1,4 +1,4 @@
-# Failure corpus, graded under process isolation
+# Failure corpus, graded isolated
 
 From a real grading run (validation of the corpus as an assignment). `error` as
 students would see it today, and the trace's status line (what `describe_failure`
@@ -219,7 +219,7 @@ capsys = <_pytest.capture.CaptureFixture object at 0xffff8b705dc0>
 
     @rubric_item("prints the list", points=1, id="show")
     def test_wrong_output(score: Score, capsys):
-        """9. Comparing printed output (under process isolation, capsys doesn't see the
+        """9. Comparing printed output (isolated, capsys doesn't see the
         student's prints: they happen in the other process)."""
         filled(1, 2, 3).show()
 >       assert capsys.readouterr().out == "1 -> 2 -> 3\n"

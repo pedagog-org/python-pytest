@@ -207,7 +207,7 @@ class Session:
             if isinstance(value, Proxy):
                 return {"$ref": value._pedagog_handle()}
             raise IsolationError(
-                f"can't pass {type(value).__name__} to student code under process isolation; "
+                f"can't pass {type(value).__name__} to isolated student code; "
                 "only plain data (numbers, strings, bytes, lists, tuples, dicts, sets) and "
                 "student objects can cross (use `isolation: in-process` for callbacks)"
             )
